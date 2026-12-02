@@ -201,7 +201,8 @@ def write_yaml(measured_path, out_path):
     anchors["tank_handle"] = {"parent_part": "water_tank", "position_m": _r(ng["tank_handle"]["center"]), "approach_dir_world": [0.0, 0.0, 1.0],
                               "handle_axis_world": _r(ng["tank_handle"]["axis"]), "approach_distance_m": 0.08, "grip_template": "knob_grip"}
     bb = m["overall_bbox"]
-    for a in ("cradle_rest", "group_locked", "cup_place", "hot_water_place", "scale_place", "deck_place", "hopper_fill", "tank_fill", "burr_seat", "top_shelf", "deck_end_left"):
+    for a in ("cradle_rest", "group_locked", "cup_place", "hot_water_place", "scale_place", "deck_place", "hopper_fill", "tank_fill", "burr_seat", "top_shelf", "deck_end_left",
+              "deck_end_right_front", "deck_end_right_back"):
         anchors[a] = {"parent_part": "body", "position_m": _r(ng[a]["center"]), "rotation_wxyz": [1.0, 0.0, 0.0, 0.0]}
     # plan 2 Task 4: the hopper, its lid and the upper burr are props seated on the device. The hopper's home is its seat (it seats and
     # unseats with a twist of ± twist_rad, as the portafilter locks); hopper_fill (the pour-in point) is the seated hopper's rim, a place

@@ -741,6 +741,28 @@ anchors:
     - 0.0
     - 0.0
     - 0.0
+  deck_end_right_front:
+    parent_part: body
+    position_m:
+    - 0.151
+    - 0.06
+    - 0.1705
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  deck_end_right_back:
+    parent_part: body
+    position_m:
+    - 0.151
+    - 0.135
+    - 0.1705
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
   hopper_seat:
     parent_part: body
     position_m:

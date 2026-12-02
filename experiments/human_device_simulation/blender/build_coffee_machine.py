@@ -267,6 +267,8 @@ def main():
         push_button(kid, sx0 + 0.045, s_front, BOT + 0.007, 0.0055)
     scale_place = (sx0, sy0, BOT + 0.018)
     deck_place = (0.045, 0.085, TOP + 0.003)
+    deck_end_right_front = (0.151, 0.060, TOP + 0.003)                     # coffee_manual_coverage batch 1: the deck plate's right end outside the rail (it overhangs
+    deck_end_right_back = (0.151, 0.135, TOP + 0.003)                      # the shell toward the scale): the spare 1 CUP basket in front, the Razor behind
     top_shelf = (0.085, -0.075, TOP)                                       # plan 2 Task 4: the free machine top right of the hopper, in front of the deck (the cloth's home)
     deck_end_left = (-0.061, 0.085, TOP + 0.003)                           # the deck's left end outside the rail (the cleaning disc's home; deck_place stays free)
 
@@ -359,6 +361,8 @@ def main():
         "hot_water_place": {"center": list(hot_water_place), "note": "cup / glass origin on the grid under the hot-water outlet"},
         "scale_place": {"center": list(scale_place), "note": "prop origin on the scale pan"},
         "deck_place": {"center": list(deck_place), "note": "prop origin on the cup-warming deck"},
+        "deck_end_right_front": {"center": list(deck_end_right_front), "note": "prop origin on the deck plate's right end outside the rail, front (the spare basket)"},
+        "deck_end_right_back": {"center": list(deck_end_right_back), "note": "prop origin on the deck plate's right end outside the rail, back (the Razor)"},
         "hopper_fill": {"center": list(hopper_rim), "note": "the seated hopper's rim: where beans are poured in (lid off) and where the lid sits"},
         "tank_fill": {"center": list(tank_fill), "note": "the open back half of the tank top"},
         "scale_face": {"center": list(scale_face_c), "normal": [0, -1, 0]},

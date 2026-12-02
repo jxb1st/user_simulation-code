@@ -78,8 +78,12 @@ class Session:
                     raise KeyError(f"initial_state.at: no object {pid!r} in the scene")
                 if anchor not in self.graph.anchors:
                     raise KeyError(f"initial_state.at: no place {anchor!r} in the scene")
+                riders = self.ex._riders(self.graph.by_id[pid]) if hasattr(self.ex, "_riders") else []   # what rests on it at home goes with it
+                before = self.state.pos(self.graph.by_id[pid]).copy()                                       # (the basket seated in the portafilter)
                 self.state.obj_at[pid] = anchor
                 self.state.positions[pid] = np.asarray(self.graph.anchors[anchor]["position"], float)
+                for rid in riders:
+                    self.state.positions[rid] = self.state.pos(self.graph.by_id[rid]) + self.state.positions[pid] - before
                 display.update(self.logic.on_move(self.graph.by_id[pid], anchor))
                 self.initial_at[pid] = anchor
             self.logic.note = None

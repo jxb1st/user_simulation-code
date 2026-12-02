@@ -62,7 +62,7 @@ def test_each_device_has_its_own_command_list(spaces):
     for scene, (_, space) in spaces.items():
         assert set(space["unavailable"]) == set(UNAVAILABLE)
         if "family_set" in space:                                     # the coffee machine's own set (minimal-actions re-cut): 17 primitives, `set` and `go_to` dropped
-            assert len(space["families"]) == 17 and set(space["families"]) >= {"look_at", "read", "wait", "press", "turn", "open", "close", "move", "pour", "add"}
+            assert len(space["families"]) == 18 and set(space["families"]) >= {"look_at", "read", "wait", "press", "turn", "open", "close", "move", "pour", "add"}
         else:
             assert set(space["families"]) == set(COMMANDS)
         assert space["rules"][0].startswith("Feet are fixed")
@@ -182,7 +182,7 @@ def test_coffee_coverage_comes_from_the_corpus_family_matrix(spaces):
     from coffee_coverage import family_matrix
     m = family_matrix()
     fams = spaces["coffee_machine"][1]["families"]
-    assert list(m) == list(fams) and len(m) == 17
+    assert list(m) == list(fams) and len(m) == 18
     assert all(len(ids) >= 1 for ids in m.values()) and {"press", "move", "pour", "add", "wait", "read", "grind"} <= set(m)
 
 
@@ -198,8 +198,8 @@ def test_space_page_coffee_section_is_primitives_only(spaces):
     doc = json.loads((outputs_dir(load_project_config()) / "semantic" / "coffee_coverage.json").read_text())
     html = space_page.set_section_html("coffee_machine", space, doc)
     assert "Three layers" not in html
-    assert "<h3>Primitives</h3>" in html and html.count('class="cmd"') == 17 and '<details class="vocab">' in html
-    assert "17 primitives (10 coffee + 7 generic)" in html and "aliases" not in html and "procedures" not in html
+    assert "<h3>Primitives</h3>" in html and html.count('class="cmd"') == 18 and '<details class="vocab">' in html
+    assert "18 primitives (11 coffee + 7 generic)" in html and "aliases" not in html and "procedures" not in html
     assert "<h3>Aliases</h3>" not in html and "<h3>Procedures</h3>" not in html and '<details class="proc">' not in html
     assert "× task" not in html and '<table class="fmatrix">' not in html and "<h3>Diversity</h3>" not in html and "entropy" not in html
 
@@ -291,7 +291,7 @@ def test_pour_and_add_in_the_text_block_and_on_the_page(spaces):
     assert "      pour — " in text and "          <pourqty> — an amount with its unit" in text and "          <substance> — beans, grounds, water, milk, ice" in text
     assert "          also: dose the portafilter from the dosing cup" in text                      # an alias is listed under its primitive
     assert "not in this executor" not in FAMILIES["pour"][1] and "not in this executor" not in FAMILIES["add"][1]
-    assert space_page.commands_html(coffee).count('class="cmd"') == 17
+    assert space_page.commands_html(coffee).count('class="cmd"') == 18
     for bad in ("key_", "btn_", "cavity_place", "prop_home", "_fill", "fx_"):
         assert bad not in text
 
@@ -342,7 +342,7 @@ def test_turn1_prompt_is_byte_identical_after_the_state_line_reads_the_graph(pid
 def test_coffee_space_lists_its_own_families_and_others_keep_the_generic_ten():
     s = Session("coffee_machine")
     fams = list(s.space["families"])
-    assert len(fams) == 17 and fams[:2] == ["look_at", "read"] and "grind" in fams and s.space["family_set"] == "coffee_machine"
+    assert len(fams) == 18 and fams[:2] == ["look_at", "read"] and "grind" in fams and s.space["family_set"] == "coffee_machine"
     assert [a["id"] for a in s.space["aliases"]][:2] == ["power", "select_filter"]
     assert any("grind" in t for t in s.space["families"]["grind"]["templates"])
     p = Session("microwave_v2")

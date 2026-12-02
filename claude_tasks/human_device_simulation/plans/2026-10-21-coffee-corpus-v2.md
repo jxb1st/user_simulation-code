@@ -91,3 +91,12 @@ plan), `C` = CPU-only. Sub-goal conditions are unchanged; the Notes column says 
 | clean_cycle (—) | move the cleaning disc on the portafilter · add 1 tablet of cleaning tablets into the portafilter · lock the portafilter into the group head · hold the 1 CUP key for 3 seconds · wait until the cleaning cycle ends · unlock the portafilter · move the cleaning disc back where it was |
 | descale (—) | slide out the water tank · pour 100 mL of descaler from the descaler into the water tank · pour up to 1000 mL of water from the water pitcher into the water tank · slide in the water tank · hold the 2 CUP key for 5 seconds · wait until the descaling cycle ends |
 | clean_grinder (—) | move the hopper lid on the top deck · move the hopper on the scale · move the burr under the group head · brush the grinder throat with the grinder brush · brush out the grinder · move the burr back where it was · move the hopper back where it was · move the hopper lid back where it was |
+
+## 2026-12-01 — coffee_manual_coverage batch 1: the corpus takes the new accessories
+
+Six programs gained sentences so that the new primitive and props meet rules R1 / R2 (every primitive in ≥ 3 tasks, every prop in ≥ 2
+sentences): `distribute_tamp`, `lungo`, `ristretto` set the dose to 20 g and end the tamp with `trim the dose with the Razor` (the puck
+cut to the 2 CUP basket's 18 g); `bean_to_cup` doses the portafilter through the dosing funnel; `clean_cycle` and `espresso_single` swap
+the 1 CUP basket in (`move the 2 cup basket beside the machine`, `move the 1 cup basket into the portafilter`; the clean cycle swaps back).
+Replay: 40/40 tasks, 504/504 sentences, 81/81 sub-goals, 18/18 primitives, no long tail. The published videos of these tasks predate the
+change (re-render pending, as before).

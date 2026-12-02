@@ -133,7 +133,11 @@ def prop_home_pose(sc, dev, placement):
     if "at_anchor" in placement:
         if "position_xy_m" in placement or "yaw_rad" in placement:
             raise ValueError(f"prop {placement['id']!r}: give either at_anchor or position_xy_m / yaw_rad, not both")
-        a = anchor_world(sc, dev, placement["at_anchor"])
+        if placement["at_anchor"] in sc.get("anchors", {}):               # a scene-level place (the basket seat on the portafilter at its home)
+            a = dict(sc["anchors"][placement["at_anchor"]])
+            a = {"position": np.asarray(a["position_m"], float), "rotation_wxyz": np.asarray(a.get("rotation_wxyz", [1.0, 0.0, 0.0, 0.0]), float)}
+        else:
+            a = anchor_world(sc, dev, placement["at_anchor"])
         if "rotation_wxyz" not in a:
             raise ValueError(f"prop {placement['id']!r}: anchor {placement['at_anchor']!r} is a hand anchor (no rotation_wxyz), not a place")
         return np.asarray(a["position"], float), np.asarray(a["rotation_wxyz"], float)

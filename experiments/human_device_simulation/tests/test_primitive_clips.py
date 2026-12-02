@@ -10,7 +10,7 @@ from device_video.semantic.family_set import load_set, parse_with
 def test_clips_config_covers_every_primitive_of_the_set_once_in_table_order():
     clips = C.load_clips()
     fs = load_set("coffee_machine")
-    assert [c["id"] for c in clips] == [f.id for f in fs.families] and len(clips) == 17
+    assert [c["id"] for c in clips] == [f.id for f in fs.families] and len(clips) == 18
     for c in clips:
         assert c["scene"] == "coffee_machine" and c["view"] in C.VIEWS and 1 <= len(c["sentences"]) <= 2
         assert c["slot"] == len(c["before"]) and isinstance(c["after"], list) and c["note"]
@@ -37,7 +37,7 @@ def test_program_yaml_has_the_setup_the_primitive_sentences_and_the_metadata():
 def test_write_programs_writes_seventeen_files_idempotently(tmp_path):
     clips = C.load_clips()
     paths = C.write_programs(clips, tmp_path)
-    assert [p.name for p in paths] == [f"prim_{c['id']}.yaml" for c in clips] and len(paths) == 17
+    assert [p.name for p in paths] == [f"prim_{c['id']}.yaml" for c in clips] and len(paths) == 18
     assert (tmp_path / "prim_grind.yaml").read_text().startswith(C.HEADER)
     prog = yaml.safe_load((tmp_path / "prim_grind.yaml").read_text())
     assert prog["primitive"]["family"] == "grind" and prog["actions"] == ["grind 14 g"] and prog["start_state"] == {"at": {"portafilter": "cradle_rest"}}

@@ -14,7 +14,11 @@ start_state:
     clean_light: true
 actions:
 - check the tablet tub
+- move the 2 cup basket beside the machine
+- move the 1 cup basket into the portafilter
 - proc: clean_cycle
+- move the 1 cup basket back where it was
+- move the 2 cup basket into the portafilter
 subgoals:
 - id: cleaned
   words: CLEAN light off, disc back home, one tablet used (9 left)

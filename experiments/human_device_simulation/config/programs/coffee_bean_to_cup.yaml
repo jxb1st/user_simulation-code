@@ -23,8 +23,10 @@ actions:
 - wait until the grinder stops
 - move the dosing cup on the scale
 - read the scale
+- move the dosing funnel onto the portafilter
 - dose the portafilter from the dosing cup
 - move the dosing cup back where it was
+- move the dosing funnel back where it was
 - stir the grounds with the WDT tool
 - tamp the grounds with 15 kg
 - lock the portafilter in

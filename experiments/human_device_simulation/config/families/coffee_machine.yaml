@@ -190,6 +190,16 @@ families:
                ["brush the grinder throat with the grinder brush", {}], ["wipe the machine", {ref: "the machine"}]]
       refuse: ["clean the steam wand"]
 
+  - id: trim
+    generic: false
+    templates: ["trim the dose( with the Razor)?", "trim the puck( with the Razor)?", "trim the grounds( with the Razor)?", "level the dose with the Razor"]
+    slots: {}
+    meaning: "tamped grounds in the basket at the portafilter's home, more than the basket takes (1 CUP 10 g, 2 CUP 18 g) → the Razor's blade twisted on the rim cuts the puck to that dose, the excess scraped into the knock box (coffee_manual_coverage batch 1)"
+    view: detail
+    examples:
+      accept: [["trim the dose with the Razor", {}], ["trim the puck", {}], ["level the dose with the Razor", {}]]
+      refuse: ["trim the milk"]
+
 # Aliases: one primitive sentence under another name. `args` = the primitive's arguments as text with {slot} substitution;
 # `computed: true` = CoffeeExpander.ALIASES[id] builds the primitive request from the state (and may refuse, or accept as a no-op).
 aliases:

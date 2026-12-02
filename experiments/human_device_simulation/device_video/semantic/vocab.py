@@ -53,6 +53,13 @@ PROP_NAMES = {
     "hopper": ["hopper", "bean hopper", "grinder hopper", "beans hopper"],
     "hopper_lid": ["hopper lid", "lid", "bean hopper lid", "grinder lid"],
     "burr": ["burr", "upper burr", "grinder burr", "top burr"],
+    # coffee_manual_coverage batch 1 (2026-12-01): the filter baskets, the Razor and the dosing funnel
+    "basket_single_1": ["1 cup basket", "one cup basket", "single wall 1 cup basket", "1 cup single wall basket", "single 1 cup basket", "small basket"],
+    "basket_single_2": ["2 cup basket", "two cup basket", "single wall 2 cup basket", "2 cup single wall basket", "single 2 cup basket", "single wall basket", "basket", "filter basket"],
+    "basket_dual_1": ["dual wall 1 cup basket", "1 cup dual wall basket", "dual 1 cup basket", "double wall 1 cup basket", "pressurized 1 cup basket"],
+    "basket_dual_2": ["dual wall 2 cup basket", "2 cup dual wall basket", "dual 2 cup basket", "double wall 2 cup basket", "dual wall basket", "double wall basket", "pressurized basket"],
+    "razor": ["razor", "the razor", "razor tool", "dose trimmer", "dose trimming tool", "trimming tool"],
+    "dosing_funnel": ["dosing funnel", "funnel", "dosing ring"],
 }
 REGION_NAMES = {
     "zone_fl": ["front-left zone", "front left zone", "zone", "burner", "hob", "cooking zone", "ring", "element"],
@@ -70,7 +77,9 @@ REGION_NAMES = {
     "hopper_seat": ["hopper seat", "grinder top", "top of the grinder", "on the grinder top"], "burr_seat": ["burr seat", "grinder throat", "in the grinder throat"],
     "tank_filter_seat": ["filter seat", "tank filter seat", "filter holder in the tank"], "sink_in": ["into the sink", "in the sink"],
     "top_shelf": ["top shelf", "front of the machine top"], "deck_end_left": ["left end of the deck", "deck end"],
+    "deck_end_right_front": ["right end of the deck", "deck right front", "front of the deck's right end"], "deck_end_right_back": ["deck right back", "back of the deck's right end"],   # batch 1
     "knock_rest": ["on the knock box", "on the knockbox", "the bar of the knock box"],      # the object itself is grounded as knock_box; a move maps it to this place
+    "basket_seat": ["basket seat", "basket holder", "in the portafilter"], "funnel_seat": ["portafilter rim", "rim of the portafilter"],   # coffee_manual_coverage batch 1
     "paper_stack_place": ["paper tray", "tray", "tray well", "in the tray", "paper well"],
 }
 INSIDE_REGION = {   # device → the region "into <device>" means (its single loading place)

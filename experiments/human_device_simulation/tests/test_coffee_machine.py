@@ -50,7 +50,8 @@ def test_scene_anchor_resolves():
     assert abs(a["tamp_on_basket"]["position"][2] - 0.945) < 1e-6
     assert {p["id"] for p in sc["props"]} == {"portafilter", "tamper", "cup", "jug", "dosing_cup", "glass", "milk_carton", "water_pitcher", "ice_bucket", "scoop", "bean_bag", "knock_box",   # the station (2026-10-18)
                                               "cloth", "cleaning_disc", "tablet_tub", "descaler", "wdt_tool", "filter_cartridge", "filter_cartridge_new", "grinder_brush",
-                                              "glass_cup", "sink", "hopper", "hopper_lid", "burr"}                                      # plan 2 Task 4: 25 props
+                                              "glass_cup", "sink", "hopper", "hopper_lid", "burr",
+                                              "basket_single_1", "basket_single_2", "razor", "dosing_funnel"}   # coffee_manual_coverage batch 1                                      # plan 2 Task 4: 25 props
     homes = {p["id"]: p for p in r["props"]}
     for pid, anchor in (("hopper", "hopper_seat"), ("burr", "burr_seat"), ("filter_cartridge", "tank_filter_seat"), ("hopper_lid", "hopper_fill"),
                         ("cloth", "top_shelf"), ("cleaning_disc", "deck_end_left")):

@@ -10,12 +10,14 @@ corpus:
   tier: preparation
   rendered: false
 actions:
+- set the dose to 20 g
 - move the portafilter in the grinder cradle
 - grind
 - wait until the grinder stops
 - move the portafilter back where it was
 - break up the grounds
 - tamp the grounds with 15 kg
+- trim the dose with the Razor
 subgoals:
 - id: distributed
   words: grounds distributed

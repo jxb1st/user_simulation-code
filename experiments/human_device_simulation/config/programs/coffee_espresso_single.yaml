@@ -10,6 +10,8 @@ corpus:
   tier: drink
   rendered: false
 actions:
+- move the 2 cup basket beside the machine
+- move the 1 cup basket into the portafilter
 - move the portafilter in the grinder cradle
 - grind
 - wait until the grinder stops

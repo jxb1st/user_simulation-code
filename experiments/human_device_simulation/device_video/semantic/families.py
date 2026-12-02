@@ -633,9 +633,10 @@ class Expander:
         if not place_anchor.startswith("prop_home.") and float(np.linalg.norm(np.asarray(place_pos, float) - home)) < 0.005:
             place_anchor, place_pos, on_prop = f"prop_home.{obj.id}", home, None   # its own seat named as a place (the hopper onto the hopper seat) = back home
         riders = self._riders(obj)
-        radius = lambda e: float(min(e.extra["size"][0], e.extra["size"][1])) / 2          # body radius: the smaller footprint extent (handles stick out)
+        substrate = self._riders(self.g.by_id[on_prop]) if on_prop else []     # what rests on the prop the place sits on (the basket seated in the
+        radius = lambda e: float(min(e.extra["size"][0], e.extra["size"][1])) / 2          # portafilter) is part of that place, not an occupant
         for other in self.g.of_kind("object"):                                   # a place is taken when another prop's body stands there at the same height
-            if other.id in riders:
+            if other.id in riders or other.id in substrate:
                 continue
             dxy, dz = np.linalg.norm((self.state.pos(other) - place_pos)[:2]), abs(self.state.pos(other)[2] - place_pos[2])
             if place_anchor == f"prop_home.{obj.id}" and np.allclose(self.state.pos(other), other.extra["home"]):

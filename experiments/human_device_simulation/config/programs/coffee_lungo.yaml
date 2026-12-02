@@ -15,12 +15,14 @@ actions:
     key: 2 CUP
     qty: 90 mL
 - set the grind size to medium
+- set the dose to 20 g
 - move the portafilter in the grinder cradle
 - grind
 - wait until the grinder stops
 - move the portafilter back where it was
 - break up the grounds
 - tamp firmly
+- trim the dose with the Razor
 - lock the portafilter in the group head
 - move the glass cup under the group head
 - proc: pull_shot

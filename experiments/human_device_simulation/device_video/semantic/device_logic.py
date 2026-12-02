@@ -592,6 +592,12 @@ class CoffeeMachineLogic(DeviceLogic):
     WAIT_CAP_S = 60.0                                                     # wait until <condition>: the cap unless `for at most <dur>` gives one
     MILK_POUR_MLS, MILK_TILT_DEG, ROSETTA_FOAM_ML = 20.0, 45, 80.0        # pour_milk: slow (mL / 20 s) at 45°; a rosetta needs ≥ 80 mL of foam
     WIPED = ("drip_tray", "machine", "counter")                           # the surfaces wipe marks `wiped` (the wand clears wand_dirty instead)
+    # coffee_manual_coverage batch 1 (2026-12-01): the filter baskets as props, the Razor, the dosing funnel
+    BASKETS = {"basket_single_1": ("single", 1), "basket_single_2": ("single", 2), "basket_dual_1": ("dual", 1), "basket_dual_2": ("dual", 2)}
+    BASKET_HOME = "basket_single_2"                                       # the basket whose home is the seat (config/scenes: at_anchor basket_seat)
+    BASKET_SEAT, FUNNEL_SEAT = "basket_seat", "funnel_seat"               # scene anchors on the portafilter at its home
+    NOMINAL_G = {1: 10.0, 2: 18.0}                                        # what a 1 CUP / 2 CUP basket takes (manual p. 19: 8–11 g, 16–19 g); the Razor trims to it
+    IDEAL_GRIND = 8.5                                                     # the flow a dual-wall basket regulates to, whatever the grind size (flow_mls' centre)
     PANEL_KEYS = ("1 cup", "2 cup", "program", "filter size")             # keys that do nothing while the power is off
     STATE_FX_OWNERS = ("device", "steam_wand", "burr")                    # state effects that belong to no ledger row (lights, the wand's milk film,
                                                                           # the grounds dust on the upper burr while the grinder needs cleaning)
@@ -617,7 +623,7 @@ class CoffeeMachineLogic(DeviceLogic):
                     "effects": ["fx_brew", "gauge_needle", "display"], "subject": "cup_place"}}
     START_FIELDS = {"power": "bool", "filter": "filter", "programmed_ml": "programmed", "group_dirty": "bool", "wand_dirty": "bool",
                     "filter_age": "count", "clean_light": "bool", "descale_light": "bool", "grinder_clean": "bool", "backflush_cycles": "count",
-                    "tamped_kpa": "number", "distributed": "bool", "milk_temp_c": "number", "foam_ml": "number", "swirled": "bool", "tapped": "bool",
+                    "tamped_kpa": "number", "distributed": "bool", "trimmed": "bool", "milk_temp_c": "number", "foam_ml": "number", "swirled": "bool", "tapped": "bool",
                     "warm": "cups", "rosetta": "cups", "clean": "clean"}  # `start_state.device` keys → value kind
     START_DERIVED = {"tray_ml": "ledger.drip_tray", "knock_box_pucks": "ledger.knock_box", "tank_ml": "ledger.water_tank", "beans_g": "ledger.hopper",
                      "grounds_g": "ledger.portafilter or ledger.dosing_cup", "puck": "ledger.portafilter.flags", "locked": "at: {portafilter: group_locked}",
@@ -673,7 +679,8 @@ class CoffeeMachineLogic(DeviceLogic):
         self.rosetta = set()                      # CUPS with a rosetta poured on the crema
         self.clean = {cid: True for cid in self.CLEANABLE}
         self.backflush_cycles = 0
-        self.wiped = set()                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
+        self.wiped = set()
+        self.trimmed = False                      # the puck was trimmed to the basket's dose with the Razor (batch 1)                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
         self.cycle = None                         # a cleaning cycle (CYCLES) from begin_cycle: {kind, …, t_s, ml_done, running}; running from its key press
         self.last_cycle = None                    # the finished cycle: {"kind", "ml"}
         self.emptying = None                      # empty / rinse: the ledger row the family's next pour empties the source into (on_pour)
@@ -719,7 +726,8 @@ class CoffeeMachineLogic(DeviceLogic):
                 "tray_ml": self.tray_ml(), "knock_box_pucks": self.knock_box_pucks(), "tank_ml": self.tank_ml(), "filter_age": self.filter_age,
                 "clean_light": self.clean_light, "descale_light": self.descale_light, "grinder_clean": self.grinder_clean,
                 "hopper_on": self.hopper_on(), "burr_on": self.burr_on(), "locked": self.locked, "backflush_cycles": self.backflush_cycles,
-                "wiped": sorted(self.wiped), "overflow_ml": round(self.overflow_ml, 3), "displays": {"scale": self.scale_text()}}
+                "wiped": sorted(self.wiped), "overflow_ml": round(self.overflow_ml, 3), "displays": {"scale": self.scale_text()},
+                "basket": self.basket(), "funnel_on": self.funnel_on(), "trimmed": self.trimmed}
 
     # ---- plan 2 Task 5: derived state (one helper per number; the ledger and `at` are the only sources)
     @property
@@ -760,12 +768,36 @@ class CoffeeMachineLogic(DeviceLogic):
             return "new"
         return "old" if "filter_cartridge" not in self.at else None
 
+    def basket(self):
+        """The filter basket seated in the portafilter: a basket prop moved onto the seat, else the one whose home is the seat while it is
+        at home (props at home are absent from `at`), else None (the portafilter is bare)."""
+        for pid in self.BASKETS:
+            if self.at.get(pid) == self.BASKET_SEAT:
+                return pid
+        return self.BASKET_HOME if self.BASKET_HOME not in self.at else None
+
+    def basket_kind(self):
+        """(wall, cups) of the seated basket: ("single" | "dual", 1 | 2), or (None, None)."""
+        b = self.basket()
+        return self.BASKETS[b] if b else (None, None)
+
+    def basket_words(self):
+        wall, cups = self.basket_kind()
+        return f"{wall} wall {'one' if cups == 1 else 'two'}-cup basket" if wall else "no basket"   # not "cup": the session would read the cup prop's id
+
+    def funnel_on(self):
+        return self.at.get("dosing_funnel") == self.FUNNEL_SEAT
+
+    def nominal_g(self):
+        return self.NOMINAL_G[self.basket_kind()[1]] if self.basket() else None
+
     def container_attrs(self, cid):
         """The corpus' container attributes of one ledger row (merged into its scene-graph node); {} for rows without any."""
         L = self.ledger
         if cid == "portafilter":
             return {"grounds_g": L.amount(cid, "grounds"), "tamped_kpa": self.tamped_kpa,     # kept equal to the flag (check_start_state, moves)
-                    "distributed": self.distributed, "puck": L.flag(cid, "puck"), "clean": self.clean[cid]}
+                    "distributed": self.distributed, "puck": L.flag(cid, "puck"), "clean": self.clean[cid],
+                    "basket": self.basket_words(), "trimmed": self.trimmed, "funnel_on": self.funnel_on()}
         if cid == "jug":
             return {"milk_ml": L.amount(cid, "milk"), "foam_ml": self.foam_ml, "milk_temp_c": self.milk_temp_c, "swirled": self.swirled,
                     "tapped": self.tapped, "clean": self.clean[cid]}
@@ -939,6 +971,32 @@ class CoffeeMachineLogic(DeviceLogic):
             return "portafilter is empty: nothing to tamp"
         if place_anchor == "cradle_rest" and obj.id not in ("portafilter", "dosing_cup"):
             return "only portafilter or dosing_cup go into the grinder cradle"   # a seated basket does not grind: the push does (fam_grind)
+        # coffee_manual_coverage batch 1: the baskets and the funnel seat on the portafilter at its home; a bare portafilter grinds nothing
+        seat_home = f"prop_home.{self.BASKET_HOME}"
+        if place_anchor == self.BASKET_SEAT and obj.id not in self.BASKETS:
+            return "only a filter basket goes into the basket seat"
+        if obj.id in self.BASKETS:
+            into_seat = place_anchor in (self.BASKET_SEAT, seat_home) and obj.id == (self.BASKET_HOME if place_anchor == seat_home else obj.id)
+            leaving = self.basket() == obj.id and not into_seat
+            if into_seat or leaving:
+                if "portafilter" in self.at:
+                    return "put portafilter back in its place first"
+                if self.funnel_on():
+                    return "take dosing_funnel off portafilter first"
+                if self.at.get("cleaning_disc") == "tamp_on_basket" or self.at.get("tamper") == "tamp_on_basket":
+                    return f"take {'cleaning_disc' if self.at.get('cleaning_disc') == 'tamp_on_basket' else 'tamper'} off portafilter first"
+            if into_seat and self.basket() not in (None, obj.id):
+                return f"take {self.basket()} out of portafilter first"
+            if leaving and self.ledger.amount("portafilter") > 0:
+                return f"portafilter holds {self.ledger.words('portafilter')}: knock it out or empty it first"
+        if obj.id == "dosing_funnel" and place_anchor == self.FUNNEL_SEAT:
+            if "portafilter" in self.at:
+                return "put portafilter back in its place first"
+            for pid in ("cleaning_disc", "tamper"):
+                if self.at.get(pid) == "tamp_on_basket":
+                    return f"take {pid} off portafilter first"
+        if obj.id in ("tamper", "cleaning_disc") and place_anchor == "tamp_on_basket" and self.funnel_on():
+            return "take dosing_funnel off portafilter first"
         return None
 
     def _cradle_reason(self):
@@ -995,8 +1053,10 @@ class CoffeeMachineLogic(DeviceLogic):
             return "blind"
         if self.ledger.flag("portafilter", "puck"):
             return "spent"
-        if self.ledger.amount("portafilter", "grounds") <= 0:
+        if self.ledger.amount("portafilter", "grounds") <= 0 or self.basket() is None:
             return "water"
+        if self.basket_kind()[0] == "dual":
+            return "espresso"                                             # a dual-wall basket regulates the pressure whatever the grind, dose or tamp (manual p. 18)
         return "espresso" if self.ledger.flag("portafilter", "tamped") else "untamped"
 
     def _cycle_for(self, label, hold_s):
@@ -1439,7 +1499,7 @@ class CoffeeMachineLogic(DeviceLogic):
         """mL/s of the open run: the grind size's flow for espresso, the coarsest grind's flow for an untamped shot, PURGE_MLS for water."""
         kind = self.shot["kind"]
         if kind == "espresso":
-            return self.flow_mls(self.grind_size())
+            return self.flow_mls(self.IDEAL_GRIND if self.basket_kind()[0] == "dual" else self.grind_size())
         if kind == "untamped":
             return self.flow_mls(self.GRIND_SIZE_RANGE[1])
         return self.PURGE_MLS
@@ -1498,6 +1558,8 @@ class CoffeeMachineLogic(DeviceLogic):
         beans = self.ledger.amount("hopper", "beans")
         if beans < g - 1e-9:
             return f"hopper holds only {beans:g} g of beans, {g:g} g asked"
+        if target == "portafilter" and self.basket() is None:
+            return "portafilter has no filter basket: fit one first"
         if target == "portafilter" and self.ledger.flag("portafilter", "puck"):
             return "a spent puck is in portafilter: knock it out first"
         if target == "portafilter" and self.locked:
@@ -1528,6 +1590,7 @@ class CoffeeMachineLogic(DeviceLogic):
         self.ledger.set_flag("portafilter", "tamped", False)
         self.tamped_kpa = 0.0
         self.distributed = False
+        self.trimmed = False
         self.ledger.add("knock_box", "puck", 1.0)
         return self.state_fx_delta(["portafilter", "knock_box"])
 
@@ -1559,6 +1622,8 @@ class CoffeeMachineLogic(DeviceLogic):
         tamp_on_basket, which sits on the portafilter's home and does not follow a moved portafilter."""
         if "portafilter" in self.at:
             return "put portafilter back in its place first"
+        if self.basket() is None:
+            return "portafilter has no filter basket: fit one first"
         if self.ledger.flag("portafilter", "puck"):
             return "a spent puck is in portafilter: knock it out first"
         if self.ledger.amount("portafilter", "grounds") <= 0:
@@ -1588,7 +1653,39 @@ class CoffeeMachineLogic(DeviceLogic):
         raise ValueError(f"{text!r}: tamp lightly, firmly or with <N> kg")
 
     def check_tamp(self):
+        if self.funnel_on():
+            return "take dosing_funnel off portafilter first"
         return self._basket_reason("tamp")
+
+    # ---- coffee_manual_coverage batch 1: the Razor
+    def check_trim(self):
+        """A reason the dose cannot be trimmed now: the portafilter away, no basket, no grounds, a spent puck, not tamped, the funnel on, or
+        nothing over the basket's dose."""
+        if "portafilter" in self.at:
+            return "put portafilter back in its place first"
+        if self.basket() is None:
+            return "portafilter has no filter basket"
+        if self.funnel_on():
+            return "take dosing_funnel off portafilter first"
+        g = self.ledger.amount("portafilter", "grounds")
+        if g <= 0:
+            return "portafilter is empty: nothing to trim"
+        if self.ledger.flag("portafilter", "puck"):
+            return "a spent puck is in portafilter: knock it out first"
+        if not self.ledger.flag("portafilter", "tamped"):
+            return "tamp the grounds first: the Razor trims a tamped puck"
+        if g <= self.nominal_g() + 1e-9:
+            return f"nothing to trim: {g:g} g is within the {self.nominal_g():g} g a {self.basket_words()} takes"
+        return None
+
+    def on_trim(self):
+        """The Razor cut the puck to the basket's dose: the excess leaves the ledger (scraped into the knock box, not counted there);
+        (excess g, the grounds column's level entry)."""
+        lv0 = self.level_snapshot()
+        excess = self.ledger.amount("portafilter", "grounds") - self.nominal_g()
+        self.ledger.remove("portafilter", "grounds", excess)
+        self.trimmed = True
+        return excess, self.level_entries(lv0)
 
     def on_tamp(self, kpa):
         """Tamp the grounds at `kpa`: the ledger flag and tamped_kpa, and the puck-height level entry. The full 22 g column (22 mm)
@@ -1952,7 +2049,11 @@ class CoffeeMachineLogic(DeviceLogic):
                 "with nothing under the wand it purges into the drip tray. Hot water runs from the hot-water outlet into whatever stands under it at 15 mL per second.",
                 "The scale shows the weight on it in grams; TARE zeroes it. The spent puck drops when the portafilter on the knock box is knocked.",
                 "Pouring moves what fits: the amount is capped by what the source holds and by the room in the destination; beans go into the hopper "
-                "only with its lid off; tamping needs grounds in the basket."]
+                "only with its lid off; tamping needs grounds in the basket.",
+                "The portafilter takes one filter basket (single or dual wall, 1 CUP or 2 CUP; it starts with the single wall 2 CUP basket): a basket "
+                "goes in and out only with the portafilter in its place, nothing on it and no grounds in it; without a basket the grinder refuses and a "
+                "key runs water. A dual-wall basket regulates the flow whatever the grind, dose or tamp. The dosing funnel sits on the rim (no tamping "
+                "with it on). The Razor trims a tamped puck to the basket's dose (1 CUP 10 g, 2 CUP 18 g), the excess into the knock box."]
 
     def state_fields(self):
         act = []
@@ -1968,7 +2069,7 @@ class CoffeeMachineLogic(DeviceLogic):
             act.append("programming")
         if self.cycle_running():
             act.append(f"{self.cycle['words']} running")
-        return {"power": "on" if self.power else "off", "mode": self.mode or "none", "activity": ", ".join(act) or "idle",
+        return {"power": "on" if self.power else "off", "mode": self.mode or "none", "activity": ", ".join(act) or "idle", "basket": self.basket_words(),
                 "steam dial": self.steam_position(), "grind size": str(int(round(self.grind_size()))), "dose": f"{self.dose_g():.0f} g",
                 "scale": self.scale_text(), **self.condition_words(), **({"last shot": self.last_shot} if self.last_shot else {})}
 

@@ -168,3 +168,18 @@ clips:
   sentences:
   - wipe the steam wand with the cloth
   note: Three strokes of the cloth; the milk film goes.
+- id: trim
+  view: detail
+  start_state:
+    device:
+      tamped_kpa: 15
+      distributed: true
+    ledger:
+      portafilter:
+        contents:
+          grounds: 22
+        flags:
+          tamped: true
+  sentences:
+  - trim the dose with the Razor
+  note: The Razor's shoulders rest on the basket rim and its blade twists across the tamped puck; the 4 g over the 2 CUP basket's 18 g are scraped off.

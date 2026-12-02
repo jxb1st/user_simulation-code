@@ -4,6 +4,7 @@ sequences motion (presses, dial turns, moves, pours, device waits); its precondi
 device_logic.CoffeeMachineLogic. All 35 coffee families of the table have their `fam_*` (Tasks 6–9)."""
 import copy
 import re
+import numpy as np
 
 from device_video import display as display_mod
 from device_video import motion as motion_mod
@@ -170,6 +171,38 @@ class CoffeeExpander(Expander):
             if twist_rad is not None and obj.id == "hopper" and hand_pref is None:
                 hand_pref = "right"                                       # the twist off / onto the seat at 1.42 m: the left hand is 1 mm short of it
         return super()._move_prop(obj, place_anchor, place_pos, on_prop, hand_pref, res, lift_m=lift_m, twist_rad=twist_rad)
+
+    SEAT_OF = {"basket_seat": "BASKETS", "funnel_seat": "dosing_funnel"}
+    PORTAFILTER_WORDS = ("portafilter", "filter holder", "handle", "basket", "portafilter basket", "basket seat", "basket holder")
+
+    def _place_target(self, req, res, obj):
+        """coffee_manual_coverage batch 1: a filter basket "into the portafilter" goes onto the basket seat, the dosing funnel "onto the
+        portafilter" onto its rim (the generic rule would pick the first place on the portafilter, the tamper's)."""
+        place = re.sub(r"^(?:the|a)\s+", "", (req.args.get("place") or "").strip().lower())
+        seat = "basket_seat" if obj.id in self.logic.BASKETS else ("funnel_seat" if obj.id == "dosing_funnel" else None)
+        if seat and not req.args.get("back") and place in self.PORTAFILTER_WORDS:
+            r = next(x for x in self.g.of_kind("region") if x.anchor == seat)
+            if float(np.linalg.norm((self.state.pos(self.g.by_id["portafilter"]) - self.g.by_id["portafilter"].extra["home"])[:2])) > 0.02:
+                raise _Reject("precondition_failed", f"portafilter is not at its home spot (it is {self.state.obj_at.get('portafilter')}); its {seat} is defined there")
+            res.grounded["place"] = {"phrase": req.args["place"], "ok": True, "entity": r.id, "candidates": [], "reason": "", "frame": "scene"}
+            home = self.g.by_id[obj.id].extra["home"]
+            if float(np.linalg.norm(r.pos - home)) < 0.005:              # the basket whose home is the seat: back home
+                return f"prop_home.{obj.id}", home, None
+            return seat, r.pos, "portafilter"
+        return super()._place_target(req, res, obj)
+
+    def _riders(self, obj):
+        """Props resting on `obj` ride along (Expander._riders), and so does a prop whose home is a place on `obj` while it is at home: the
+        basket seated in the portafilter (batch 1) goes with it into the cradle and the group head."""
+        riders = set(super()._riders(obj))
+        on_obj = [np.asarray(self.g.anchors[r.anchor]["position"], float) for r in self.g.of_kind("region") if r.extra.get("on_object") == obj.id]
+        if on_obj:
+            here = self.state.pos(obj)
+            for o in self.g.of_kind("object"):
+                if o.id != obj.id and self.state.obj_at.get(o.id) == f"prop_home.{o.id}" and any(np.linalg.norm(a - o.extra["home"]) < 0.005 for a in on_obj) \
+                        and float(np.linalg.norm((self.state.pos(o) - here)[:2])) < 0.02 and self.state.pos(o)[2] > here[2]:
+                    riders.add(o.id)
+        return sorted(riders)
 
     # ---- helpers
     def _move_to(self, obj, anchor, res, lift_m=None, hand=None, twist_rad=None):
@@ -566,6 +599,16 @@ class CoffeeExpander(Expander):
         self.logic.on_distribute()
         res.normalized.update({"turns": turns})
         res.feedback = f"distributed the {self.logic.ledger.amount('portafilter', 'grounds'):g} g of grounds in portafilter with wdt_tool and put it back"
+
+    def fam_trim(self, req, res):
+        """trim the dose (with the Razor): the Razor's shoulders on the basket rim, one twist of the blade across the tamped puck, the excess
+        over the basket's dose scraped off (the grounds column sinks to the dose), the Razor put back (coffee_manual_coverage batch 1)."""
+        self._check(self.logic.check_trim())
+        nominal = self.logic.nominal_g()
+        excess, level = self.logic.on_trim()
+        self._use_tool("razor", "tamp_on_basket", "twist", {"angle_rad": 0.8, "above_m": 0.0}, 1.4, res, hand=req.hand, level=level or None)
+        res.normalized.update({"excess_g": round(excess, 3), "dose_g": nominal})
+        res.feedback = f"trimmed the puck in portafilter to {nominal:g} g with razor ({excess:g} g scraped into knock_box) and put it back"
 
     def fam_tamp(self, req, res):
         """tamp the grounds lightly / firmly / with <N> kg: press the tamper down on the basket, from just above the rim through the heap

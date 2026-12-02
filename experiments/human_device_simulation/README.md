@@ -25,6 +25,11 @@ https://jxb1st.github.io/human_device_simulation/. Deferred for the demo: the St
 palm-push tray physics, 1080p final renders. See `STATUS.md` for what actually ran. Render engine: Cycles OptiX on H200
 (≈3 s/frame at 960×540, 32 spp); EEVEE headless hangs on nodes whose allocated GPU is not `/dev/nvidia0`.
 
+2026-12-01 (coffee_manual_coverage batch 1): the coffee station's filter baskets are props seated in the portafilter (`basket_single_1/2`, the
+dual-wall pair built but unplaced), plus the Razor dose trimmer (primitive `trim`, 18 primitives now) and the dosing funnel; scene anchors
+`basket_seat` / `funnel_seat` on the portafilter, device anchors `deck_end_right_front` / `_back`; `submit_jobs/human_device_simulation_assets.slurm`
+rebuilds the props, the machine and the scene. See `claude_tasks/coffee_manual_coverage/plans/2026-12-01-gap-closing-design.md`.
+
 ## Contents
 
 ```text

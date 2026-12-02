@@ -10,12 +10,14 @@ corpus:
   tier: drink
   rendered: true
 actions:
+- set the dose to 20 g
 - bring the portafilter into the grinder cradle
 - run the grinder
 - wait until the grinder stops
 - bring the portafilter back where it was
 - stir the grounds with the WDT tool
 - press the grounds down firmly
+- trim the puck with the Razor
 - lock the portafilter in
 - carry the glass cup under the group head
 - proc: brew_to

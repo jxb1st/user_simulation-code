@@ -220,3 +220,45 @@ props:
     grasps:
       handle_right: {position_m: [0.150, 0.0, 0.138], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 1.0, 0.0]}
     place_contact: bottom_centre
+  basket_single_1:                                   # coffee_manual_coverage batch 1: a filter basket (single wall, 1 cup)
+    object: prop.basket_single_1
+    mass_kg: 0.03
+    bbox: {min: [-0.0265, -0.0265, 0.0], max: [0.0265, 0.0265, 0.02]}
+    grasps:
+      rim: {position_m: [0.0265, 0.0, 0.018000000000000002], grip_template: pinch, approach_dir: [1.0, 0.0, 0.6]}
+    place_contact: bottom_centre
+  basket_single_2:                                   # coffee_manual_coverage batch 1: a filter basket (single wall, 2 cup)
+    object: prop.basket_single_2
+    mass_kg: 0.035
+    bbox: {min: [-0.0265, -0.0265, 0.0], max: [0.0265, 0.0265, 0.024]}
+    grasps:
+      rim: {position_m: [0.0265, 0.0, 0.022], grip_template: pinch, approach_dir: [1.0, 0.0, 0.6]}
+    place_contact: bottom_centre
+  basket_dual_1:                                   # coffee_manual_coverage batch 1: a filter basket (dual wall, 1 cup)
+    object: prop.basket_dual_1
+    mass_kg: 0.03
+    bbox: {min: [-0.0265, -0.0265, 0.0], max: [0.0265, 0.0265, 0.02]}
+    grasps:
+      rim: {position_m: [0.0265, 0.0, 0.018000000000000002], grip_template: pinch, approach_dir: [1.0, 0.0, 0.6]}
+    place_contact: bottom_centre
+  basket_dual_2:                                   # coffee_manual_coverage batch 1: a filter basket (dual wall, 2 cup)
+    object: prop.basket_dual_2
+    mass_kg: 0.035
+    bbox: {min: [-0.0265, -0.0265, 0.0], max: [0.0265, 0.0265, 0.024]}
+    grasps:
+      rim: {position_m: [0.0265, 0.0, 0.022], grip_template: pinch, approach_dir: [1.0, 0.0, 0.6]}
+    place_contact: bottom_centre
+  razor:                                             # the Razor dose trimmer (disc with shoulders, a knob on top)
+    object: prop.razor
+    mass_kg: 0.05
+    bbox: {min: [-0.032, -0.028, 0.0], max: [0.032, 0.028, 0.032]}
+    grasps:
+      knob: {position_m: [0.0, 0.0, 0.028], grip_template: pinch, approach_dir: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  dosing_funnel:                                     # the dosing funnel ring that sits on the portafilter's rim
+    object: prop.dosing_funnel
+    mass_kg: 0.06
+    bbox: {min: [-0.040, -0.040, 0.0], max: [0.040, 0.040, 0.030]}
+    grasps:
+      rim: {position_m: [0.040, 0.0, 0.028], grip_template: pinch, approach_dir: [1.0, 0.0, 0.6]}
+    place_contact: bottom_centre
