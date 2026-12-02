@@ -41,6 +41,10 @@ actions:
   args:
     dur: 2 seconds
 - wipe the steam wand with the cloth
+- remove the steam wand tip
+- unblock the steam wand tip with the pin
+- refit the steam wand tip
+- wipe the group head with the cloth
 - read the drip tray
 - proc: empty_tray
 - soak the cleaning disc in the sink for 20 minutes

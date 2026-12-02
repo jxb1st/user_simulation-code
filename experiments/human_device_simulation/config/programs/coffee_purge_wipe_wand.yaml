@@ -19,6 +19,9 @@ actions:
     dur: 2 seconds
 - swing in the steam wand
 - wipe the steam wand with the cloth
+- unscrew the steam wand tip with the cleaning tool
+- clear the steam wand tip with the pin
+- screw the steam wand tip back on
 subgoals:
 - id: purged
   words: steam wand purged (20 mL into the drip tray)

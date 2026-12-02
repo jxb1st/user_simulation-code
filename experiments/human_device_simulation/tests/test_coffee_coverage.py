@@ -22,7 +22,7 @@ needs_scenes = pytest.mark.skipif(not (SCENES / "kitchen_coffee_machine" / "scen
 @needs_scenes
 def test_matrix_rows_are_the_seventeen_primitives_in_set_order():
     fs = load_set("coffee_machine"); m = family_matrix()
-    assert list(m) == [f.id for f in fs.families] and len(m) == 22
+    assert list(m) == [f.id for f in fs.families] and len(m) == 25
     assert all(ids for ids in m.values()), [f for f, ids in m.items() if not ids]
 
 

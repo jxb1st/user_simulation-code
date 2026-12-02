@@ -31,6 +31,7 @@ actions:
 - proc: wipe_wand
 - tap the jug
 - pour the milk for latte art
+- swirl the glass cup
 - move the glass cup back where it was
 subgoals:
 - id: cortado

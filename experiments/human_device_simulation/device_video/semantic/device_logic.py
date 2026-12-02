@@ -593,7 +593,8 @@ class CoffeeMachineLogic(DeviceLogic):
     TEXTURES = {"microfoam": 50.0, "velvety": 80.0, "thick foam": 120.0}  # the foam a texture word asks for (wait until the milk is <texture>)
     WAIT_CAP_S = 60.0                                                     # wait until <condition>: the cap unless `for at most <dur>` gives one
     MILK_POUR_MLS, MILK_TILT_DEG, ROSETTA_FOAM_ML = 20.0, 45, 80.0        # pour_milk: slow (mL / 20 s) at 45°; a rosetta needs ≥ 80 mL of foam
-    WIPED = ("drip_tray", "machine", "counter")                           # the surfaces wipe marks `wiped` (the wand clears wand_dirty instead)
+    WIPED = ("drip_tray", "machine", "counter", "portafilter", "group_head")   # the surfaces wipe marks `wiped` (the wand clears wand_dirty instead; batch 6: the
+                                                                          # portafilter's rim and basket, the group head's shower screen)
     # coffee_manual_coverage batch 1 (2026-12-01): the filter baskets as props, the Razor, the dosing funnel
     BASKETS = {"basket_single_1": ("single", 1), "basket_single_2": ("single", 2), "basket_dual_1": ("dual", 1), "basket_dual_2": ("dual", 2)}
     BASKET_HOME = "basket_single_2"                                       # the basket whose home is the seat (config/scenes: at_anchor basket_seat)
@@ -619,6 +620,8 @@ class CoffeeMachineLogic(DeviceLogic):
     TEMP_MODE_S = 5.0                                                     # the window after PROGRAM + POWER
     RESET_HOLD_S = 3.0                                                    # PROGRAM held this long restores the default volumes and temperature
     COMBO_CLEAN_HOLD_S = 10.0
+    # coffee_manual_coverage batches 5–6: the wand tip and the cleaning tool; the burr well
+    BURR_WELL_G = 4.0                                                     # grounds left in the burr well after a grind: the grinder runs them out with the hopper empty
     PANEL_KEYS = ("1 cup", "2 cup", "program", "filter size")             # keys that do nothing while the power is off
     STATE_FX_OWNERS = ("device", "steam_wand", "burr")                    # state effects that belong to no ledger row (lights, the wand's milk film,
                                                                           # the grounds dust on the upper burr while the grinder needs cleaning)
@@ -645,7 +648,7 @@ class CoffeeMachineLogic(DeviceLogic):
     START_FIELDS = {"power": "bool", "filter": "filter", "programmed_ml": "programmed", "group_dirty": "bool", "wand_dirty": "bool",
                     "filter_age": "count", "clean_light": "bool", "descale_light": "bool", "grinder_clean": "bool", "backflush_cycles": "count",
                     "tamped_kpa": "number", "distributed": "bool", "trimmed": "bool", "milk_temp_c": "number", "foam_ml": "number", "swirled": "bool", "tapped": "bool",
-                    "heating_left_s": "number", "temp_offset_f": "number",
+                    "heating_left_s": "number", "temp_offset_f": "number", "wand_blocked": "bool", "burr_well_g": "number",
                     "warm": "cups", "rosetta": "cups", "clean": "clean"}  # `start_state.device` keys → value kind
     START_DERIVED = {"tray_ml": "ledger.drip_tray", "knock_box_pucks": "ledger.knock_box", "tank_ml": "ledger.water_tank", "beans_g": "ledger.hopper",
                      "grounds_g": "ledger.portafilter or ledger.dosing_cup", "puck": "ledger.portafilter.flags", "locked": "at: {portafilter: group_locked}",
@@ -711,7 +714,10 @@ class CoffeeMachineLogic(DeviceLogic):
         self.heating_left_s = 0.0                 # batch 4: seconds of heating left after POWER on (the machine starts ready)
         self.steam_heat_left_s = 0.0              # seconds before steam flows after the dial turns to steam
         self.temp_offset_f = 0                    # the water temperature offset set in the temperature mode (°F)
-        self.temp_mode_left_s = 0.0               # the temperature mode's window                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
+        self.temp_mode_left_s = 0.0               # the temperature mode's window
+        self.wand_tip_on = True                   # batch 5: the steam wand's tip screwed on (state effect fx_wand_tip)
+        self.wand_blocked = False                 # the tip's holes blocked (start_state); the pin clears it
+        self.burr_well_g = self.BURR_WELL_G       # batch 6: grounds in the burr well (the machine has been used; a grind leaves 4 g, brushing clears it)                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
         self.cycle = None                         # a cleaning cycle (CYCLES) from begin_cycle: {kind, …, t_s, ml_done, running}; running from its key press
         self.last_cycle = None                    # the finished cycle: {"kind", "ml"}
         self.emptying = None                      # empty / rinse: the ledger row the family's next pour empties the source into (on_pour)
@@ -762,7 +768,8 @@ class CoffeeMachineLogic(DeviceLogic):
                 "washed": sorted(self.washed), "soaking": {k: {"in": v["in"], "min": round((self.clock_s - v["t0"]) / 60, 2)} for k, v in self.soaking.items()},
                 "clock_s": round(self.clock_s, 2), "skipped_s": round(self.skipped_s, 1), "filter_date_months": self.filter_date_months,
                 "heating_left_s": round(self.heating_left_s, 1), "steam_ready": self.steam_position() != "off" and self.steam_heat_left_s <= 1e-9,
-                "temp_offset_f": self.temp_offset_f, "empty_me": self.tray_ml() >= self.EMPTY_ME_ML - 1e-9}
+                "temp_offset_f": self.temp_offset_f, "empty_me": self.tray_ml() >= self.EMPTY_ME_ML - 1e-9,
+                "wand_tip_on": self.wand_tip_on, "wand_blocked": self.wand_blocked, "burr_well_g": round(self.burr_well_g, 2)}
 
     # ---- plan 2 Task 5: derived state (one helper per number; the ledger and `at` are the only sources)
     @property
@@ -1057,8 +1064,8 @@ class CoffeeMachineLogic(DeviceLogic):
             return "put burr back in the grinder first"
         if not self.hopper_lid_on():
             return "put hopper_lid back on hopper first"
-        if self.ledger.amount("hopper", "beans") <= 0:
-            return "hopper is empty: add beans first"
+        if self.ledger.amount("hopper", "beans") <= 0 and self.burr_well_g <= 1e-9:
+            return "hopper is empty: add beans first"                     # batch 6: with grounds in the burr well the grinder runs them out
         return None
 
     def on_move(self, obj, place):
@@ -1370,6 +1377,8 @@ class CoffeeMachineLogic(DeviceLogic):
         elif cid == "steam_wand":
             if self.wand_dirty:
                 ids.add("fx_wand_milk")
+            if self.wand_tip_on:
+                ids.add("fx_wand_tip")                                    # batch 5
         elif cid == "burr":                                               # Task 9: the dust ring on the upper burr until the grinder is cleaned
             if not self.grinder_clean:
                 ids.add("fx_burr_grounds")
@@ -1440,18 +1449,27 @@ class CoffeeMachineLogic(DeviceLogic):
             lv0 = self.level_snapshot()                                   # fills before this chunk → level entries after it
             if self.grinding:
                 g = self.grinding
-                got = min(self.GRIND_RATE_G_S * dt, g["left_g"], self.ledger.amount("hopper", "beans"), self.ledger.room(g["target"]))
+                beans = self.ledger.amount("hopper", "beans")
+                got = min(self.GRIND_RATE_G_S * dt, g["left_g"], beans + self.burr_well_g, self.ledger.room(g["target"]))
                 if got > 0:
-                    self.ledger.transfer("hopper", g["target"], "beans", got)
-                    self.ledger.remove(g["target"], "beans", got)
-                    self.ledger.add(g["target"], "grounds", got)
+                    fresh = min(got, beans)                               # beans first, then the burr well's leftovers (batch 6)
+                    if fresh > 0:
+                        self.ledger.transfer("hopper", g["target"], "beans", fresh)
+                        self.ledger.remove(g["target"], "beans", fresh)
+                        self.ledger.add(g["target"], "grounds", fresh)
+                        g["fresh_g"] = g.get("fresh_g", 0.0) + fresh
+                    if got - fresh > 1e-9:
+                        self.ledger.add(g["target"], "grounds", got - fresh)
+                        self.burr_well_g = max(0.0, self.burr_well_g - (got - fresh))
                     g["left_g"] -= got
                     g["done_g"] += got
                     notes_grind += got
                     touched += ["hopper", g["target"]]
                 effects.append("fx_grind")
                 look = "cradle_rest"
-                if g["left_g"] <= 1e-9 or self.ledger.amount("hopper", "beans") <= 0 or self.ledger.room(g["target"]) <= 0:
+                if g["left_g"] <= 1e-9 or self.ledger.amount("hopper", "beans") + self.burr_well_g <= 1e-9 or self.ledger.room(g["target"]) <= 0:
+                    if g.get("fresh_g", 0.0) > 0:
+                        self.burr_well_g = self.BURR_WELL_G                # fresh grounds leave a few grams in the well
                     self.grinding = None
             subject = None
             if self.shot and not self.shot["done"]:
@@ -1731,6 +1749,23 @@ class CoffeeMachineLogic(DeviceLogic):
     def on_date_dial(self, months):
         self.filter_date_months = int(months)
 
+    # ---- batch 5: the wand tip and the cleaning tool
+    def check_tip(self, verb):
+        if self.steam_position() != "off":
+            return "turn the steam dial off first"
+        if verb == "unscrew" and not self.wand_tip_on:
+            return "the steam wand's tip is already off"
+        if verb == "screw" and self.wand_tip_on:
+            return "the steam wand's tip is already on"
+        return None
+
+    def on_tip(self, on):
+        self.wand_tip_on = bool(on)
+        return self.state_fx_delta(["steam_wand"])
+
+    def on_tip_cleared(self):
+        self.wand_blocked = False
+
     def check_skip(self):
         """A time skip needs the machine idle: nothing grinding, running, steaming or cycling."""
         if self.grinding:
@@ -1766,8 +1801,8 @@ class CoffeeMachineLogic(DeviceLogic):
         if reason:
             return reason
         beans = self.ledger.amount("hopper", "beans")
-        if beans < g - 1e-9:
-            return f"hopper holds only {beans:g} g of beans, {g:g} g asked"
+        if beans + self.burr_well_g < g - 1e-9 and not (beans <= 1e-9 and self.burr_well_g > 1e-9):   # an empty hopper: the grinder runs the throat's leftovers out
+            return f"hopper holds only {beans:g} g of beans" + (f" (and {self.burr_well_g:g} g sit in the throat)" if self.burr_well_g > 0 else "") + f", {g:g} g asked"
         if target == "portafilter" and self.basket() is None:
             return "portafilter has no filter basket: fit one first"
         if target == "portafilter" and self.ledger.flag("portafilter", "puck"):
@@ -1781,7 +1816,8 @@ class CoffeeMachineLogic(DeviceLogic):
     def arm_dose(self, target):
         """The push of the basket in the cradle against the switch (fam_grind): the grinder doses the dial's amount into `target` by
         itself, accruing in the following waits (wait_plan)."""
-        self.grinding = {"target": target, "left_g": self.dose_g(), "done_g": 0.0}
+        avail = self.ledger.amount("hopper", "beans") + self.burr_well_g
+        self.grinding = {"target": target, "left_g": min(self.dose_g(), avail) if self.ledger.amount("hopper", "beans") <= 1e-9 else self.dose_g(), "done_g": 0.0, "fresh_g": 0.0}
 
     def check_knock(self):
         """A reason the puck cannot be knocked out now: the portafilter not on the knock box bar, no spent puck, the box away from home."""
@@ -1936,6 +1972,14 @@ class CoffeeMachineLogic(DeviceLogic):
             return "the wand is still steaming: turn the steam dial off first"
         if target == "machine" and self._prop_at("deck_place"):
             return f"move {self._prop_at('deck_place')} off the top deck first"
+        if target == "portafilter":                                       # batch 6: the rim and the basket, at home with nothing on it
+            if "portafilter" in self.at:
+                return "put portafilter back in its place first"
+            for pid in ("tamper", "cleaning_disc", "dosing_funnel", "razor"):
+                if self.at.get(pid) in ("tamp_on_basket", self.FUNNEL_SEAT):
+                    return f"take {pid} off portafilter first"
+        if target == "group_head" and self.locked:
+            return "remove portafilter from the group head first"
         return None
 
     def on_wipe(self, target):
@@ -1947,6 +1991,8 @@ class CoffeeMachineLogic(DeviceLogic):
         if target not in self.WIPED:
             raise ValueError(f"no wipe target {target!r} ({', '.join(('steam_wand',) + self.WIPED)})")
         self.wiped.add(target)
+        if target == "group_head":
+            self.group_dirty = False                                      # batch 6: the shower screen wiped
         return []
 
     def check_handle_jug(self):
@@ -2049,6 +2095,7 @@ class CoffeeMachineLogic(DeviceLogic):
     def on_grinder_cleaned(self):
         """The brush cleaned the grinder: the dust ring on the upper burr goes (its state effects, ["-fx_burr_grounds"] when it showed)."""
         self.grinder_clean = True
+        self.burr_well_g = 0.0                                            # batch 6: the well brushed out
         return self.state_fx_delta(["burr"])
 
     # ---- model-facing descriptions
@@ -2291,6 +2338,9 @@ class CoffeeMachineLogic(DeviceLogic):
                 "10 s starts the cleaning cycle (disc and tablet locked in), PROGRAM + POWER opens a 5 s temperature mode in which PROGRAM, 1 CUP, 2 CUP, "
                 "FILTER SIZE or POWER sets the water temperature (default, +2, +4, −2, −4 °F); 2 CUP + POWER with descaler in the tank descales; PROGRAM "
                 "held 3 s restores the defaults. The drip tray's Empty Me! float rises at 150 mL.",
+                "The steam wand's tip unscrews with the cleaning tool (the dial off) and screws back on; the tool's pin clears the tip's holes. The cloth also "
+                "wipes the portafilter's rim and basket (at its home) and the group head's shower screen (the portafilter out: the group head clean); a cup "
+                "or glass is tapped or swirled like the jug. A grind leaves 4 g in the burr well, which the grinder runs out with the hopper empty.",
                 "The portafilter takes one filter basket (single or dual wall, 1 CUP or 2 CUP; it starts with the single wall 2 CUP basket): a basket "
                 "goes in and out only with the portafilter in its place, nothing on it and no grounds in it; without a basket the grinder refuses and a "
                 "key runs water. A dual-wall basket regulates the flow whatever the grind, dose or tamp. The dosing funnel sits on the rim (no tamping "

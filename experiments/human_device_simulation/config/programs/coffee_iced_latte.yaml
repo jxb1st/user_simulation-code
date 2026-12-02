@@ -25,6 +25,7 @@ actions:
   args:
     key: 2 CUP
 - pour the espresso from the glass cup into the glass
+- tap the glass on the counter
 - move the glass back where it was
 subgoals:
 - id: ice_milk

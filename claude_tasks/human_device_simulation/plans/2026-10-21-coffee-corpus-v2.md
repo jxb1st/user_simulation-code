@@ -107,3 +107,6 @@ Batch 3: `date_dial` — replace_filter is written out (the tank slid out, the o
 the date ring two months ahead, the tank slid in), start_of_day and weekly set the ring with the tank out. 21 primitives.
 Batch 4: `press_together` — the clean_cycle procedure turns the machine off and holds 1 CUP + 2 CUP + POWER 10 s, the descale procedure
 holds 2 CUP + POWER 5 s, program_shot ends in the temperature mode (PROGRAM + POWER, then 1 CUP). 22 primitives.
+Batches 5–6: `unscrew_tip` / `clear_tip` / `screw_tip` in purge_wipe_wand, end_of_day and weekly (which also wipe the group head);
+distribute_tamp, lungo, ristretto and espresso_double wipe the portafilter after tamping; latte, cappuccino and iced_latte tap the glass,
+flat_white and cortado swirl it; empty_hopper runs the grinder empty afterwards. 25 primitives, 567 sentences.

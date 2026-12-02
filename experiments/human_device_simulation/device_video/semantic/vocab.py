@@ -61,6 +61,7 @@ PROP_NAMES = {
     "razor": ["razor", "the razor", "razor tool", "dose trimmer", "dose trimming tool", "trimming tool"],
     "dosing_funnel": ["dosing funnel", "funnel", "dosing ring"],
     "filter_holder": ["water filter holder", "filter cartridge holder", "cartridge holder", "filter cup", "holder"],   # batch 3 ("filter holder" and "handle" are the portafilter's words)
+    "cleaning_tool": ["cleaning tool", "wand tool", "spanner", "pin tool", "tip tool"],   # batch 5
 }
 REGION_NAMES = {
     "zone_fl": ["front-left zone", "front left zone", "zone", "burner", "hob", "cooking zone", "ring", "element"],
@@ -80,6 +81,7 @@ REGION_NAMES = {
     "top_shelf": ["top shelf", "front of the machine top"], "deck_end_left": ["left end of the deck", "deck end"],
     "deck_end_right_front": ["right end of the deck", "deck right front", "front of the deck's right end"], "deck_end_right_back": ["deck right back", "back of the deck's right end"],   # batch 1
     "wash_spot": ["wash spot", "washing spot", "on the counter in front of the machine", "in front of the machine"],   # batch 2
+    "top_strip": ["top strip", "behind the cloth", "strip on the machine top"], "wand_tip_seat": ["steam wand tip", "wand tip", "tip of the steam wand"],   # batch 5
     "cup_in": ["into the cup", "in the cup"], "glass_in": ["into the glass", "in the glass"], "glass_cup_in": ["into the glass cup", "in the glass cup"],
     "knock_rest": ["on the knock box", "on the knockbox", "the bar of the knock box"],      # the object itself is grounded as knock_box; a move maps it to this place
     "basket_seat": ["basket seat", "basket holder", "in the portafilter"], "funnel_seat": ["portafilter rim", "rim of the portafilter"],   # coffee_manual_coverage batch 1

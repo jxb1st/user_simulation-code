@@ -194,6 +194,8 @@ def write_yaml(measured_path, out_path):
                       "grip_template": grip}
     anchors["wand_grip"] = {"parent_part": "steam_wand", "position_m": _r(ng["wand_grip"]["center"]), "normal_world": [0.0, -1.0, 0.0],
                             "approach_distance_m": 0.06, "grip_template": "pinch"}
+    anchors["wand_tip_seat"] = {"parent_part": "steam_wand", "position_m": _r(ng["wand_tip_rest"]["center"]), "normal_world": [0.0, -1.0, 0.0],
+                                "approach_distance_m": 0.06, "grip_template": "pinch", "note": "the wand's tip: the cleaning tool works here (batch 5)"}
     anchors["gauge_face"] = {"parent_part": "body", "position_m": _r(ng["gauge"]["center"]), "normal_world": [0.0, -1.0, 0.0],
                              "note": "the pressure gauge's face: a camera subject (backflush), not a hand target"}       # plan 3 Task 1
     anchors["tray_lip"] = {"parent_part": "drip_tray", "position_m": _r(ng["tray_lip"]["center"]), "approach_dir_world": _r(ng["tray_lip"]["normal"]),
@@ -202,7 +204,7 @@ def write_yaml(measured_path, out_path):
                               "handle_axis_world": _r(ng["tank_handle"]["axis"]), "approach_distance_m": 0.08, "grip_template": "knob_grip"}
     bb = m["overall_bbox"]
     for a in ("cradle_rest", "group_locked", "cup_place", "hot_water_place", "scale_place", "deck_place", "hopper_fill", "tank_fill", "burr_seat", "top_shelf", "deck_end_left",
-              "deck_end_right_front", "deck_end_right_back"):
+              "deck_end_right_front", "deck_end_right_back", "top_strip"):
         anchors[a] = {"parent_part": "body", "position_m": _r(ng[a]["center"]), "rotation_wxyz": [1.0, 0.0, 0.0, 0.0]}
     # plan 2 Task 4: the hopper, its lid and the upper burr are props seated on the device. The hopper's home is its seat (it seats and
     # unseats with a twist of ± twist_rad, as the portafilter locks); hopper_fill (the pour-in point) is the seated hopper's rim, a place
@@ -240,6 +242,7 @@ def write_yaml(measured_path, out_path):
                                  "fx_led_filter_on": {"blender_objects": fx_objs("fx_led_filter_on"), "note": "the FILTER SIZE light lit while the double wall filter is selected (state effect)"},
                                  "fx_led_steam_on": {"blender_objects": fx_objs("fx_led_steam_on"), "note": "the STEAM / HOT WATER light lit once the steam or hot water is up to temperature (state effect; batch 4)"},
                                  "fx_tray_full": {"blender_objects": fx_objs("fx_tray_full"), "note": "the Empty Me! float risen while the drip tray holds 150 mL or more (state effect; batch 4)"},
+                                 "fx_wand_tip": {"blender_objects": fx_objs("fx_wand_tip"), "note": "the steam wand's tip, shown while screwed on (state effect; batch 5)"},
                                  "fx_tray_fill": {"blender_objects": fx_objs("fx_tray_fill"), "note": "water level in the drip tray's basin, one column scaled per frame (level effect; slides with the tray)"},
                                  "display": {"note": "button rings (material coffee_machine_display) brighten; the scale display (coffee_scale_display) shows grams"}},
         "catalog": {"open_pose": {"steam_wand": -0.6, "drip_tray": 0.05}, "view_dir": [0.9, -1.2, 0.55], "parts_view_dir": [0.35, -1.0, 0.3], "marker_r": 2.2,

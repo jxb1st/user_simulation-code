@@ -6,13 +6,11 @@
 # Written by hand on 2026-12-01 against config/families/coffee_machine.yaml, config/procedures/coffee_machine.yaml and
 # device_video/semantic/device_logic.py (CoffeeLogic).
 gaps:
-  wand_tip: "the steam wand tip and the cleaning tool: unscrew with the spanner, soak, clear the holes with the pin, screw back"
   key_combos: "waking the machine from sleep: the sleep timer (1 h idle) is not modelled"
   jug_height: "texturing by moving the jug: lowering it to stretch the milk, raising it to roll it — ours textures by time alone"
-  tank_lid: "the water tank's top lid: filling the tank in place"
   portable_scale: "a scale that moves under the group head, with a timer — ours is fixed on the counter"
-  surfaces: "wiping the portafilter rim, the inside of a basket or the group head; tapping or swirling a cup; stirring a drink"
-  grinder_empty: "running the grinder with the hopper empty (clearing the burr well), and the numbered upper-burr adjustment"
+  surfaces: "stirring a drink with a straw (no straw; a swirl instead)"
+  grinder_empty: "the numbered upper-burr adjustment (ours has one burr setting)"
   out: "not an interaction to simulate"
   repair: "disassembly beyond daily use: the advanced grinder cleaning (socket, nut, washers), the shower screen seal (Allen key), unplugging"
 videos:
@@ -100,12 +98,12 @@ videos:
   0svVY08RXic:
     - [1, mechanism, "move the hopper on the scale (lifts off with a twist; no knob)"]
     - [2, mechanism, "— (one move)"]
-    - [3, gap, grinder_empty]
+    - [3, mechanism, "— (the throat's leftovers are ground out, not picked out by hand)"]
     - [4, mechanism, "move the hopper back where it was"]
     - [5, mechanism, "— (seats with a twist)"]
     - [6, covered, "move the hopper lid back where it was"]
     - [7, covered, "set the grind size to 16"]
-    - [8, gap, grinder_empty]
+    - [8, covered, "move the portafilter into the grinder cradle; run the grinder (the hopper empty: the throat's 4 g run out)"]
     - [9, mechanism, "move the hopper on the scale"]
     - [10, mechanism, "move the burr under the group head (the wire handle and the twist are one move)"]
     - [11, mechanism, "— (one move)"]
@@ -182,7 +180,7 @@ videos:
     - [7, mechanism, "slide in the drip tray (no storage tray to slide)"]
     - [8, mechanism, "move the 2 cup basket beside the machine (pried out by hand; the seated basket lifts out with the portafilter at home)"]
     - [9, mechanism, "move the 2 cup basket into the portafilter (our 2 CUP basket is the single-wall one)"]
-    - [10, gap, surfaces]
+    - [10, covered, "wipe the basket dry (the cloth over the portafilter at its home)"]
     - [11, mechanism, "move the 1 cup basket back where it was (onto the deck, not into a drawer)"]
     - [12, covered, "slide in the drip tray"]
     - [13, covered, "select the double filter"]
@@ -200,7 +198,7 @@ videos:
     - [25, mechanism, "tamp the grounds firmly (no separate levelling twist)"]
     - [26, covered, "tamp the grounds with 15 kg"]
     - [27, covered, "— (part of tamp)"]
-    - [28, gap, surfaces]
+    - [28, covered, "wipe the portafilter rim"]
     - [29, covered, "lock the portafilter into the group head"]
     - [30, covered, "press the 2 CUP key"]
     - [31, covered, "move the glass cup under the group head"]
@@ -222,7 +220,7 @@ videos:
     - [47, covered, "pour the espresso from the glass cup into the glass"]
     - [48, covered, "swirl the jug; tap the jug on the counter"]
     - [49, covered, "pour the milk for latte art"]
-    - [50, gap, surfaces]
+    - [50, covered, "tap the glass on the counter"]
   e5cy30xiktM:
     - [1, covered, "move the glass cup under the hot water outlet"]
     - [2, covered, "turn the steam dial to hot water; wait until the glass cup holds 120 mL of hot water; turn the steam dial to off"]
@@ -245,16 +243,16 @@ videos:
     - [12, covered, "press the 2 CUP key"]
     - [13, covered, "wait until the shot stops"]
     - [14, covered, "pour the espresso from the jug into the glass"]
-    - [15, gap, surfaces]
+    - [15, mechanism, "swirl the glass (no straw to stir with)"]
   H9EQp-53oXw:
     - [1, covered, "wipe the steam wand with the cloth"]
     - [2, covered, "swing in the steam wand"]
     - [3, covered, "turn the steam dial to steam"]
     - [4, covered, "turn the steam dial to off"]
-    - [5, gap, wand_tip]
-    - [6, gap, wand_tip]
-    - [7, gap, wand_tip]
-    - [8, gap, wand_tip]
+    - [5, covered, "unscrew the steam wand tip with the cleaning tool"]
+    - [6, mechanism, "— (the tip is cleared where it is, not soaked: it never leaves the wand's place)"]
+    - [7, covered, "clear the steam wand tip with the pin"]
+    - [8, covered, "screw the steam wand tip back on"]
     - [9, covered, "swing in the steam wand"]
     - [10, covered, "turn the steam dial to steam"]
   66lF805c7Ys:
@@ -318,7 +316,7 @@ videos:
   BnIzjrVnlgc:
     - [1, covered, "turn the machine on"]
     - [2, covered, "lock the portafilter into the group head"]
-    - [3, gap, tank_lid]
+    - [3, mechanism, "read the water tank (no lid to open; the tank's back half is open)"]
     - [4, mechanism, "fill the water tank with 500 mL (ours slides the tank out; the real tank fills from the top)"]
     - [5, covered, "pour 120 g of beans from the bean bag into the hopper"]
     - [6, mechanism, "— (no storage drawer: the spare basket and the Razor sit on the deck's right end)"]
@@ -387,14 +385,14 @@ manual:
   texture_milk: {status: mechanism, gaps: [jug_height]}
   dial_in: {status: covered}
   after_extraction: {status: covered}
-  adjust_conical_burrs: {status: gap, gaps: [grinder_empty]}
+  adjust_conical_burrs: {status: mechanism, gaps: [grinder_empty], note: "the hopper off, the grinder run empty, the burr out and back: covered; no numbered burr setting"}
   cleaning_cycle: {status: covered}
   descale: {status: mechanism, note: "2 CUP + POWER enters descale mode; ours runs the coffee, steam and hot water components as one cycle"}
   clean_conical_burrs: {status: mechanism, gaps: [grinder_empty]}
   advanced_grinder_cleaning: {status: out, gaps: [repair]}
-  clean_steam_wand: {status: mechanism, gaps: [wand_tip], note: "wipe and purge are covered; the tip is not"}
+  clean_steam_wand: {status: covered, note: "the tip is unscrewed, cleared with the pin and refitted where it is (not soaked)"}
   clean_baskets_portafilter: {status: mechanism, note: "washed with the brush, soaked in the sink's water; the running-water rinse is the hot water outlet"}
-  clean_shower_screen: {status: mechanism, gaps: [surfaces], note: "the purge is covered; wiping the group head is not"}
+  clean_shower_screen: {status: covered}
   clean_drip_tray: {status: mechanism, note: "the tray is washed where it stands; no storage tray behind it"}
   clean_housing: {status: covered}
   store_machine: {status: mechanism, gaps: [repair], note: "everything but unplugging"}

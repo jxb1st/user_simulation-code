@@ -402,7 +402,6 @@ parts:
     - dev.coffee_machine.steam_wand.ball
     - dev.coffee_machine.steam_wand.grip
     - dev.coffee_machine.steam_wand.stub
-    - dev.coffee_machine.steam_wand.tip
     - dev.coffee_machine.steam_wand.tube
     pivot_object: dev.coffee_machine.steam_wand.pivot.steam_wand_swing
     joint_name: steam_wand_swing
@@ -581,6 +580,19 @@ anchors:
     - 0.0
     approach_distance_m: 0.06
     grip_template: pinch
+  wand_tip_seat:
+    parent_part: steam_wand
+    position_m:
+    - 0.2643
+    - -0.13
+    - -0.10153
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+    note: 'the wand''s tip: the cleaning tool works here (batch 5)'
   gauge_face:
     parent_part: body
     position_m:
@@ -764,6 +776,17 @@ anchors:
     - 0.0
     - 0.0
     - 0.0
+  top_strip:
+    parent_part: body
+    position_m:
+    - 0.085
+    - 0.0075
+    - 0.1675
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
   hopper_seat:
     parent_part: body
     position_m:
@@ -876,6 +899,10 @@ illustrative_effects:
     blender_objects:
     - dev.coffee_machine.drip_tray.fx_tray_full
     note: the Empty Me! float risen while the drip tray holds 150 mL or more (state effect; batch 4)
+  fx_wand_tip:
+    blender_objects:
+    - dev.coffee_machine.steam_wand.fx_wand_tip
+    note: the steam wand's tip, shown while screwed on (state effect; batch 5)
   fx_tray_fill:
     blender_objects:
     - dev.coffee_machine.drip_tray.fx_tray_fill

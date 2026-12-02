@@ -31,6 +31,7 @@ actions:
 - proc: wipe_wand
 - swirl the milk
 - pour 80 mL of milk from the jug into the glass cup slowly
+- swirl the glass cup
 - move the glass cup back where it was
 subgoals:
 - id: microfoam

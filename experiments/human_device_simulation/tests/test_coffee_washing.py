@@ -78,6 +78,6 @@ def test_wash_and_soak_are_primitives_with_clips():
     import yaml
     root = Path("/gpfs/projects/embodied3d/jianxu/interactive_model/experiments/human_device_simulation")
     ids = [f["id"] for f in yaml.safe_load((root / "config/families/coffee_machine.yaml").read_text())["families"]]
-    assert ids[-5:] == ["trim", "wash", "soak", "date_dial", "press_together"] and len(ids) == 22
+    assert ids[-8:] == ["trim", "wash", "soak", "date_dial", "press_together", "unscrew_tip", "screw_tip", "clear_tip"] and len(ids) == 25
     clips = yaml.safe_load((root / "config/primitive_clips.yaml").read_text())["clips"]
-    assert [c["id"] for c in clips][-5:] == ["trim", "wash", "soak", "date_dial", "press_together"]
+    assert [c["id"] for c in clips][-8:] == ["trim", "wash", "soak", "date_dial", "press_together", "unscrew_tip", "screw_tip", "clear_tip"]

@@ -3,12 +3,12 @@
  "title": "Coffee machine coverage: the Barista Express manual and real videos against our coffee-station simulation",
  "date": "2026-12-01",
  "status": "in-progress",
- "summary": "The checklist is one real espresso machine, the Breville Barista Express: its instruction book (48 tasks) and 21 public how-to videos split into 318 physical steps. After four batches of additions to the simulator (the filter baskets as parts, the Razor, the dosing funnel; washing, soaking, time skips; the water filter holder; the machine's heating, lights, key combinations and temperature mode), 96% of the steps in scope and 96% of the manual's tasks are covered by our coffee station's action space (13 steps are not, in 5 kinds of gap). Every drink is covered; what is missing is maintenance as physical work and the machine's own interface.",
+ "summary": "The checklist is one real espresso machine, the Breville Barista Express: its instruction book (48 tasks) and 21 public how-to videos split into 318 physical steps. After six batches of additions to the simulator (the filter baskets as parts, the Razor, the dosing funnel; washing, soaking, time skips; the water filter holder; the machine's heating, lights, key combinations and temperature mode; the steam wand tip and the cleaning tool; wiping, tapping, the burr well), 99% of the steps in scope and 98% of the manual's tasks are covered by our coffee station's action space (2 steps are not, in 1 kinds of gap). What remains uncovered is a scale that moves under the group head and a straw to stir with; what is covered by a different mechanism is marked and explained step by step.",
  "stats": [
   "48 manual tasks",
   "21 videos",
   "318 steps",
-  "96% covered"
+  "99% covered"
  ],
  "tags": [
   "coffee machine",

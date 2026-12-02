@@ -91,6 +91,6 @@ def test_trim_is_a_primitive_with_a_clip():
     import yaml
     fs = yaml.safe_load(Path("/gpfs/projects/embodied3d/jianxu/interactive_model/experiments/human_device_simulation/config/families/coffee_machine.yaml").read_text())
     ids = [f["id"] for f in fs["families"]]
-    assert "trim" in ids and len(ids) == 22
+    assert "trim" in ids and len(ids) == 25
     clips = yaml.safe_load(Path("/gpfs/projects/embodied3d/jianxu/interactive_model/experiments/human_device_simulation/config/primitive_clips.yaml").read_text())
     assert [c for c in clips["clips"] if c["id"] == "trim"][0]["sentences"] == ["trim the dose with the Razor"]

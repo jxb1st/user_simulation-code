@@ -223,3 +223,23 @@ clips:
   after:
   - press the 2 CUP key
   note: With the machine off, PROGRAM and POWER together open the temperature mode; the 2 CUP key then raises the water temperature by 4 °F.
+- id: unscrew_tip
+  view: detail
+  sentences:
+  - unscrew the steam wand tip with the cleaning tool
+  note: The cleaning tool's spanner twists the tip off the wand; the tip is a state effect that disappears.
+- id: screw_tip
+  view: detail
+  before:
+  - unscrew the steam wand tip with the cleaning tool
+  sentences:
+  - screw the steam wand tip back on
+  note: The tip comes back as the tool twists the other way.
+- id: clear_tip
+  view: detail
+  start_state:
+    device:
+      wand_blocked: true
+  sentences:
+  - clear the steam wand tip with the pin
+  note: The tool's pin is worked through the tip's holes; the blocked wand is clear.

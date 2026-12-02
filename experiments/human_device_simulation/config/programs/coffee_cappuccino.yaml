@@ -32,6 +32,7 @@ actions:
 - give the jug a swirl
 - knock the jug on the counter
 - pour 100 mL of milk from the jug into the glass cup slowly
+- tap the glass cup on the counter
 - move the glass cup back where it was
 subgoals:
 - id: foamed

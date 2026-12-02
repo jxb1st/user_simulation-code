@@ -27,6 +27,10 @@ actions:
 - read the drip tray
 - proc: empty_tray
 - wipe the drip tray with the cloth
+- wipe the group head with the cloth
+- unscrew the steam wand tip with the cleaning tool
+- clear the steam wand tip
+- screw the steam wand tip on
 - leave the cleaning disc to soak in the sink for 20 minutes
 - wait 20 minutes
 - move the cleaning disc back where it was

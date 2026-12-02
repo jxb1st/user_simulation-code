@@ -165,29 +165,29 @@ families:
 
   - id: swirl
     generic: false
-    templates: ["swirl the jug", "give the jug a swirl", "swirl the milk"]
-    slots: {}
-    meaning: "milk in the jug → swirled where it stands (the foam smooth, the bubbles hidden)"
+    templates: ["swirl <ref>", "give <ref> a swirl", "swirl the milk"]
+    slots: {ref: container}
+    meaning: "milk in the jug → swirled where it stands (the foam smooth, the bubbles hidden); a cup or glass holding a drink is swirled the same way (batch 6)"
     view: detail
     examples:
-      accept: [["swirl the jug", {}], ["give the jug a swirl", {}]]
+      accept: [["swirl the jug", {ref: "the jug"}], ["give the jug a swirl", {ref: "the jug"}], ["swirl the glass cup", {ref: "the glass cup"}]]
       refuse: ["tap the jug on the counter"]
 
   - id: tap
     generic: false
-    templates: ["tap the jug on the counter", "knock the jug on the counter", "tap the jug"]
-    slots: {}
-    meaning: "milk in the jug → tapped twice on the counter (the big bubbles gone)"
+    templates: ["tap <ref> on the counter", "knock <ref> on the counter", "tap <ref>"]
+    slots: {ref: container}
+    meaning: "milk in the jug → tapped twice on the counter (the big bubbles gone); a cup or glass holding a drink is tapped the same way (batch 6)"
     view: detail
     examples:
-      accept: [["tap the jug on the counter", {}], ["tap the jug", {}]]
-      refuse: ["tap the 2 CUP key"]
+      accept: [["tap the jug on the counter", {ref: "the jug"}], ["tap the jug", {ref: "the jug"}], ["tap the glass on the counter", {ref: "the glass"}]]
+      refuse: ["tap"]
 
   - id: wipe
     generic: false
     templates: ["wipe down <ref>", "wipe <ref>( with the cloth)?", "brush the grinder throat( with the grinder brush)?", "brush out the grinder"]
     slots: {ref: surface}
-    meaning: "the cloth over the steam wand (swung in), the drip tray, the machine or the counter: three strokes, wiped (the wand's milk film gone); the grinder brush through the throat with the hopper and the upper burr out: the burr's dust gone"
+    meaning: "the cloth over the steam wand (swung in), the drip tray, the machine, the counter, the portafilter's rim and basket (at its home, nothing on it: dried) or the group head's shower screen (the portafilter out: the group head clean): three strokes, wiped (the wand's milk film gone); the grinder brush through the throat with the hopper and the upper burr out: the burr's dust gone (batch 6 added the portafilter and the group head)"
     view: detail
     examples:
       accept: [["wipe the steam wand with the cloth", {ref: "the steam wand"}], ["wipe down the counter", {ref: "the counter"}],
@@ -246,6 +246,36 @@ families:
       accept: [["press the 1 CUP and 2 CUP and POWER keys together for 10 seconds", {k1: "the 1 CUP", k2: "2 CUP", k3: "POWER keys", dur: "10 seconds"}],
                ["press the PROGRAM and POWER keys together", {k1: "the PROGRAM", k2: "POWER keys"}], ["hold the 2 CUP and POWER keys together for 5 seconds", {k1: "the 2 CUP", k2: "POWER keys", dur: "5 seconds"}]]
       refuse: ["press the 1 CUP key and the jug"]
+
+  - id: unscrew_tip
+    generic: false
+    templates: ["unscrew the steam wand tip( with the cleaning tool)?", "remove the steam wand tip( with the cleaning tool)?", "take the tip off the steam wand"]
+    slots: {}
+    meaning: "the steam dial off → the cleaning tool's spanner twists the tip off the wand (the tip disappears from the wand; it is cleared where it is, not soaked) (coffee_manual_coverage batch 5)"
+    view: detail
+    examples:
+      accept: [["unscrew the steam wand tip with the cleaning tool", {}], ["remove the steam wand tip", {}]]
+      refuse: ["unscrew the jug"]
+
+  - id: screw_tip
+    generic: false
+    templates: ["screw the steam wand tip( back)? on", "screw the tip back onto the steam wand", "refit the steam wand tip", "put the steam wand tip back on"]
+    slots: {}
+    meaning: "the tip off → twisted back onto the wand with the cleaning tool (batch 5)"
+    view: detail
+    examples:
+      accept: [["screw the steam wand tip back on", {}], ["refit the steam wand tip", {}]]
+      refuse: ["screw the jug"]
+
+  - id: clear_tip
+    generic: false
+    templates: ["clear the steam wand tip with the pin", "unblock the steam wand tip( with the pin)?", "clear the holes of the steam wand tip", "clear the steam wand tip"]
+    slots: {}
+    meaning: "the steam dial off → the cleaning tool's pin worked through the tip's holes (on the wand or off it): the wand is unblocked (batch 5)"
+    view: detail
+    examples:
+      accept: [["clear the steam wand tip with the pin", {}], ["unblock the steam wand tip", {}]]
+      refuse: ["clear the jug"]
 
 # Aliases: one primitive sentence under another name. `args` = the primitive's arguments as text with {slot} substitution;
 # `computed: true` = CoffeeExpander.ALIASES[id] builds the primitive request from the state (and may refuse, or accept as a no-op).

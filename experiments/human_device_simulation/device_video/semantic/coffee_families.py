@@ -722,9 +722,14 @@ class CoffeeExpander(Expander):
     _WIPE = {"wand": ("steam_wand", "wand_wipe", {"axis": WAND_AXIS, "above_m": 0.0}),
              "tray": ("drip_tray", "tray_lip", {"axis": [1.0, 0.0, 0.0], "above_m": 0.012}),
              "machine": ("machine", "deck_place", {"axis": [1.0, 0.0, 0.0], "above_m": 0.005, "shift_xy_m": [0.030, 0.005]}),
-             "counter": ("counter", "counter_wipe", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0})}
+             "counter": ("counter", "counter_wipe", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0}),
+             "portafilter": ("portafilter", "tamp_on_basket", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0}),          # batch 6: the rim and the basket, dried
+             "group": ("group_head", "group_locked", {"axis": [1.0, 0.0, 0.0], "above_m": 0.045})}                  # the shower screen (the portafilter's basket-top height)
     WIPE_SITES = {"steam wand": _WIPE["wand"], "wand": _WIPE["wand"], "drip tray": _WIPE["tray"], "tray": _WIPE["tray"],
-                  "machine": _WIPE["machine"], "coffee machine": _WIPE["machine"], "counter": _WIPE["counter"]}
+                  "machine": _WIPE["machine"], "coffee machine": _WIPE["machine"], "counter": _WIPE["counter"],
+                  "portafilter": _WIPE["portafilter"], "portafilter rim": _WIPE["portafilter"], "rim": _WIPE["portafilter"], "basket": _WIPE["portafilter"],
+                  "filter basket": _WIPE["portafilter"], "2 cup basket": _WIPE["portafilter"], "1 cup basket": _WIPE["portafilter"], "portafilter dry": _WIPE["portafilter"],
+                  "basket dry": _WIPE["portafilter"], "group head": _WIPE["group"], "shower screen": _WIPE["group"], "group": _WIPE["group"]}
     # wipe <surface> → (logic target, the anchor, the stroke's axis / placement). The cloth's working end is its underside = its origin
     # (whole-plan review, Critical 1 / 2): wand_wipe is the stroke's centre beside the wand (the tip + 2 cm up its axis, 7 cm toward the
     # person: the flat 12 cm cloth's +Y edge 3 mm off the milk film, never through the wand), the stroke runs up and down the wand's
@@ -732,31 +737,58 @@ class CoffeeExpander(Expander):
     # side rails (deck_place + 5 mm), 3 cm right of the deck's centre and 5 mm back so it clears the cleaning disc at the deck's left
     # end and the seated hopper; on the counter (counter_wipe, clear of the WDT tool's home)
     WIPE_STROKE = {"length_m": 0.08, "strokes": 3}                       # design row 22: stroke ×3 (0.5 s each)
-    WIPE_IDS = {"machine": "coffee_machine"}                              # the entity a wiped target is named by (the session humanizes ids)
+    WIPE_IDS = {"machine": "coffee_machine", "group_head": "the group head"}                              # the entity a wiped target is named by (the session humanizes ids)
 
-    def _handle_jug(self, motion, params, motion_s, req, res):
-        """swirl / tap: the jug picked up where it stands and handled in place (one handle_prop step); a hand raised elsewhere retreats
-        first, the hand that just set the jug down does it straight away."""
-        self._check(self.logic.check_handle_jug())
-        jug = self.g.by_id["jug"]
-        hand = self._hand_for(self.state.pos(jug), req.hand)
-        if self.pending_retreat.get(hand) not in (None, self.state.obj_at["jug"]):
+    def _handle_vessel(self, req, res, motion, params, motion_s):
+        """swirl / tap: the jug (or, batch 6, a cup or glass holding a drink) picked up where it stands and handled in place (one
+        handle_prop step); a hand raised elsewhere retreats first, the hand that just set it down does it straight away."""
+        obj = self.ground(req.args.get("ref") or "the jug", ("object",), res, "target") if req.args.get("ref") and "milk" not in req.args["ref"] else self.g.by_id["jug"]
+        if obj.id == "jug":
+            self._check(self.logic.check_handle_jug())
+        elif obj.id not in self.logic.CUPS:
+            raise _Reject("unsupported", f"swirl or tap the jug, a cup or a glass, not {obj.id}")
+        elif self.logic.ledger.amount(obj.id) <= 1e-9:
+            raise _Reject("precondition_failed", f"{obj.id} is empty")
+        hand = self._hand_for(self.state.pos(obj), req.hand)
+        if self.pending_retreat.get(hand) not in (None, self.state.obj_at[obj.id]):
             self._flush_retreat()
-        self._handle_prop(jug, motion, params, motion_s, res, hand)
+        self._handle_prop(obj, motion, params, motion_s, res, hand)
+        return obj.id
 
     def fam_swirl(self, req, res):
-        """swirl the jug: two 15 mm circles where it stands (the foam smooths into the milk)."""
+        """swirl the jug (a cup, a glass): two 15 mm circles where it stands (the foam smooths into the milk)."""
         turns = 2
-        self._handle_jug("swirl", {"radius_m": 0.015, "turns": turns}, turns * 0.5, req, res)
-        self.logic.on_swirl()
-        res.feedback = "swirled jug twice where it stands: the foam is smooth"
+        cid = self._handle_vessel(req, res, "swirl", {"radius_m": 0.015, "turns": turns}, turns * 0.5)
+        if cid == "jug":
+            self.logic.on_swirl()
+        res.feedback = f"swirled {cid} twice where it stands" + (": the foam is smooth" if cid == "jug" else "")
 
     def fam_tap(self, req, res):
-        """tap the jug on the counter: lift it 3 cm and tap it down twice where it stands (the counter under it; the big bubbles pop)."""
+        """tap the jug (a cup, a glass) on the counter: lift it 3 cm and tap it down twice where it stands (the big bubbles pop)."""
         taps = 2
-        self._handle_jug("tap", {"lift_m": 0.03, "taps": taps}, taps * 0.4, req, res)
-        self.logic.on_tap()
-        res.feedback = "tapped jug twice on counter: the big bubbles are gone"
+        cid = self._handle_vessel(req, res, "tap", {"lift_m": 0.03, "taps": taps}, taps * 0.4)
+        if cid == "jug":
+            self.logic.on_tap()
+        res.feedback = f"tapped {cid} twice on counter" + (": the big bubbles are gone" if cid == "jug" else "")
+
+    def fam_unscrew_tip(self, req, res):
+        """unscrew the steam wand tip (with the cleaning tool): the tool's spanner twists the tip off at the wand (batch 5)."""
+        self._check(self.logic.check_tip("unscrew"))
+        fx = self.logic.on_tip(False)
+        self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": -1.2, "above_m": 0.0}, 1.2, res, hand=req.hand, state_fx=fx or None)
+        res.feedback = "unscrewed the steam wand's tip with cleaning_tool and put the tool back"
+
+    def fam_screw_tip(self, req, res):
+        self._check(self.logic.check_tip("screw"))
+        fx = self.logic.on_tip(True)
+        self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": 1.2, "above_m": 0.0}, 1.2, res, hand=req.hand, state_fx=fx or None)
+        res.feedback = "screwed the steam wand's tip back on with cleaning_tool and put the tool back"
+
+    def fam_clear_tip(self, req, res):
+        self._check(self.logic.check_tip("clear"))
+        self.logic.on_tip_cleared()
+        self._use_tool("cleaning_tool", "wand_tip_seat", "stir", {"radius_m": 0.002, "turns": 3, "above_m": 0.0}, 1.5, res, hand=req.hand)
+        res.feedback = "worked cleaning_tool's pin through the steam wand tip's holes and put the tool back: the wand is clear"
 
     def fam_wipe(self, req, res):
         """wipe <surface> (with the cloth): three strokes of the cloth over the steam wand (swung in), the drip tray, the machine or the
@@ -765,7 +797,7 @@ class CoffeeExpander(Expander):
             return self._brush(req, res)
         phrase = re.sub(r"^(?:the|a)\s+", "", " ".join(req.args["ref"].lower().split()))
         if phrase not in self.WIPE_SITES:
-            raise ValueError(f"cannot wipe {req.args['ref']!r}: the cloth wipes the steam wand, the drip tray, the machine or the counter")
+            raise ValueError(f"cannot wipe {req.args['ref']!r}: the cloth wipes the steam wand, the drip tray, the machine, the counter, the portafilter or the group head")
         target, anchor, place = self.WIPE_SITES[phrase]
         if target == "steam_wand" and self.logic.parts_open.get("steam_wand", 0.0) > 0.05:
             raise _Reject("precondition_failed", "swing steam_wand in first")

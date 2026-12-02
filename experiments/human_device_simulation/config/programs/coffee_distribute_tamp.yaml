@@ -18,6 +18,7 @@ actions:
 - break up the grounds
 - tamp the grounds with 15 kg
 - trim the dose with the Razor
+- wipe the portafilter with the cloth
 subgoals:
 - id: distributed
   words: grounds distributed

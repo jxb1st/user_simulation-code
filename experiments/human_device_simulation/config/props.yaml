@@ -269,3 +269,10 @@ props:
     grasps:
       rim: {position_m: [0.024, 0.0, 0.028], grip_template: pinch, approach_dir: [0.0, 0.0, 1.0]}
     place_contact: bottom_centre
+  cleaning_tool:                                     # coffee_manual_coverage batch 5: the flat tool with a pin and a spanner notch (the wand tip)
+    object: prop.cleaning_tool
+    mass_kg: 0.03
+    bbox: {min: [-0.049, -0.008, 0.0], max: [0.047, 0.008, 0.004]}
+    grasps:
+      handle: {position_m: [0.010, 0.0, 0.004], grip_template: pinch, approach_dir: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre

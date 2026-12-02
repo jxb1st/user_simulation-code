@@ -16,6 +16,10 @@ start_state:
         beans: 60
 actions:
 - proc: empty_hopper
+- move the portafilter into the grinder cradle
+- run the grinder
+- wait until the grinder stops
+- move the portafilter back where it was
 subgoals:
 - id: emptied
   words: hopper empty, 60 g more in the bean bag, hopper back on

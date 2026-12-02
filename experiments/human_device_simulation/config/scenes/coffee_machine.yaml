@@ -38,6 +38,7 @@ props:                                            # config/props.yaml entries on
   # middle). The dual-wall baskets exist as props (blender/build_props.py) but have no place on this counter.
   - {id: basket_single_1, at_anchor: deck_end_right_front}           # on the deck plate's right end, outside the rail (the counter's right side is full: the strip by the portafilter is the jug's steaming spot)
   - {id: razor, at_anchor: deck_end_right_back}
+  - {id: cleaning_tool, at_anchor: top_strip}                          # batch 5: on the machine top between the cloth and the deck
   - {id: dosing_funnel, position_xy_m: [0.60, 0.26], yaw_rad: 3.141592653589793}
   - {id: basket_single_2, at_anchor: basket_seat}                      # the basket the portafilter starts with (a scene anchor on the portafilter at its home)
   - {id: scoop, position_xy_m: [-0.2025, 0.2975], yaw_rad: -1.5707963267948966}   # in the gap between the sink and the machine, handle toward the user

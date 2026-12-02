@@ -9,7 +9,7 @@ is re-enacted as a simulated program and rendered, so the page shows the real vi
 
 **When:** started 2026-12-01. Page: https://jxb1st.github.io/coffee_manual_coverage/ (repository `jxb1st/coffee_manual_coverage`, built by `page/build_site.py`).
 
-**Status:** in progress — step 1 (the audit) done 2026-12-01: 21 videos / 318 steps, 79 % covered or covered by a different mechanism; 48 manual tasks, 74 %; 14 kinds of gap (`results/coffee_manual_coverage/tables/coverage.md`). Step 2 (closing the gaps in the simulator) and step 3 (re-enacting the videos, the page) to follow.
+**Status:** in progress — step 1 (the audit) done 2026-12-01: 21 videos / 318 steps, 79 % covered or covered by a different mechanism; 48 manual tasks, 74 %; 14 kinds of gap. Step 2 (closing the gaps in `human_device_simulation`, six batches, design `claude_tasks/coffee_manual_coverage/plans/2026-12-01-gap-closing-design.md`) done the same day: 99 % of the steps and 98 % of the tasks (`results/coffee_manual_coverage/tables/coverage.md`); the simulator has 25 primitives and its 40 corpus tasks still pass. Step 3 (re-enacting the videos as programs, baking, rendering, the side-by-side page) to follow.
 
 ## Contents
 

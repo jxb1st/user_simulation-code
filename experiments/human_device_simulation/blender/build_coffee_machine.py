@@ -278,6 +278,7 @@ def main():
     deck_end_right_back = (0.151, 0.135, TOP + 0.003)                      # the shell toward the scale): the spare 1 CUP basket in front, the Razor behind
     top_shelf = (0.085, -0.075, TOP)                                       # plan 2 Task 4: the free machine top right of the hopper, in front of the deck (the cloth's home)
     deck_end_left = (-0.061, 0.085, TOP + 0.003)                           # the deck's left end outside the rail (the cleaning disc's home; deck_place stays free)
+    top_strip = (0.085, 0.0075, TOP)                                       # batch 5: the strip between the cloth and the deck's front edge (the cleaning tool lies there)
 
     # ---- steam wand (hinge at the right-front corner, swings forward when negative) with a steam cone effect
     wp = (W / 2 + 0.012, FRONT + 0.035, 0.070)                               # ball joint just outside the right wall, near the front
@@ -299,7 +300,8 @@ def main():
     sleeve = cylinder(P + "steam_wand.grip", 0.0085, 0.045, grip_c, rubber, parent=wand_piv, vertices=20)
     sleeve.rotation_euler = (0.0, tilt, 0.0)
     tip = (wp[0] + 0.028 + math.sin(tilt) * L, wp[1], wp[2] - math.cos(tilt) * L)
-    cylinder(P + "steam_wand.tip", 0.004, 0.012, (tip[0] + math.sin(tilt) * 0.006, tip[1], tip[2] - math.cos(tilt) * 0.006), chrome, parent=wand_piv, vertices=12)
+    fxtip = cylinder(P + "steam_wand.fx_wand_tip", 0.004, 0.012, (tip[0] + math.sin(tilt) * 0.006, tip[1], tip[2] - math.cos(tilt) * 0.006), chrome, parent=wand_piv, vertices=12)
+    fxtip.hide_render = fxtip.hide_viewport = True                            # coffee_manual_coverage batch 5: the tip is a state effect, shown while screwed on
     fxs = cylinder(P + "steam_wand.fx_steam_cone", 0.004, 0.050, (tip[0] + math.sin(tilt) * 0.030, tip[1], tip[2] - math.cos(tilt) * 0.030), steam, parent=wand_piv, vertices=16)
     fxs.rotation_euler = (0.0, tilt, 0.0); fxs.scale = (1.0, 1.0, 1.0)
     fxs.hide_render = fxs.hide_viewport = True
@@ -367,6 +369,7 @@ def main():
         "tank_holder_seat": {"center": list(tank_holder_seat), "note": "filter holder origin on the tank floor (tank closed; batch 3)"},
         "top_shelf": {"center": list(top_shelf), "note": "prop origin on the machine top, front-right (free of the hopper and the deck)"},
         "deck_end_left": {"center": list(deck_end_left), "note": "prop origin on the cup-warming deck's left end, outside the rail"},
+        "top_strip": {"center": list(top_strip), "note": "prop origin on the machine top between the cloth's spot and the deck (the cleaning tool; batch 5)"},
         "hot_water_place": {"center": list(hot_water_place), "note": "cup / glass origin on the grid under the hot-water outlet"},
         "scale_place": {"center": list(scale_place), "note": "prop origin on the scale pan"},
         "deck_place": {"center": list(deck_place), "note": "prop origin on the cup-warming deck"},
