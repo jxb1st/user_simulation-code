@@ -307,7 +307,7 @@ def metrics_html(d):
     body = "".join(f"<tr><td>{_e(a)}</td><td>{_e(b)}</td><td>{_e(c)}</td><td class=\"small\">{_e(t)}</td></tr>" for a, b, c, t in rows)
     tail = d["long_tail"]
     lt = "; ".join(f"{k}: {', '.join(v) if v else 'none'}" for k, v in tail.items())
-    return ('<div class="actwrap"><table class="metrics"><thead><tr><th>metric</th><th>old corpus (45 families)</th><th>new corpus (18 primitives)</th><th>target</th></tr></thead>'
+    return ('<div class="actwrap"><table class="metrics"><thead><tr><th>metric</th><th>old corpus (45 families)</th><th>new corpus (20 primitives)</th><th>target</th></tr></thead>'
             f'<tbody>{body}</tbody></table></div><p class="small">Long tail — {_e(lt)}. Entropy over the primitives of all corpus sentences; pairs = (primitive, grounded object) '
             'exercised; a task interleaves when a `wait until` on a running shot, grinder or cycle comes after other work started since the process began.</p>')
 

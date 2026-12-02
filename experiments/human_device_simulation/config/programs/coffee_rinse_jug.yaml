@@ -17,6 +17,7 @@ actions:
 - proc: rinse
   args:
     container: the jug
+- scrub the jug with the brush
 subgoals:
 - id: rinsed
   words: jug clean, empty, home

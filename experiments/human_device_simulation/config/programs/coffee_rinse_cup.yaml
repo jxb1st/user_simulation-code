@@ -17,6 +17,7 @@ actions:
 - proc: rinse
   args:
     container: the glass cup
+- wash the glass cup
 subgoals:
 - id: rinsed
   words: glass cup clean, empty, home

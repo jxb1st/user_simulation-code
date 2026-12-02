@@ -598,6 +598,16 @@ class CoffeeMachineLogic(DeviceLogic):
     BASKET_SEAT, FUNNEL_SEAT = "basket_seat", "funnel_seat"               # scene anchors on the portafilter at its home
     NOMINAL_G = {1: 10.0, 2: 18.0}                                        # what a 1 CUP / 2 CUP basket takes (manual p. 19: 8–11 g, 16–19 g); the Razor trims to it
     IDEAL_GRIND = 8.5                                                     # the flow a dual-wall basket regulates to, whatever the grind size (flow_mls' centre)
+    # coffee_manual_coverage batch 2 (2026-12-01): washing and soaking
+    WASH_PARTS = ("drip_tray", "water_tank")                              # device parts scrubbed where they stand once slid out and emptied
+    WASH_PROPS = ("portafilter", "jug", "dosing_cup", "cup", "glass", "glass_cup", "cleaning_disc", "wdt_tool", "razor", "dosing_funnel", "hopper_lid",
+                  "burr", "scoop", "filter_cartridge", "filter_cartridge_new", "basket_single_1", "basket_single_2", "basket_dual_1", "basket_dual_2")
+    SOAKABLE = ("cleaning_disc", "filter_cartridge", "filter_cartridge_new", "basket_single_1", "basket_single_2", "basket_dual_1", "basket_dual_2")
+    SOAK_IN = {"cup": "cup_in", "glass": "glass_in", "glass_cup": "glass_cup_in", "sink": "sink_in"}   # vessel → the place inside it
+    SOAK_WATER_ML = {"cup": 60.0, "glass": 60.0, "glass_cup": 60.0, "sink": 200.0}   # the sink: an emptied drip tray's water is enough
+    SOAK_NEED_S = {"filter_cartridge_new": 300.0, "filter_cartridge": 300.0}   # the manual: a new cartridge 5 minutes; everything else 20 minutes
+    SOAK_DEFAULT_S = 1200.0
+    SKIP_MIN_S = 60.0                                                     # a wait this long with the machine idle is a time skip (one short idle step)
     PANEL_KEYS = ("1 cup", "2 cup", "program", "filter size")             # keys that do nothing while the power is off
     STATE_FX_OWNERS = ("device", "steam_wand", "burr")                    # state effects that belong to no ledger row (lights, the wand's milk film,
                                                                           # the grounds dust on the upper burr while the grinder needs cleaning)
@@ -680,7 +690,11 @@ class CoffeeMachineLogic(DeviceLogic):
         self.clean = {cid: True for cid in self.CLEANABLE}
         self.backflush_cycles = 0
         self.wiped = set()
-        self.trimmed = False                      # the puck was trimmed to the basket's dose with the Razor (batch 1)                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
+        self.trimmed = False                      # the puck was trimmed to the basket's dose with the Razor (batch 1)
+        self.washed = set()                       # props scrubbed with the brush or lifted clean out of a soak (batch 2)
+        self.soaking = {}                         # prop → {"in": vessel, "t0": clock_s, "need_s": s} while it lies in the water
+        self.clock_s = 0.0                        # the logic's clock (ticks and time skips)
+        self.skipped_s = 0.0                      # time skipped so far (idle minutes the video does not show)                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
         self.cycle = None                         # a cleaning cycle (CYCLES) from begin_cycle: {kind, …, t_s, ml_done, running}; running from its key press
         self.last_cycle = None                    # the finished cycle: {"kind", "ml"}
         self.emptying = None                      # empty / rinse: the ledger row the family's next pour empties the source into (on_pour)
@@ -727,7 +741,9 @@ class CoffeeMachineLogic(DeviceLogic):
                 "clean_light": self.clean_light, "descale_light": self.descale_light, "grinder_clean": self.grinder_clean,
                 "hopper_on": self.hopper_on(), "burr_on": self.burr_on(), "locked": self.locked, "backflush_cycles": self.backflush_cycles,
                 "wiped": sorted(self.wiped), "overflow_ml": round(self.overflow_ml, 3), "displays": {"scale": self.scale_text()},
-                "basket": self.basket(), "funnel_on": self.funnel_on(), "trimmed": self.trimmed}
+                "basket": self.basket(), "funnel_on": self.funnel_on(), "trimmed": self.trimmed,
+                "washed": sorted(self.washed), "soaking": {k: {"in": v["in"], "min": round((self.clock_s - v["t0"]) / 60, 2)} for k, v in self.soaking.items()},
+                "clock_s": round(self.clock_s, 2), "skipped_s": round(self.skipped_s, 1)}
 
     # ---- plan 2 Task 5: derived state (one helper per number; the ledger and `at` are the only sources)
     @property
@@ -1035,6 +1051,8 @@ class CoffeeMachineLogic(DeviceLogic):
             self.ledger.set_flag("portafilter", "tamped", True)
             self.tamped_kpa = self.TAMP_FIRM_KPA
             self.note = "tamped the grounds"
+        if obj.id in self.soaking and place != self.SOAK_IN[self.soaking[obj.id]["in"]]:   # lifted out of the water (batch 2)
+            self.note = self.end_soak(obj.id)
         return self._scale_display()
 
     def check_press(self, e):
@@ -1541,6 +1559,98 @@ class CoffeeMachineLogic(DeviceLogic):
 
     def tick(self, dt):
         self.programming = False                                          # the recording's clock runs in wait_plan's chunks
+        self.clock_s += float(dt)
+
+    # ---- coffee_manual_coverage batch 2: washing, soaking, time skips
+    def check_wash(self, pid):
+        """A reason `pid` cannot be washed now: not a washable thing; a part not slid out or not emptied; a vessel still holding something."""
+        if pid in self.WASH_PARTS:
+            if self.parts_open.get(pid, 0.0) < 0.5:
+                return f"slide {pid} out first"
+            if self.ledger.amount(pid) > 1e-9:
+                return f"empty {pid} first ({self.ledger.words(pid)})"
+            return None
+        if pid not in self.WASH_PROPS:
+            return f"{pid} is not something to wash"
+        if pid in self.BASKETS and self.basket() == pid:
+            return f"take {pid} out of portafilter first"
+        if pid == "portafilter" and self.locked:
+            return "portafilter is locked in the group head: remove it first"
+        if self.ledger.has(pid) and pid != "portafilter" and self.ledger.amount(pid) > 1e-9:
+            return f"empty {pid} first ({self.ledger.words(pid)})"
+        return None
+
+    def on_wash(self, pid):
+        """Scrubbed with the brush: a ledger row is drained into the sink and clean (the portafilter's loose grounds or spent puck go too,
+        its tamp / distribution / trim with them), a prop is `washed`, a part is wiped; the state effects to switch."""
+        touched = []
+        if self.ledger.has(pid):
+            self._drain(pid, "sink")
+            touched += [pid, "sink"]
+            if pid == "portafilter":
+                for flag in ("puck", "tamped"):
+                    self.ledger.set_flag("portafilter", flag, False)
+                self.tamped_kpa, self.distributed, self.trimmed = 0.0, False, False
+            if pid in self.CLEANABLE:
+                self.clean[pid] = True
+            self.rinse_pending.discard(pid); self.hot_in.pop(pid, None)
+        if pid in self.WASH_PARTS:
+            self.wiped.add(pid)
+        else:
+            self.washed.add(pid)
+        return self.state_fx_delta([c for c in touched if self.ledger.has(c)]) if touched else []
+
+    def soak_place(self, vessel):
+        return self.SOAK_IN.get(vessel)
+
+    def check_soak(self, pid, vessel):
+        if pid not in self.SOAKABLE:
+            return f"{pid} is not something to soak (a basket, the cleaning disc or a filter cartridge)"
+        if vessel not in self.SOAK_IN:
+            return f"soak it in the cup, the glass, the glass cup or the sink, not {vessel}"
+        if pid in self.BASKETS and self.basket() == pid:
+            return f"take {pid} out of portafilter first"
+        water = self.water_ml(vessel) if vessel in self.CUPS else self.ledger.amount("sink", "water") + self.ledger.amount("sink", "hot_water")
+        if water < self.SOAK_WATER_ML[vessel] - 1e-9:
+            return f"{vessel} holds {water:g} mL of water: pour at least {self.SOAK_WATER_ML[vessel]:g} mL in first"
+        return None
+
+    def on_soak(self, pid, vessel, need_s=None):
+        need = float(need_s) if need_s else self.SOAK_NEED_S.get(pid, self.SOAK_DEFAULT_S)
+        self.soaking[pid] = {"in": vessel, "t0": self.clock_s, "need_s": need}
+        return need
+
+    def soaked_s(self, pid):
+        return self.clock_s - self.soaking[pid]["t0"] if pid in self.soaking else 0.0
+
+    def end_soak(self, pid):
+        """The prop lifted out of the water: clean when it soaked long enough; the note either way."""
+        so = self.soaking.pop(pid, None)
+        if not so:
+            return None
+        t = self.clock_s - so["t0"]
+        if t >= so["need_s"] - 1e-9:
+            self.washed.add(pid)
+            return f"{pid} soaked {t / 60:g} min in {so['in']}: clean"
+        return f"{pid} soaked only {t / 60:g} min of the {so['need_s'] / 60:g} asked: not clean yet"
+
+    def check_skip(self):
+        """A time skip needs the machine idle: nothing grinding, running, steaming or cycling."""
+        if self.grinding:
+            return "the grinder is running: a time skip needs the machine idle"
+        if self.shot and not self.shot["done"]:
+            return "a shot is running: a time skip needs the machine idle"
+        if self.steam_position() != "off":
+            return "the steam dial is not off: a time skip needs the machine idle"
+        if self.cycle_running():
+            return f"a {self.cycle['words']} is running: a time skip needs the machine idle"
+        if self.programming:
+            return "a key is being programmed: a time skip needs the machine idle"
+        return None
+
+    def skip_time(self, s):
+        self.clock_s += float(s)
+        self.skipped_s += float(s)
 
     # ---- the coffee families (coffee family set plan Task 6): preconditions and plans; the expander (coffee_families) sequences
     # the motion. check_* return the reason to refuse now (None = go); a value no setting can take raises ValueError.
@@ -2050,6 +2160,10 @@ class CoffeeMachineLogic(DeviceLogic):
                 "The scale shows the weight on it in grams; TARE zeroes it. The spent puck drops when the portafilter on the knock box is knocked.",
                 "Pouring moves what fits: the amount is capped by what the source holds and by the room in the destination; beans go into the hopper "
                 "only with its lid off; tamping needs grounds in the basket.",
+                "Washing: a prop is set on the counter in front of the machine, scrubbed with the brush and put back (clean; loose grounds, a spent puck or a "
+                "milk film gone); the slid-out, emptied drip tray or water tank is scrubbed where it stands. A basket, the cleaning disc or a filter cartridge "
+                "soaks in a cup, the glass or the sink holding water and is clean once lifted out after 20 minutes (a new cartridge: 5); a wait of a minute "
+                "or more with the machine idle skips the time.",
                 "The portafilter takes one filter basket (single or dual wall, 1 CUP or 2 CUP; it starts with the single wall 2 CUP basket): a basket "
                 "goes in and out only with the portafilter in its place, nothing on it and no grounds in it; without a basket the grinder refuses and a "
                 "key runs water. A dual-wall basket regulates the flow whatever the grind, dose or tamp. The dosing funnel sits on the rim (no tamping "

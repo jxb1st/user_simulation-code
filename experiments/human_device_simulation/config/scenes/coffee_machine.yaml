@@ -59,6 +59,12 @@ anchors:                                          # scene-level place anchors (w
   tamp_on_basket: {position_m: [0.30, 0.12, 0.945], on_object: portafilter}   # tamper base on the basket of the portafilter resting at its home spot (basket top 0.045 above the counter)
   basket_seat: {position_m: [0.30, 0.12, 0.920], on_object: portafilter}     # a filter basket's origin seated in the portafilter at its home (the holder's floor, 20 mm over the origin)
   funnel_seat: {position_m: [0.30, 0.12, 0.945], on_object: portafilter}     # the dosing funnel's origin on the portafilter's rim
+  # coffee_manual_coverage batch 2 (2026-12-01): washing and soaking. The sink basin is beyond the right hand (its pours aim at sink_edge),
+  # so a prop is scrubbed on the counter in front of the machine, where both hands reach, and soaks in a cup, the glass or the sink.
+  wash_spot: {position_m: [-0.09, 0.055, 0.90]}                               # a prop set down to be scrubbed with the brush (clear of the WDT tool's home)
+  cup_in: {position_m: [-0.25, 0.10, 0.905], on_object: cup}                  # a small prop dropped into the cup (soaking)
+  glass_in: {position_m: [-0.34, 0.10, 0.905], on_object: glass}
+  glass_cup_in: {position_m: [0.305, 0.225, 0.905], on_object: glass_cup}
   jug_down: {position_m: [0.38, 0.17, 0.90]}         # (2026-10-14: moved from 0.40/0.12, which overlapped the tamper at 0.42/0.10) where the jug is set down after steaming: nearer than its home (the IK wrist missed by 13 mm at 0.44/0.15 and 29 mm at the home spot)
   knock_rest: {position_m: [0.46, 0.360, 1.00], on_object: knock_box}        # portafilter origin resting on the knock box bar (bar top at 0.112 above the counter; ring bottom 14 mm above the origin)
   bucket_dip: {position_m: [-0.495, 0.115, 0.96], on_object: ice_bucket, hidden: true}   # scoop dip point inside the bucket (not a place a move can end)

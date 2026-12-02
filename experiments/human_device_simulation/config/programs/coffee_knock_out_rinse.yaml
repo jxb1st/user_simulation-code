@@ -26,6 +26,7 @@ actions:
 - proc: knock_out
 - proc: rinse_portafilter
 - move the portafilter back where it was
+- wash the portafilter in the sink
 subgoals:
 - id: unlocked
   words: portafilter out of the group head

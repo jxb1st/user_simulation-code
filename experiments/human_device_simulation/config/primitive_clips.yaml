@@ -183,3 +183,26 @@ clips:
   sentences:
   - trim the dose with the Razor
   note: The Razor's shoulders rest on the basket rim and its blade twists across the tamped puck; the 4 g over the 2 CUP basket's 18 g are scraped off.
+
+- id: wash
+  view: detail
+  start_state:
+    ledger:
+      portafilter:
+        contents:
+          grounds: 18
+        flags:
+          puck: true
+  sentences:
+  - wash the portafilter in the sink
+  note: The portafilter goes onto the counter in front of the machine, the brush scrubs it (the spent puck washes away) and it goes back.
+- id: soak
+  view: detail
+  start_state:
+    ledger:
+      cup:
+        contents:
+          water: 100
+  sentences:
+  - soak the 1 cup basket in the cup for 20 minutes
+  note: The spare basket is dropped into the cup's water; a wait of twenty minutes is a time skip, and the basket is clean when lifted out.

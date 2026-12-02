@@ -200,6 +200,27 @@ families:
       accept: [["trim the dose with the Razor", {}], ["trim the puck", {}], ["level the dose with the Razor", {}]]
       refuse: ["trim the milk"]
 
+  - id: wash
+    generic: false
+    templates: ["wash <ref>( in the sink)?( with the brush)?", "scrub <ref>( with the brush)?", "wash out <ref>", "brush <ref> clean"]
+    slots: {ref: object}
+    meaning: "a prop at its home → set on the wash spot in front of the machine, scrubbed with the brush (three strokes), put back: clean, loose grounds, a spent puck and a milk film washed away; the slid-out drip tray or water tank, emptied, is scrubbed where it stands (coffee_manual_coverage batch 2)"
+    view: detail
+    examples:
+      accept: [["wash the portafilter in the sink", {ref: "the portafilter"}], ["scrub the 1 cup basket with the brush", {ref: "the 1 cup basket"}], ["wash the jug", {ref: "the jug"}]]
+      refuse: ["wash"]
+
+  - id: soak
+    generic: false
+    templates: ["soak <ref> in <dst> for <dur>", "soak <ref> in <dst>", "leave <ref> to soak in <dst> for <dur>"]
+    slots: {ref: object, dst: container, dur: duration}
+    meaning: "a small prop (a basket, the cleaning disc, a filter cartridge) into a cup, the glass or the sink holding water → it soaks; lifted out after the time asked (5 minutes for a new cartridge, 20 for a basket; `wait <minutes>` skips the time with the machine idle) it is clean (batch 2)"
+    view: detail
+    examples:
+      accept: [["soak the new filter cartridge in the cup for 5 minutes", {ref: "the new filter cartridge", dst: "the cup", dur: "5 minutes"}],
+               ["soak the 1 cup basket in the glass for 20 minutes", {ref: "the 1 cup basket", dst: "the glass", dur: "20 minutes"}]]
+      refuse: ["soak the milk"]
+
 # Aliases: one primitive sentence under another name. `args` = the primitive's arguments as text with {slot} substitution;
 # `computed: true` = CoffeeExpander.ALIASES[id] builds the primitive request from the state (and may refuse, or accept as a no-op).
 aliases:

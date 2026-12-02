@@ -2,11 +2,11 @@ slug: coffee_manual_coverage
 title: "Coffee machine coverage: the Barista Express manual and real videos against our coffee-station simulation"
 date: "2026-12-01"
 date_words: "1 December 2026"
-simulator_state: "1 December 2026, after the first batch of additions (filter baskets as parts, the Razor, the dosing funnel; 18 primitive actions)"
+simulator_state: "1 December 2026, after two batches of additions (filter baskets as parts, the Razor, the dosing funnel; washing with the brush, soaking, time skips; 20 primitive actions)"
 header_spans: ["{n_tasks} manual tasks", "{n_videos} real videos", "{n_steps} steps"]
 finding: >-
   The checklist is one real espresso machine, the Breville Barista Express: its instruction book ({n_tasks} tasks) and {n_videos} public
-  how-to videos split into {n_steps} physical steps. After the first batch of additions to the simulator (the filter baskets as parts, the Razor, the dosing funnel), {pct_steps} of the steps in scope and
+  how-to videos split into {n_steps} physical steps. After two batches of additions to the simulator (the filter baskets as parts, the Razor, the dosing funnel; washing, soaking, time skips), {pct_steps} of the steps in scope and
   {pct_tasks} of the manual's tasks are covered by our coffee station's action space ({n_gap} steps are not, in {n_gaps} kinds of gap).
   Every drink is covered; what is missing is maintenance as physical work and the machine's own interface.
 stats: ["{n_tasks} manual tasks", "{n_videos} videos", "{n_steps} steps", "{pct_steps} covered"]

@@ -17,13 +17,13 @@ EPS = {"prim_close_seed37": {"views": {"external": {"src": "media/prim_close_see
 def test_clips_block_has_one_figure_per_primitive_with_placeholders_for_the_rest(capsys):
     clips = C.load_clips()
     html = space_page.clips_html(clips, {"prim_close": {"actions": [OPEN, CLOSE]}}, {"prim_close": "prim_close_seed37"}, EPS)
-    assert html.count('<figure class="sclip') == 18 and html.count("novid") == 17 and "not recorded yet" in html
+    assert html.count('<figure class="sclip') == 20 and html.count("novid") == 19 and "not recorded yet" in html
     assert "<b>close</b>" in html and 'data-src-external="media/prim_close_seed37/external.mp4"' in html and 'src="media/prim_close_seed37/external.mp4"' in html
     assert '<span class="sent">close the drip tray</span>' in html and '<span class="setup">open the drip tray</span>' in html      # the setup sentence, muted
     assert "drip_tray 1 → 0" in html or "drip_tray" in html                                                                        # the outcome line of the primitive sentence
     assert 'class="svw"' in html and 'data-view="external"' in html and "play all" in html and 'class="sweep clips"' in html
     assert html.index("<b>look_at</b>") < html.index("<b>close</b>") < html.index("<b>wipe</b>")                                   # table order
-    assert "18 primitives" in html and "1/18" in html                                                                              # clips rendered so far
+    assert "20 primitives" in html and "1/20" in html                                                                              # clips rendered so far
     assert capsys.readouterr().out == ""
 
 
@@ -31,7 +31,7 @@ def test_clips_block_drops_a_run_whose_sentence_no_longer_matches_the_config(cap
     clips = C.load_clips()
     recs = {"prim_close": {"actions": [OPEN, {**CLOSE, "text": "close the water tank"}]}}
     html = space_page.clips_html(clips, recs, {"prim_close": "prim_close_seed37"}, EPS)
-    assert html.count("novid") == 18 and "prim_close_seed37/external.mp4" not in html
+    assert html.count("novid") == 20 and "prim_close_seed37/external.mp4" not in html
     out = capsys.readouterr().out
     assert "prim_close" in out and "primitive_clips.yaml" in out and "semantic clips" in out
 
@@ -41,7 +41,7 @@ def test_clips_block_shows_both_sentences_of_a_two_sentence_clip():
     acts = [{"text": "look at the hopper", "family": "look_at", "status": "succeeded", "normalized": {}, "achieved": {"t_end_s": 2.4}, "graph_changes": None},
             {"text": "look at the glass cup", "family": "look_at", "status": "succeeded", "normalized": {}, "achieved": {"t_end_s": 4.8}, "graph_changes": None}]
     html = space_page.clips_html(clips, {"prim_look_at": {"actions": acts}}, {"prim_look_at": "prim_look_at_seed37"}, {"prim_look_at_seed37": {"views": {"ego": {"src": "a.mp4"}}}})
-    assert '<span class="sent">look at the hopper · look at the glass cup</span>' in html and html.count("novid") == 17
+    assert '<span class="sent">look at the hopper · look at the glass cup</span>' in html and html.count("novid") == 19
 
 
 SEM = Path("/gpfs/projects/embodied3d/jianxu/interactive_model/outputs/human_device_simulation/semantic")

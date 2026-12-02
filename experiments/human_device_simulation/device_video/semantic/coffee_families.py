@@ -391,7 +391,7 @@ class CoffeeExpander(Expander):
         return q.base
 
     # ---- minimal-actions plan Task 4: the primitives that read the logic's conditions and readings
-    def fam_wait(self, req, res):
+    def _fam_wait_timed(self, req, res):
         """wait <dur> (the generic wait), or wait until <cond> (for at most <dur>): the logic's wait_until slices the wait at the condition's
         crossing; a condition nothing running can bring about, or one not reached within the cap (60 s unless given), is refused and the
         world restored (CoffeeExpander.run)."""
@@ -599,6 +599,57 @@ class CoffeeExpander(Expander):
         self.logic.on_distribute()
         res.normalized.update({"turns": turns})
         res.feedback = f"distributed the {self.logic.ledger.amount('portafilter', 'grounds'):g} g of grounds in portafilter with wdt_tool and put it back"
+
+    WASH_STROKE = {"axis": [1.0, 0.0, 0.0], "length_m": 0.05, "strokes": 3}
+    WASH_PART_SITES = {"drip_tray": ("tray_lip", {"above_m": 0.012}), "water_tank": ("tank_fill", {"above_m": 0.0, "shift_xy_m": [0.0, -0.02]})}
+    SKIP_SHOWN_S = 3.0                   # a time skip is one short idle step in the video, the clock jumps (the record keeps skip_s)
+
+    def fam_wash(self, req, res):
+        """wash / scrub <object> (with the brush): a prop goes onto the wash spot in front of the machine, the brush scrubs it with three
+        strokes and it goes back to its place; a slid-out part is scrubbed where it stands (coffee_manual_coverage batch 2)."""
+        e = self.ground(req.args["ref"], ("object", "part"), res, "target")
+        pid = e.part if e.kind == "part" else e.id
+        self._check(self.logic.check_wash(pid))
+        strokes = self.WASH_STROKE["strokes"]
+        if e.kind == "part":
+            anchor, place = self.WASH_PART_SITES[pid]
+            fx = self.logic.on_wash(pid)
+            self._use_tool("grinder_brush", anchor, "stroke", {**place, **self.WASH_STROKE}, strokes * 0.5, res, hand=req.hand, state_fx=fx or None)
+            res.feedback = f"scrubbed {pid} with grinder_brush ({strokes} strokes) where it stands and put the brush back"
+            return
+        if self.state.obj_at[e.id] != f"prop_home.{e.id}":
+            raise _Reject("precondition_failed", f"put {e.id} back in its place first")
+        self._move_to(e, "wash_spot", res)
+        fx = self.logic.on_wash(e.id)
+        height = float(e.extra["size"][2])
+        self._use_tool("grinder_brush", "wash_spot", "stroke", {"above_m": round(height, 4), **self.WASH_STROKE}, strokes * 0.5, res, state_fx=fx or None)
+        self._move_to(e, f"prop_home.{e.id}", res)
+        res.normalized.update({"strokes": strokes})
+        res.feedback = f"washed {e.id}: scrubbed it with grinder_brush in front of the machine ({strokes} strokes) and put it back"
+
+    def fam_soak(self, req, res):
+        """soak <object> in <vessel> (for <dur>): the prop dropped into the vessel's water; it is clean when lifted out after the time."""
+        e = self.ground(req.args["ref"], ("object",), res, "target")
+        vessel = self.ground(req.args["dst"], ("object",), res, "place")
+        self._check(self.logic.check_soak(e.id, vessel.id))
+        need = Q.parse_duration(req.args["dur"]) if req.args.get("dur") else None
+        self._move_to(e, self.logic.soak_place(vessel.id), res)
+        need = self.logic.on_soak(e.id, vessel.id, need)
+        res.normalized.update({"vessel": vessel.id, "need_s": need})
+        res.feedback = f"{e.id} soaks in {vessel.id}: it is clean once lifted out after {need / 60:g} minutes (wait {need / 60:g} minutes, then move it)"
+
+    def fam_wait(self, req, res):
+        if "cond" not in req.args:
+            dur = Q.parse_duration(req.args["dur"])
+            if dur >= self.logic.SKIP_MIN_S:                              # batch 2: a long idle wait is a time skip
+                self._check(self.logic.check_skip())
+                res.normalized.update({"duration_s": dur, "skip_s": dur})
+                self._flush_retreat()
+                self._emit({"id": "skip", "action": "idle", "duration_s": self.SKIP_SHOWN_S, "skip_s": float(dur), "caption": f"{dur / 60:g} minutes later"})
+                self.logic.skip_time(dur)
+                res.feedback = f"{dur / 60:g} minutes pass (the machine idle; shown as {self.SKIP_SHOWN_S:g} s)"
+                return
+        return self._fam_wait_timed(req, res)
 
     def fam_trim(self, req, res):
         """trim the dose (with the Razor): the Razor's shoulders on the basket rim, one twist of the blade across the tamped puck, the excess

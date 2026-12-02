@@ -6,7 +6,6 @@
 # Written by hand on 2026-12-01 against config/families/coffee_machine.yaml, config/procedures/coffee_machine.yaml and
 # device_video/semantic/device_logic.py (CoffeeLogic).
 gaps:
-  wash: "washing, scrubbing and soaking parts: a brush, soapy water, running water, a bowl to soak in, a timed soak"
   filter_holder: "the water filter holder with its date dial: open, swap the cartridge, snap shut, set the date two months ahead, soak the cartridge first"
   lights: "indicators we lack: the STEAM/HOT WATER light (flashing while heating, solid when ready), the POWER light flashing while the machine heats, the descale light pattern, the beeps"
   empty_me: "the Empty Me! float of the drip tray"
@@ -21,11 +20,11 @@ gaps:
   repair: "disassembly beyond daily use: the advanced grinder cleaning (socket, nut, washers), the shower screen seal (Allen key), unplugging"
 videos:
   YKu5bbZ3idA:
-    - [1, gap, wash]
-    - [2, gap, wash]
-    - [3, gap, wash]
+    - [1, covered, "wash the portafilter in the sink"]
+    - [2, mechanism, "wash the drip tray (slid out; the grid is one part with the tray)"]
+    - [3, covered, "slide out the drip tray; wash the drip tray"]
     - [4, covered, "slide in the drip tray"]
-    - [5, gap, filter_holder]
+    - [5, covered, "soak the new filter cartridge in the cup for 5 minutes (the cup holds hot water from the outlet)"]
     - [6, out, out]
     - [7, gap, filter_holder]
     - [8, gap, filter_holder]
@@ -127,7 +126,7 @@ videos:
     - [2, covered, "pour everything from the water tank into the sink"]
     - [3, gap, filter_holder]
     - [4, gap, filter_holder]
-    - [5, gap, filter_holder]
+    - [5, covered, "soak the new filter cartridge in the cup for 5 minutes; wait 5 minutes"]
     - [6, gap, filter_holder]
     - [7, gap, filter_holder]
     - [8, mechanism, "move the new filter cartridge in the filter seat"]
@@ -136,8 +135,8 @@ videos:
   nGx0JlE7kBE:
     - [1, mechanism, "slide out the drip tray (no Empty Me! float; the tray is read instead)"]
     - [2, covered, "pour everything from the drip tray into the sink"]
-    - [3, gap, wash]
-    - [4, gap, wash]
+    - [3, mechanism, "wash the drip tray (one part: no separate grid or separator)"]
+    - [4, covered, "wash the drip tray"]
     - [5, mechanism, "— (no storage tray behind the drip tray; the accessories live on the deck)"]
     - [6, covered, "slide in the drip tray"]
   8ny2SiWMMaU:
@@ -148,12 +147,12 @@ videos:
     - [5, covered, "wait 5 seconds"]
     - [6, covered, "press the 1 CUP key"]
   Je123u3O7l4:
-    - [1, gap, wash]
-    - [2, gap, wash]
-    - [3, gap, wash]
-    - [4, gap, wash]
-    - [5, gap, wash]
-    - [6, gap, wash]
+    - [1, covered, "wash the portafilter in the sink"]
+    - [2, mechanism, "scrub the 2 cup basket with the brush (on the counter in front of the machine; no tap)"]
+    - [3, mechanism, "pour 1 tablet from the tablet tub into the sink (the sink, holding the drip tray's water, is the soaking dish)"]
+    - [4, covered, "soak the 2 cup basket in the sink for 20 minutes; wait 20 minutes"]
+    - [5, mechanism, "— (the portafilter is washed, not soaked: too big for a vessel)"]
+    - [6, mechanism, "rinse the portafilter under the hot water outlet; wash the portafilter in the sink (no tap)"]
     - [7, mechanism, "move the 1 cup basket into the portafilter"]
   WJbJuVeH740:
     - [1, covered, "move the jug beside the machine"]
@@ -361,7 +360,7 @@ videos:
     - [39, covered, "pour the milk for latte art"]
 # The manual's tasks (config/manual_tasks.yaml) → status and the gaps that keep them from being covered.
 manual:
-  unpack_and_wash: {status: gap, gaps: [wash]}
+  unpack_and_wash: {status: mechanism, note: "the parts are washed with the brush; the packaging is not simulated"}
   install_water_filter: {status: gap, gaps: [filter_holder]}
   initial_start_up: {status: mechanism, gaps: [lights], note: "the machine is ready at once; no heating phase"}
   flush_machine: {status: covered}
@@ -397,9 +396,9 @@ manual:
   clean_conical_burrs: {status: mechanism, gaps: [grinder_empty]}
   advanced_grinder_cleaning: {status: out, gaps: [repair]}
   clean_steam_wand: {status: mechanism, gaps: [wand_tip], note: "wipe and purge are covered; the tip is not"}
-  clean_baskets_portafilter: {status: gap, gaps: [wash]}
+  clean_baskets_portafilter: {status: mechanism, note: "washed with the brush, soaked in the sink's water; the running-water rinse is the hot water outlet"}
   clean_shower_screen: {status: mechanism, gaps: [surfaces], note: "the purge is covered; wiping the group head is not"}
-  clean_drip_tray: {status: gap, gaps: [wash, empty_me], note: "no storage tray behind the drip tray"}
+  clean_drip_tray: {status: gap, gaps: [empty_me], note: "the tray is washed where it stands; no storage tray behind it"}
   clean_housing: {status: covered}
   store_machine: {status: mechanism, gaps: [repair], note: "everything but unplugging"}
   replace_shower_screen_seal: {status: out, gaps: [repair]}

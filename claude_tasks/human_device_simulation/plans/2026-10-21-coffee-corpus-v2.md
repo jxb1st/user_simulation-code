@@ -100,3 +100,6 @@ cut to the 2 CUP basket's 18 g); `bean_to_cup` doses the portafilter through the
 the 1 CUP basket in (`move the 2 cup basket beside the machine`, `move the 1 cup basket into the portafilter`; the clean cycle swaps back).
 Replay: 40/40 tasks, 504/504 sentences, 81/81 sub-goals, 18/18 primitives, no long tail. The published videos of these tasks predate the
 change (re-render pending, as before).
+Batch 2 (same day): `wash` and `soak` enter the corpus — knock_out_rinse, rinse_jug, rinse_cup and end_of_day wash the vessel they rinsed;
+replace_filter soaks the new cartridge in the cup (hot water from the outlet first) for 5 minutes with a time-skipped wait; weekly and
+end_of_day soak the cleaning disc in the sink's water (the emptied drip tray) for 20 minutes. 40/40, 521/521 sentences, 20/20 primitives.

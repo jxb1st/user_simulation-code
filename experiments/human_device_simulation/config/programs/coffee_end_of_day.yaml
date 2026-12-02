@@ -36,11 +36,15 @@ actions:
 - proc: knock_out
 - proc: rinse_portafilter
 - move the portafilter back where it was
+- wash the portafilter in the sink
 - proc: purge_wand
   args:
     dur: 2 seconds
 - wipe the steam wand with the cloth
 - proc: empty_tray
+- soak the cleaning disc in the sink for 20 minutes
+- wait 20 minutes
+- move the cleaning disc back where it was
 - empty out the knock box into the sink
 - proc: refill_tank
   args:

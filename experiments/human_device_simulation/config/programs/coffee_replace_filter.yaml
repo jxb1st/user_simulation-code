@@ -13,6 +13,13 @@ start_state:
   device:
     filter_age: 60
 actions:
+- move the cup under the hot water outlet
+- turn the steam dial to hot water
+- wait 7 seconds
+- turn the steam dial to off
+- move the cup back where it was
+- soak the new filter cartridge in the cup for 5 minutes
+- wait 5 minutes
 - proc: empty_tank
 - look at the old filter cartridge
 - look at the new filter cartridge
