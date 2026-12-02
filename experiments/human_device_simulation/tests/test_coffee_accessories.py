@@ -94,3 +94,14 @@ def test_trim_is_a_primitive_with_a_clip():
     assert "trim" in ids and len(ids) == 25
     clips = yaml.safe_load(Path("/gpfs/projects/embodied3d/jianxu/interactive_model/experiments/human_device_simulation/config/primitive_clips.yaml").read_text())
     assert [c for c in clips["clips"] if c["id"] == "trim"][0]["sentences"] == ["trim the dose with the Razor"]
+
+
+@needs_scenes
+def test_the_hopper_lid_goes_back_with_the_low_lift():
+    """A prop that rests on the device's top (the lid on the hopper's rim, or on the cup deck) is carried with the 6 cm lift both ways:
+    the 14 cm lift of the way back (the deck counts as "inside" the device box) put the left wrist 1 cm past the arm (bake 552347)."""
+    s = Session("coffee_machine")
+    _ok(s.step("move the hopper lid on the top deck"))
+    _ok(s.step("move the hopper lid back where it was"))
+    lifts = [st["lift_m"] for st in s.ex.steps if st.get("prop") == "hopper_lid" and st["action"] == "pick_place"]
+    assert lifts == [0.06, 0.06], lifts

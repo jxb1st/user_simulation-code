@@ -661,8 +661,9 @@ class Expander:
         bb = self.g.info["device_bbox_world"]
         inside = lambda p: all(bb["min"][i] - 0.01 <= p[i] <= bb["max"][i] + 0.01 for i in range(3))
         lift = 0.14 if (inside(place_pos) or inside(self.state.pos(obj))) else 0.12
-        if self.state.pos(obj)[2] > bb["max"][2] + 0.05:                    # resting high on top of another prop (the hopper lid on the hopper's rim, knob at 1.42 m):
-            lift = 0.06                                                      # nothing is above it, and a 12 cm lift put the wrist past the arm (job 373376: 2.2 cm IK miss)
+        if max(self.state.pos(obj)[2], place_pos[2]) > bb["max"][2] - 0.02:   # picked from or put down high on the device's top (the hopper lid on the hopper's
+            lift = 0.06                                                      # rim, knob at 1.42 m, or on the cup deck): nothing is above it, and a 12-14 cm lift put the
+                                                                             # wrist past the arm (job 373376: 2.2 cm IK miss; bake 552347: 1 cm on the lid's way back)
         if lift_m is not None:
             lift = lift_m
         d = float(np.linalg.norm(place_pos - self.state.pos(obj)))

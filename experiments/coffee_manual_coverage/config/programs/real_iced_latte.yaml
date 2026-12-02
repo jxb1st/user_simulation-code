@@ -9,6 +9,7 @@ real_video:
   title: 'Coffee recipes: learn how to make a refreshing iced latte at home'
   channel: Breville USA
 actions:
+- action: move the glass under the group head
 - action: pour 180 mL of milk from the milk carton into the glass
   step: 2
 - action: add 3 scoops of ice into the glass
@@ -32,6 +33,7 @@ actions:
   step: 9
 - action: lock the portafilter into the group head
   step: 10
+- action: move the glass beside the machine
 - action: move the jug under the group head
   step: 11
 - action: press the 2 CUP key
@@ -42,4 +44,3 @@ actions:
   step: 14
 - action: swirl the glass
   step: 15
-subgoals: []

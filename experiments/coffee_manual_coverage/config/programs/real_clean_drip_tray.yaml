@@ -24,4 +24,3 @@ actions:
   step: 4
 - action: slide in the drip tray
   step: 6
-subgoals: []

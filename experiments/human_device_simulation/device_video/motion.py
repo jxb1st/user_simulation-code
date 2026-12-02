@@ -1170,10 +1170,10 @@ class _Compiler:
         ev["anchor"] = s["anchor"]
 
     def act_handle_prop(self, s, i0, i1, ev):
-        """Pick a prop where it stands, run the sub-motion in place for motion_s (swirl / tap: SUB_MOTIONS) and set it down at the same
+        """Pick a prop where it stands, run the sub-motion in place for motion_s (swirl / tap / twist: SUB_MOTIONS) and set it down at the same
         pose; the carry / back budget of TOOL_PHASES is spent holding the prop still (_held_motion without carry).
         Fields: hand, prop, grasp, motion, params, motion_s, duration_s (= sum(TOOL_PHASES) + motion_s)."""
-        self._held_motion(s, i0, i1, ev, ("swirl", "tap"), carry=False)
+        self._held_motion(s, i0, i1, ev, ("swirl", "tap", "twist"), carry=False)   # twist: the filter holder's date ring (2026-12-02)
 
     def act_pour(self, s, i0, i1, ev):
         """Pick the prop up (as pick_place), lift, [dip the scoop in the bucket,] carry it over the destination so its lip is above the

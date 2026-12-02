@@ -35,4 +35,3 @@ actions:
   step: 7
 - action: press the 1 CUP key
   step: 8
-subgoals: []

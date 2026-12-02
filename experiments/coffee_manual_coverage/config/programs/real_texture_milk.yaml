@@ -41,4 +41,3 @@ actions:
   step: 15
 - action: tap the jug on the counter
   step: 16
-subgoals: []

@@ -770,17 +770,21 @@ class CoffeeExpander(Expander):
             self.logic.on_tap()
         res.feedback = f"tapped {cid} twice on counter" + (": the big bubbles are gone" if cid == "jug" else "")
 
+    TIP_TWIST_RAD = 1.2                                                     # the spanner's turn on the wand tip, either way
+
     def fam_unscrew_tip(self, req, res):
         """unscrew the steam wand tip (with the cleaning tool): the tool's spanner twists the tip off at the wand (batch 5)."""
         self._check(self.logic.check_tip("unscrew"))
         fx = self.logic.on_tip(False)
-        self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": -1.2, "above_m": 0.0}, 1.2, res, hand=req.hand, state_fx=fx or None)
+        self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": -self.TIP_TWIST_RAD, "above_m": 0.0}, 1.2, res, hand=req.hand, state_fx=fx or None)
         res.feedback = "unscrewed the steam wand's tip with cleaning_tool and put the tool back"
 
     def fam_screw_tip(self, req, res):
+        """screw the tip back on: the left hand by default. Each hand turns the spanner toward the body (the right hand -1.2 rad to
+        unscrew, the left +1.2 to screw on); the right hand turning +1.2 rad at the wand left its wrist 2.3 cm short (bake 552347)."""
         self._check(self.logic.check_tip("screw"))
         fx = self.logic.on_tip(True)
-        self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": 1.2, "above_m": 0.0}, 1.2, res, hand=req.hand, state_fx=fx or None)
+        self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": self.TIP_TWIST_RAD, "above_m": 0.0}, 1.2, res, hand=req.hand or "left", state_fx=fx or None)
         res.feedback = "screwed the steam wand's tip back on with cleaning_tool and put the tool back"
 
     def fam_clear_tip(self, req, res):

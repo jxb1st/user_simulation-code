@@ -88,14 +88,19 @@ ul.dialogue li.event .who { font-style: normal; font-weight: 500; }
 ul.dialogue .tag { display: inline-block; margin-left: 0.35rem; font-size: 0.76rem; color: var(--ink-2, #5f5b55); border: 1px solid var(--rule, #dad7d0); border-radius: 3px; padding: 0 0.3rem; white-space: nowrap; }
 ul.dialogue .tag.flag { border-color: var(--accent, #4b2e83); color: var(--accent, #4b2e83); }
 /* coffee_manual_coverage (2026-12-01): the real video beside its step list, status marks, the manual's task table. */
-.vid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.6rem; padding: 1rem 0 1.2rem; border-top: 1px solid var(--rule, #dad7d0); }
-.vid .embed { position: sticky; top: 1rem; align-self: start; }
+.vid { padding: 1rem 0 1.2rem; border-top: 1px solid var(--rule, #dad7d0); }
+.vid .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.6rem; margin: 0.4rem 0 0.8rem; }
+.vid .embed, .vid .sim { margin: 0; }
 .vid .embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; display: block; }
-.vid .embed figcaption { font-size: 0.85rem; color: var(--ink-2, #5f5b55); margin-top: 0.4rem; }
+.vid .embed figcaption, .vid .sim figcaption { font-size: 0.85rem; color: var(--ink-2, #5f5b55); margin-top: 0.4rem; }
+.vid .sim video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+.vid .sim .pending { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: var(--paper-2, #f3f1ec); color: var(--ink-3, #8b867e); font-size: 0.9rem; border: 1px dashed var(--rule, #dad7d0); }
 .vid h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
 .vid .meta { color: var(--ink-2, #5f5b55); font-size: 0.9rem; margin: 0 0 0.5rem; }
 .vid ol.steps { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; line-height: 1.4; }
-.vid ol.steps li { display: grid; grid-template-columns: 1.4rem 3rem minmax(0, 1fr); column-gap: 0.5rem; padding: 0.22rem 0; border-top: 1px solid var(--rule, #dad7d0); }
+.vid ol.steps li { display: grid; grid-template-columns: 1.4rem 3rem 3rem minmax(0, 1fr); column-gap: 0.5rem; padding: 0.22rem 0; border-top: 1px solid var(--rule, #dad7d0); }
+.vid ol.steps li.now { background: var(--accent-soft, #ece7f4); }
+.vid ol.steps li .t.sim a { color: var(--accent, #4b2e83); border-bottom-color: var(--accent, #4b2e83); }
 .vid ol.steps li .t a { color: var(--ink-3, #8b867e); text-decoration: none; font-variant-numeric: tabular-nums; border-bottom: 1px dotted var(--ink-3, #8b867e); }
 .vid ol.steps li .ours { display: block; color: var(--ink-3, #8b867e); font-size: 0.82rem; }
 .mark { font-weight: 700; text-align: center; }
@@ -107,5 +112,5 @@ table.results.manual td { vertical-align: top; font-size: 0.9rem; }
 table.results.manual ol { margin: 0 0 0 1.2rem; padding: 0; }
 table.results.manual td.ind { color: var(--ink-3, #8b867e); font-size: 0.82rem; }
 table.results td.num { text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 52rem) { .vid { grid-template-columns: 1fr; row-gap: 0.8rem; } .vid .embed { position: static; } }
+@media (max-width: 52rem) { .vid .pair { grid-template-columns: 1fr; row-gap: 0.8rem; } }
 .vid ol.steps li .ours.ran { color: #2f6b3a; }

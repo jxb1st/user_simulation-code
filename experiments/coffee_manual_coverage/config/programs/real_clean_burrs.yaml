@@ -43,4 +43,3 @@ actions:
   step: 19
 - action: move the hopper lid back where it was
   step: 20
-subgoals: []

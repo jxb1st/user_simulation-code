@@ -35,4 +35,3 @@ actions:
   step: 5
 - action: wait until the shot stops
   step: 6
-subgoals: []

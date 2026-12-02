@@ -106,4 +106,3 @@ actions:
   step: 38
 - action: pour the milk for latte art
   step: 39
-subgoals: []

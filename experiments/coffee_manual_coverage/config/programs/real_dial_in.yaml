@@ -101,8 +101,8 @@ actions:
   step: 48
 - action: tap the jug on the counter
   step: 48
+- action: move the glass beside the machine
 - action: pour 120 mL of milk from the jug into the glass slowly
   step: 49
 - action: tap the glass on the counter
   step: 50
-subgoals: []

@@ -44,4 +44,3 @@ actions:
   step: 12
 - action: press the POWER key
   step: 13
-subgoals: []

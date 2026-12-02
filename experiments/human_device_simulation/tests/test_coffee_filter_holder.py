@@ -42,3 +42,14 @@ def test_the_holder_moves_only_empty_and_the_cartridges_seat_in_it():
     _ok(s.step("move the water filter holder back where it was"))
     _ok(s.step("move the new filter cartridge in the filter seat"))
     assert s.logic.cartridge() == "new" and s.logic.filter_age == 0
+
+
+@needs_scenes
+def test_the_date_ring_twist_compiles():
+    """The executor accepts a twist as a handle_prop motion (2026-12-02: the re-enacted setup video stopped at compile with
+    "motion 'twist' is not one of ('swirl', 'tap') for handle_prop")."""
+    s = Session("coffee_machine")
+    _ok(s.step("slide out the water tank"))
+    _ok(s.step("set the date dial 2 months ahead"))
+    step = [st for st in s.ex.steps if st["id"] in set(s.results[-1].steps) and st["action"] == "handle_prop"][0]
+    s.ex._reach_error(step)                                                 # compiles the step alone: raises if the motion is unknown

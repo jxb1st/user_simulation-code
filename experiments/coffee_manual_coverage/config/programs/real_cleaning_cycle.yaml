@@ -49,4 +49,3 @@ actions:
   step: 10
 - action: unlock the portafilter
   step: 11
-subgoals: []

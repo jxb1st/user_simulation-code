@@ -14,6 +14,8 @@ TEMPLATE = ROOT / "page" / "interactive_model_panel" / "experiment-template"
 STEPS = ROOT / "outputs" / "coffee_manual_coverage" / "steps"
 REENACT = ROOT / "outputs" / "coffee_manual_coverage" / "reenact"
 REENACT_CFG = EXP / "config" / "reenact.yaml"
+RUNS = ROOT / "outputs" / "human_device_simulation" / "runs"                 # real_<slug>_seed37/semantic.json: t_start / t_end per sentence
+SIM_ASSETS = OUT / "assets" / "reenact"                                     # <slug>.mp4 written by tools/encode_reenact.sh
 MARK = {"covered": "✓", "mechanism": "≈", "gap": "✗", "out": "–"}
 GROUP_WORDS = {"setup": "Setting up", "settings": "Settings", "espresso": "Espresso", "milk": "Milk", "drinks": "Drinks", "cleaning": "Care and cleaning"}
 KIND_WORDS = {"prepare": "preparation", "setting": "setting", "drink": "drink", "care": "care", "repair": "repair"}
@@ -46,7 +48,33 @@ def load():
             for a in run["actions"]:
                 by_step[a["step"]].append(a)
             v["run"] = {"ok": run["ok"], "rejected": run["rejected"], "n": len(run["actions"]), "by_step": by_step, "program": run["program"]}
+            v["sim"] = sim_timing(slugs[v["id"]], run["actions"])
     return ct, videos, manual, mapping
+
+
+def sim_timing(slug, actions):
+    """Step 3b: the baked run's clock for every real step (seconds into our video: the strided video keeps the bake's wall clock),
+    and the page asset if it has been encoded. None before the bake."""
+    sem = RUNS / f"real_{slug}_seed37" / "semantic.json"
+    if not sem.exists():
+        return None
+    rec = json.loads(sem.read_text())
+    ran = rec["actions"]
+    if len(ran) != len(actions) or any(a["text"] != b["action"] for a, b in zip(ran, actions)):
+        raise ValueError(f"{slug}: the baked run's sentences differ from the re-enactment record (re-run coverage.reenact run, or re-bake)")
+    spans = {}
+    for a, b in zip(ran, actions):
+        if b["step"] is None or a["status"] not in ("succeeded", "planned"):
+            continue
+        t0, t1 = spans.get(b["step"], (a["t_start"], a["t_end"]))
+        spans[b["step"]] = (min(t0, a["t_start"]), max(t1, a["t_end"]))
+    total = json.loads((sem.parent / "manifest.json").read_text())["timing"]["total_s"] if (sem.parent / "manifest.json").exists() else None
+    mp4 = SIM_ASSETS / f"{slug}.mp4"
+    return {"spans": spans, "total_s": total, "mp4": f"assets/reenact/{slug}.mp4" if mp4.exists() else None, "slug": slug}
+
+
+def mmss(t):
+    t = int(round(t)); return f"{t // 60}:{t % 60:02d}"
 
 
 def header(ct, status):
@@ -154,6 +182,7 @@ def manual_section(ct, manual, mapping):
 
 def video_block(v):
     c = v["counts"]; denom = len(v["steps"]) - c["out"]
+    sim = v.get("sim"); spans = sim["spans"] if sim else {}
     items = []
     for i, s in enumerate(v["steps"], 1):
         st, tx = v["map"][i]
@@ -165,7 +194,13 @@ def video_block(v):
             ran = v["run"]["by_step"][i]
             marks = " · ".join(f"{esc(a['action'])} {'✓' if a['status'] == 'ok' else '✗ ' + esc(a['message'][:80])}" for a in ran)
             ours += f"<span class=\"ours ran\">ran: {marks}</span>"
-        items.append(f"<li><span class=\"mark {st}\">{MARK[st]}</span><span class=\"t\"><a href=\"{link}\">{esc(t)}</a></span>"
+        if i in spans:
+            t0, t1 = spans[i]
+            sim_t = f"<span class=\"t sim\"><a href=\"#v-{v['id']}\" data-seek=\"{t0:.2f}\" title=\"our video at this step\">{mmss(t0)}</a></span>"
+            data = f" data-t0=\"{t0:.2f}\" data-t1=\"{t1:.2f}\""
+        else:
+            sim_t, data = "<span class=\"t sim\"></span>", ""
+        items.append(f"<li{data}><span class=\"mark {st}\">{MARK[st]}</span><span class=\"t\"><a href=\"{link}\">{esc(t)}</a></span>{sim_t}"
                      f"<span>{esc(s['action'])} — {esc(s['object'])}{(' · ' + esc(extra)) if extra else ''}{esc(ind)}{ours}</span></li>")
     dur = f" · {v['duration']}" if v.get("duration") else ""
     ran = ""
@@ -173,16 +208,24 @@ def video_block(v):
         r = v["run"]; bridging = len(r["by_step"].get(None, []))
         ran = (f' · re-enacted on the CPU: <b>{r["ok"]}/{r["n"]}</b> sentences accepted' + (f" ({bridging} bridging sentences the video leaves implicit)" if bridging else "")
                + (f', {r["rejected"]} rejected' if r["rejected"] else ""))
+    if sim and sim["mp4"]:
+        ours_fig = (f'<figure class="sim"><video src="{sim["mp4"]}" controls preload="metadata" playsinline></video>'
+                    f'<figcaption>our simulation re-enacting the video · external camera, 10 fps · {mmss(sim["total_s"])}</figcaption></figure>')
+    elif sim:
+        ours_fig = f'<figure class="sim"><div class="pending">our simulation: baked ({mmss(sim["total_s"])}), rendering</div><figcaption>our simulation re-enacting the video</figcaption></figure>'
+    else:
+        ours_fig = '<figure class="sim"><div class="pending">our simulation: not baked yet</div><figcaption>our simulation re-enacting the video</figcaption></figure>'
     return f"""    <article class="vid" id="v-{v['id']}">
-      <figure class="embed">
-        <iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{esc(v['title'])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-        <figcaption>{esc(v['channel'])}{dur} · <a href="https://www.youtube.com/watch?v={v['id']}">on YouTube</a></figcaption>
-      </figure>
-      <div>
-        <h3>{esc(v['title'])}</h3>
-        <p class="meta">{len(v['steps'])} steps · <span class="mark covered">✓</span> {c['covered']} · <span class="mark mechanism">≈</span> {c['mechanism']} · <span class="mark gap">✗</span> {c['gap']} · <span class="mark out">–</span> {c['out']} · coverage {(c['covered'] + c['mechanism']) / denom:.0%}{ran}</p>
-        <ol class="steps">{''.join(items)}</ol>
+      <h3>{esc(v['title'])}</h3>
+      <p class="meta">{len(v['steps'])} steps · <span class="mark covered">✓</span> {c['covered']} · <span class="mark mechanism">≈</span> {c['mechanism']} · <span class="mark gap">✗</span> {c['gap']} · <span class="mark out">–</span> {c['out']} · coverage {(c['covered'] + c['mechanism']) / denom:.0%}{ran}</p>
+      <div class="pair">
+        <figure class="embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{esc(v['title'])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <figcaption>{esc(v['channel'])}{dur} · <a href="https://www.youtube.com/watch?v={v['id']}">on YouTube</a></figcaption>
+        </figure>
+        {ours_fig}
       </div>
+      <ol class="steps">{''.join(items)}</ol>
     </article>"""
 
 
@@ -197,7 +240,7 @@ def videos_section(videos):
         parts += [video_block(v) for v in vs]
     return f"""  <section class="exp-section" id="videos">
     <h2>The videos</h2>
-    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube. Each step list was written by a vision model from the video and checked against the manual; the timestamps open the video at that step. {legend()[len('<p class="legend">'):-4]}</p>
+    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the external camera). Each step list was written by a vision model from the video and checked against the manual; the first timestamp opens the real video at that step, the second our video, and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
 {chr(10).join(parts)}
   </section>"""
 
@@ -206,6 +249,27 @@ def fill(s, stats):
     for k, v in stats.items():
         s = s.replace("{" + k + "}", str(v))
     return s
+
+
+PLAYER_JS = """  <script>
+  (function () {
+    document.querySelectorAll('article.vid').forEach(function (art) {
+      var video = art.querySelector('figure.sim video'); if (!video) return;
+      var rows = Array.prototype.slice.call(art.querySelectorAll('ol.steps li[data-t0]'));
+      art.querySelectorAll('a[data-seek]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); video.currentTime = parseFloat(a.dataset.seek); video.play(); });
+      });
+      video.addEventListener('timeupdate', function () {
+        var t = video.currentTime, now = null;
+        rows.forEach(function (li, k) {
+          var t0 = parseFloat(li.dataset.t0), t1 = k + 1 < rows.length ? parseFloat(rows[k + 1].dataset.t0) : parseFloat(li.dataset.t1) + 1;
+          if (t >= t0 && t < t1) now = li;
+        });
+        rows.forEach(function (li) { li.classList.toggle('now', li === now); });
+      });
+    });
+  })();
+  </script>"""   # follows our video: highlights the step whose span holds the current time; a sim timestamp seeks
 
 
 def main():
@@ -244,6 +308,7 @@ def main():
 
 {videos_section(videos)}
 
+{PLAYER_JS}
   <footer class="page-footer">
     <a href="https://jxb1st.github.io/interactive_model_panel/">Interactive Model Experiments</a>
     <a href="https://jxb1st.github.io/">Home</a>

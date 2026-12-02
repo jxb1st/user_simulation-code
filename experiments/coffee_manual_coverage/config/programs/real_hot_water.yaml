@@ -25,4 +25,3 @@ actions:
   step: 7
 - action: turn the steam dial to off
   step: 8
-subgoals: []

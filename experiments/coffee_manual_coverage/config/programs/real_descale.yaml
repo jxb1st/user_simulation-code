@@ -47,4 +47,3 @@ actions:
   step: 19
 - action: turn the machine off
   step: 20
-subgoals: []

@@ -54,4 +54,3 @@ actions:
   step: 15
 - action: wait until the machine is ready
   step: 16
-subgoals: []

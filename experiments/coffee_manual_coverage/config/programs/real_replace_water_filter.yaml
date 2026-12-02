@@ -32,4 +32,3 @@ actions:
   step: 9
 - action: slide in the water tank
   step: 10
-subgoals: []

@@ -17,4 +17,3 @@ actions:
   step: 3
 - action: move the glass back where it was
   step: 4
-subgoals: []

@@ -122,6 +122,8 @@ videos:
     insert:
       1:
       - move the 2 cup basket beside the machine
+      2:
+      - move the glass on the scale
   WJbJuVeH740:
     slug: steam_wand_purge
     goal: Purge the steam wand after texturing milk
@@ -159,6 +161,8 @@ videos:
       - move the glass cup under the group head
       43:
       - swing in the steam wand
+      48:
+      - move the glass beside the machine
     skip_steps:
     - 12
   e5cy30xiktM:
@@ -184,6 +188,10 @@ videos:
       - move the hopper lid back where it was
       5:
       - move the portafilter back where it was
+      10:
+      - move the glass beside the machine
+    prepend:
+    - move the glass under the group head
   H9EQp-53oXw:
     slug: unblock_steam_wand
     goal: Clean and unblock the steam wand
