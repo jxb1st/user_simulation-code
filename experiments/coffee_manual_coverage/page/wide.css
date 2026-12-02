@@ -94,6 +94,7 @@ ul.dialogue .tag.flag { border-color: var(--accent, #4b2e83); color: var(--accen
 .vid .embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; display: block; }
 .vid .embed figcaption, .vid .sim figcaption { font-size: 0.85rem; color: var(--ink-2, #5f5b55); margin-top: 0.4rem; }
 .vid .sim video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+.vid .sim video[hidden] { display: none; }   /* the other camera's video waits hidden (display: block above would override the attribute) */
 .vid .sim .pending { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: var(--paper-2, #f3f1ec); color: var(--ink-3, #8b867e); font-size: 0.9rem; border: 1px dashed var(--rule, #dad7d0); }
 .vid h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
 .vid .meta { color: var(--ink-2, #5f5b55); font-size: 0.9rem; margin: 0 0 0.5rem; }
