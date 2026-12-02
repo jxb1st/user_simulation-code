@@ -114,3 +114,5 @@ table.results.manual td.ind { color: var(--ink-3, #8b867e); font-size: 0.82rem; 
 table.results td.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 52rem) { .vid .pair { grid-template-columns: 1fr; row-gap: 0.8rem; } }
 .vid ol.steps li .ours.ran { color: #2f6b3a; }
+.vid .sim .views button { font: inherit; font-size: 0.85rem; color: var(--ink-2, #5f5b55); background: none; border: 1px solid var(--rule, #dad7d0); border-radius: 3px; padding: 0 0.4rem; margin: 0 0.15rem; cursor: pointer; }
+.vid .sim .views button.on { color: var(--accent, #4b2e83); border-color: var(--accent, #4b2e83); }

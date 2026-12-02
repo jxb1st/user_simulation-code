@@ -2,6 +2,7 @@
 # Render the 21 re-enacted real videos: the external view at 10 fps (every 3rd frame of the 30 fps bake, preview quality) through
 # coffee_user_simulation's strided renderer (resumable: frames on disk are kept), one run per array task on a full H200 (≈ 1–2.5 h each).
 # Submit from the repo root after the bakes: sbatch --dependency=afterok:<bake job id> submit_jobs/coffee_manual_coverage_render.slurm
+#   the first-person view: sbatch --export=ALL,VIEWS=ego submit_jobs/coffee_manual_coverage_render.slurm
 #SBATCH --job-name=coffee_manual_coverage_render
 #SBATCH --account=embodied3d
 #SBATCH --partition=gpu-h200
@@ -22,7 +23,7 @@ export PYTHONPATH=$PWD/experiments/human_device_simulation:$PWD/experiments/coff
 PY=/gpfs/projects/embodied3d/jianxu/conda/envs/human_device/bin/python
 echo "node=$(hostname) job=$SLURM_JOB_ID task=$SLURM_ARRAY_TASK_ID run=$RUN_ID"
 cd experiments/human_device_simulation
-$PY -u -m userloop.demo_render --run "$RUN_ID" --step 3 --views external --device GPU
+$PY -u -m userloop.demo_render --run "$RUN_ID" --step 3 --views "${VIEWS:-external}" --device GPU      # VIEWS=ego for the first-person view
 code=$?
 echo "RENDER_DONE run=$RUN_ID exit=$code"
 exit $code

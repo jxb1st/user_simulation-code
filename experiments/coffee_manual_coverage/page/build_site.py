@@ -17,6 +17,7 @@ REENACT_CFG = EXP / "config" / "reenact.yaml"
 RUNS = ROOT / "outputs" / "human_device_simulation" / "runs"                 # real_<slug>_seed37/semantic.json: t_start / t_end per sentence
 SIM_ASSETS = OUT / "assets" / "reenact"                                     # <slug>.mp4 written by tools/encode_reenact.sh
 MARK = {"covered": "✓", "mechanism": "≈", "gap": "✗", "out": "–"}
+VIEW_WORDS = {"ego": "first-person camera", "external": "external camera"}
 GROUP_WORDS = {"setup": "Setting up", "settings": "Settings", "espresso": "Espresso", "milk": "Milk", "drinks": "Drinks", "cleaning": "Care and cleaning"}
 KIND_WORDS = {"prepare": "preparation", "setting": "setting", "drink": "drink", "care": "care", "repair": "repair"}
 
@@ -69,8 +70,8 @@ def sim_timing(slug, actions):
         t0, t1 = spans.get(b["step"], (a["t_start"], a["t_end"]))
         spans[b["step"]] = (min(t0, a["t_start"]), max(t1, a["t_end"]))
     total = json.loads((sem.parent / "manifest.json").read_text())["timing"]["total_s"] if (sem.parent / "manifest.json").exists() else None
-    mp4 = SIM_ASSETS / f"{slug}.mp4"
-    return {"spans": spans, "total_s": total, "mp4": f"assets/reenact/{slug}.mp4" if mp4.exists() else None, "slug": slug}
+    views = {v: f"assets/reenact/{slug}_{v}.mp4" for v in ("ego", "external") if (SIM_ASSETS / f"{slug}_{v}.mp4").exists()}
+    return {"spans": spans, "total_s": total, "mp4": views.get("ego") or views.get("external"), "views": views, "slug": slug}
 
 
 def mmss(t):
@@ -209,8 +210,11 @@ def video_block(v):
         ran = (f' · re-enacted on the CPU: <b>{r["ok"]}/{r["n"]}</b> sentences accepted' + (f" ({bridging} bridging sentences the video leaves implicit)" if bridging else "")
                + (f', {r["rejected"]} rejected' if r["rejected"] else ""))
     if sim and sim["mp4"]:
-        ours_fig = (f'<figure class="sim"><video src="{sim["mp4"]}" controls preload="metadata" playsinline></video>'
-                    f'<figcaption>our simulation re-enacting the video · external camera, 10 fps · {mmss(sim["total_s"])}</figcaption></figure>')
+        views = sim["views"]; first = "ego" if "ego" in views else "external"
+        vids = "".join(f'<video src="{src}" data-view="{v}" controls preload="metadata" playsinline{"" if v == first else " hidden"}></video>' for v, src in views.items())
+        toggle = ("".join(f'<button type="button" data-view="{v}"{" class=on" if v == first else ""}>{VIEW_WORDS[v]}</button>' for v in views)) if len(views) > 1 else VIEW_WORDS[first]
+        ours_fig = (f'<figure class="sim">{vids}'
+                    f'<figcaption>our simulation re-enacting the video · <span class="views">{toggle}</span> · 10 fps · {mmss(sim["total_s"])}</figcaption></figure>')
     elif sim:
         ours_fig = f'<figure class="sim"><div class="pending">our simulation: baked ({mmss(sim["total_s"])}), rendering</div><figcaption>our simulation re-enacting the video</figcaption></figure>'
     else:
@@ -240,7 +244,7 @@ def videos_section(videos):
         parts += [video_block(v) for v in vs]
     return f"""  <section class="exp-section" id="videos">
     <h2>The videos</h2>
-    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the fixed external camera behind the person's left shoulder; the body hides the hands at times). Each step list was written by a vision model from the video and checked against the manual; the first timestamp opens the real video at that step, the second our video, and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
+    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the first-person camera, with the fixed external camera behind the person's left shoulder as the alternative). Each step list was written by a vision model from the video and checked against the manual; the first timestamp opens the real video at that step, the second our video, and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
 {chr(10).join(parts)}
   </section>"""
 
@@ -254,18 +258,28 @@ def fill(s, stats):
 PLAYER_JS = """  <script>
   (function () {
     document.querySelectorAll('article.vid').forEach(function (art) {
-      var video = art.querySelector('figure.sim video'); if (!video) return;
+      var videos = Array.prototype.slice.call(art.querySelectorAll('figure.sim video')); if (!videos.length) return;
+      var video = videos.filter(function (v) { return !v.hidden; })[0] || videos[0];
       var rows = Array.prototype.slice.call(art.querySelectorAll('ol.steps li[data-t0]'));
       art.querySelectorAll('a[data-seek]').forEach(function (a) {
         a.addEventListener('click', function (e) { e.preventDefault(); video.currentTime = parseFloat(a.dataset.seek); video.play(); });
       });
-      video.addEventListener('timeupdate', function () {
+      function follow() {
         var t = video.currentTime, now = null;
         rows.forEach(function (li, k) {
           var t0 = parseFloat(li.dataset.t0), t1 = k + 1 < rows.length ? parseFloat(rows[k + 1].dataset.t0) : parseFloat(li.dataset.t1) + 1;
           if (t >= t0 && t < t1) now = li;
         });
         rows.forEach(function (li) { li.classList.toggle('now', li === now); });
+      }
+      videos.forEach(function (v) { v.addEventListener('timeupdate', function () { if (v === video) follow(); }); });
+      art.querySelectorAll('figcaption .views button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var next = videos.filter(function (v) { return v.dataset.view === b.dataset.view; })[0]; if (!next || next === video) return;
+          var t = video.currentTime, playing = !video.paused; video.pause(); video.hidden = true;
+          next.hidden = false; next.currentTime = t; if (playing) next.play(); video = next;
+          art.querySelectorAll('figcaption .views button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        });
       });
     });
   })();
