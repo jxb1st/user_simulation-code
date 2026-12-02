@@ -1,0 +1,222 @@
+# Graspable props (procedural, blender/build_props.py). Origins at the bottom centre; grasp points in the prop frame (m).
+# Numbers come from the script's design parameters and props.measured.json (bbox).
+props_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/props/props.blend
+props_measured: /gpfs/scrubbed/jxb1st/human_device/assets/processed/props/props.measured.json
+props:
+  bowl:
+    object: prop.bowl
+    mass_kg: 0.35
+    bbox: {min: [-0.0805, -0.0805, 0.0], max: [0.0805, 0.0805, 0.060]}
+    material_note: ceramic (nonmetallic; microwave-safe in the illustrative cycle)
+    grasps:
+      rim_pinch_right: {position_m: [0.078, 0.0, 0.055], grip_template: pinch, approach_dir: [1.0, 0.0, 0.3]}
+      rim_pinch_left:  {position_m: [-0.078, 0.0, 0.055], grip_template: pinch, approach_dir: [-1.0, 0.0, 0.3]}
+      side_wrap_right: {position_m: [0.080, 0.0, 0.035], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0]}
+      side_wrap_left:  {position_m: [-0.080, 0.0, 0.035], grip_template: handle_wrap, approach_dir: [-1.0, 0.0, 0.0]}
+    place_contact: bottom_centre
+  mug:
+    object: prop.mug
+    mass_kg: 0.30
+    bbox: {min: [-0.040, -0.040, 0.0], max: [0.084, 0.040, 0.096]}
+    grasps:
+      handle: {position_m: [0.062, 0.0, 0.050], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  paper_stack_desk:
+    object: prop.paper_stack_desk
+    mass_kg: 0.50
+    bbox: {min: [-0.105, -0.1485, 0.0], max: [0.105, 0.1485, 0.012]}
+    grasps:
+      front_edge_pinch: {position_m: [0.0, -0.1485, 0.012], grip_template: pinch, approach_dir: [0.0, -1.0, 0.4]}
+      right_edge:       {position_m: [0.105, 0.0, 0.006], grip_template: pinch, approach_dir: [1.0, 0.0, 0.3]}
+    place_contact: bottom_centre
+  # --- coffee machine props (2026-10-11), bboxes from props.measured.json
+  portafilter:
+    object: prop.portafilter
+    mass_kg: 0.45
+    bbox: {min: [-0.034, -0.153, 0.0], max: [0.034, 0.034, 0.045]}   # handle toward -Y; bottomless since 2026-10-18 (origin 14 mm under the ring)
+    grasps:
+      handle: {position_m: [0.0, -0.094, 0.030], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 1.0, 0.0]}
+    place_contact: bottom_centre
+  tamper:
+    object: prop.tamper
+    mass_kg: 0.25
+    bbox: {min: [-0.0265, -0.0265, 0.0], max: [0.0265, 0.0265, 0.09]}
+    grasps:
+      knob: {position_m: [0.0, 0.0, 0.070], grip_template: knob_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  jug:
+    object: prop.jug
+    mass_kg: 0.30
+    bbox: {min: [-0.044, -0.044, 0.0], max: [0.0724, 0.044, 0.1]}
+    grasps:
+      handle: {position_m: [0.066, 0.0, 0.052], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  cup:
+    object: prop.cup
+    mass_kg: 0.12
+    bbox: {min: [-0.0315, -0.0315, 0.0], max: [0.044, 0.0315, 0.065]}
+    grasps:
+      handle: {position_m: [0.040, 0.0, 0.034], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  # --- coffee station props (2026-10-18): bean bag, dosing cup, glass, ice bucket + scoop, milk carton, water pitcher, knock box
+  bean_bag:
+    object: prop.bean_bag
+    mass_kg: 0.30
+    bbox: {min: [-0.052, -0.032, 0.0], max: [0.052, 0.032, 0.191]}
+    grasps:
+      body: {position_m: [0.050, 0.0, 0.090], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  dosing_cup:
+    object: prop.dosing_cup
+    mass_kg: 0.12
+    bbox: {min: [-0.030, -0.030, 0.0], max: [0.030, 0.030, 0.060]}
+    grasps:
+      rim: {position_m: [0.030, 0.0, 0.050], grip_template: pinch, approach_dir: [1.0, 0.0, 0.4]}
+    place_contact: bottom_centre
+  glass:
+    object: prop.glass
+    mass_kg: 0.25
+    bbox: {min: [-0.038, -0.038, 0.0], max: [0.038, 0.038, 0.120]}
+    grasps:
+      body: {position_m: [0.038, 0.0, 0.060], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  ice_bucket:
+    object: prop.ice_bucket
+    mass_kg: 0.60
+    bbox: {min: [-0.065, -0.065, 0.0], max: [0.097, 0.065, 0.130]}
+    grasps:
+      handle: {position_m: [0.090, 0.0, 0.090], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  scoop:
+    object: prop.scoop
+    mass_kg: 0.08
+    bbox: {min: [-0.025, -0.025, 0.0], max: [0.145, 0.025, 0.030]}
+    grasps:
+      handle: {position_m: [0.100, 0.0, 0.022], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [1.0, 0.0, 0.0]}
+    place_contact: bottom_centre
+  milk_carton:
+    object: prop.milk_carton
+    mass_kg: 1.05
+    bbox: {min: [-0.037, -0.035, 0.0], max: [0.035, 0.035, 0.215]}
+    grasps:
+      body: {position_m: [0.035, 0.0, 0.095], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  water_pitcher:
+    object: prop.water_pitcher
+    mass_kg: 0.55
+    bbox: {min: [-0.065, -0.065, 0.0], max: [0.097, 0.065, 0.200]}
+    grasps:
+      handle: {position_m: [0.090, 0.0, 0.120], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  knock_box:
+    object: prop.knock_box
+    mass_kg: 1.20
+    bbox: {min: [-0.080, -0.075, 0.0], max: [0.080, 0.075, 0.112]}
+    grasps:
+      rim: {position_m: [0.080, 0.0, 0.095], grip_template: pinch, approach_dir: [1.0, 0.0, 0.3]}
+    place_contact: bottom_centre
+  # --- plan 2 Task 4 (2026-10-20): tools, cleaning supplies, the glass cup, the sink, the hopper / lid / upper burr (bboxes from build_props.py)
+  cloth:
+    object: prop.cloth
+    mass_kg: 0.05
+    bbox: {min: [-0.060, -0.060, 0.0], max: [0.060, 0.060, 0.014]}        # folded 12 × 12 cm
+    grasps:
+      top: {position_m: [0.0, 0.0, 0.012], grip_template: palm_wrap, approach_dir: [0.0, -1.0, 0.6]}    # palm down on the fold, fingers away from the person
+    place_contact: bottom_centre
+  cleaning_disc:
+    object: prop.cleaning_disc
+    mass_kg: 0.04
+    bbox: {min: [-0.031, -0.031, 0.0], max: [0.031, 0.031, 0.023]}       # blind basket (backflush)
+    grasps:
+      rim: {position_m: [0.031, 0.0, 0.021], grip_template: pinch, approach_dir: [1.0, 0.0, 0.4]}
+    place_contact: bottom_centre
+  tablet_tub:
+    object: prop.tablet_tub
+    mass_kg: 0.12
+    bbox: {min: [-0.0225, -0.0225, 0.0], max: [0.0225, 0.0225, 0.066]}
+    grasps:
+      body: {position_m: [0.022, 0.0, 0.035], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  descaler:
+    object: prop.descaler
+    mass_kg: 0.55
+    bbox: {min: [-0.022, -0.022, 0.0], max: [0.022, 0.022, 0.200]}       # slim bottle, pours from the neck at -X
+    grasps:
+      neck: {position_m: [0.012, 0.0, 0.165], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  wdt_tool:
+    object: prop.wdt_tool
+    mass_kg: 0.03
+    bbox: {min: [-0.0102, -0.0102, 0.0], max: [0.0102, 0.0102, 0.110]}   # stands on its needles
+    grasps:
+      handle: {position_m: [0.010, 0.0, 0.075], grip_template: pinch, approach_dir: [1.0, 0.0, 0.3]}
+    place_contact: bottom_centre
+  filter_cartridge:
+    object: prop.filter_cartridge
+    mass_kg: 0.06
+    bbox: {min: [-0.019, -0.019, 0.0], max: [0.019, 0.019, 0.095]}       # the old (used) cartridge; home: its seat in the water tank
+    grasps:
+      top: {position_m: [0.0, 0.0, 0.089], grip_template: pinch, approach_dir: [0.0, 0.0, 1.0]}     # the pull tab, from above (review fix: from -Y the hand went through the tank wall)
+    place_contact: bottom_centre
+  filter_cartridge_new:
+    object: prop.filter_cartridge_new
+    mass_kg: 0.05
+    bbox: {min: [-0.019, -0.019, 0.0], max: [0.019, 0.019, 0.095]}
+    grasps:
+      top: {position_m: [0.0, 0.0, 0.089], grip_template: pinch, approach_dir: [0.0, 0.0, 1.0]}     # the pull tab, from above (review fix: from -Y the hand went through the tank wall)
+    place_contact: bottom_centre
+  grinder_brush:
+    object: prop.grinder_brush
+    mass_kg: 0.03
+    bbox: {min: [-0.035, -0.010, 0.0], max: [0.075, 0.010, 0.016]}       # lying flat, bristles at -X
+    grasps:
+      handle: {position_m: [0.045, 0.0, 0.013], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [-1.0, 0.0, 0.0]}
+    place_contact: bottom_centre
+  glass_cup:
+    object: prop.glass_cup
+    mass_kg: 0.20
+    bbox: {min: [-0.035, -0.035, 0.0], max: [0.035, 0.035, 0.120]}
+    grasps:
+      side: {position_m: [0.035, 0.0, 0.060], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  sink:
+    object: prop.sink
+    mass_kg: 6.0
+    bbox: {min: [-0.150, -0.120, 0.0], max: [0.150, 0.120, 0.120]}       # basin, open top; not graspable (no grasps): the place "the sink"
+    place_contact: bottom_centre
+  hopper:
+    object: prop.hopper
+    mass_kg: 0.25
+    bbox: {min: [-0.064, -0.064, 0.0], max: [0.064, 0.064, 0.140]}       # home: seated on the grinder (device anchor hopper_seat)
+    grasps:
+      collar: {position_m: [0.0, -0.061, 0.050], grip_template: handle_wrap, approach_dir: [0.0, -1.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}   # the body just above the twist collar, from the front
+    place_contact: bottom_centre
+  hopper_lid:
+    object: prop.hopper_lid
+    mass_kg: 0.05
+    bbox: {min: [-0.062, -0.062, 0.0], max: [0.062, 0.062, 0.022]}       # home: on the hopper's rim (device anchor hopper_fill)
+    grasps:
+      knob: {position_m: [0.0, 0.0, 0.016], grip_template: knob_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 0.0, 1.0]}
+    place_contact: bottom_centre
+  burr:
+    object: prop.burr
+    mass_kg: 0.08
+    bbox: {min: [-0.030, -0.036, 0.0], max: [0.030, 0.036, 0.025]}       # upper burr; home: in the grinder throat (device anchor burr_seat)
+    grasps:
+      ring: {position_m: [0.030, 0.0, 0.021], grip_template: pinch, approach_dir: [1.0, 0.0, 0.4]}
+    place_contact: bottom_centre
+  # --- induction range cookware (2026-10-11)
+  saucepan:
+    object: prop.saucepan
+    mass_kg: 0.9
+    bbox: {min: [-0.095, -0.265, 0.0], max: [0.095, 0.095, 0.092]}         # handle toward -Y
+    grasps:
+      handle: {position_m: [0.0, -0.20, 0.075], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 1.0, 0.0]}
+    place_contact: bottom_centre
+  stockpot:
+    object: prop.stockpot
+    mass_kg: 1.4
+    bbox: {min: [-0.163, -0.126, 0.0], max: [0.163, 0.126, 0.162]}
+    grasps:
+      handle_right: {position_m: [0.150, 0.0, 0.138], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 1.0, 0.0]}
+    place_contact: bottom_centre

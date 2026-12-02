@@ -1,0 +1,82 @@
+# Coffee corpus v2 row 3 (drink, R = rendered): `bean_to_cup` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_bean_to_cup
+scene: coffee_machine
+seed: 37
+goal: 'From beans to cup: fill the hopper, dial in 16 g at size 7 through the dosing cup, pull a double shot'
+corpus:
+  row: 3
+  tier: drink
+  rendered: true
+actions:
+- proc: fill_hopper
+  args:
+    qty: 120 g
+- set the grind size to 7
+- set the dose to 16 g
+- move the dosing cup in the grinder cradle
+- grind
+- proc: preheat
+  args:
+    cup: the glass cup
+- wait until the grinder stops
+- move the dosing cup on the scale
+- read the scale
+- dose the portafilter from the dosing cup
+- move the dosing cup back where it was
+- stir the grounds with the WDT tool
+- tamp the grounds with 15 kg
+- lock the portafilter in
+- move the glass cup under the group head
+- proc: pull_shot
+  args:
+    key: 2 CUP
+- move the glass cup back where it was
+subgoals:
+- id: hopper
+  words: hopper holds 180 g of beans
+  when: once
+  all:
+  - node: hopper
+    attr: beans_g
+    min: 179.5
+  - node: hopper
+    attr: beans_g
+    max: 180.5
+- id: ground
+  words: 16 g of grounds in the dosing cup
+  when: once
+  all:
+  - node: dosing_cup
+    attr: grounds_g
+    min: 15.5
+  - node: dosing_cup
+    attr: grounds_g
+    max: 16.5
+- id: prepared
+  words: 16 g in the portafilter, distributed, tamped
+  when: once
+  all:
+  - node: portafilter
+    attr: grounds_g
+    min: 15.5
+  - node: portafilter
+    attr: grounds_g
+    max: 16.5
+  - node: portafilter
+    attr: distributed
+    is: true
+  - node: portafilter
+    attr: tamped_kpa
+    is: 15
+- id: espresso
+  words: 60 mL espresso in the glass cup
+  when: end
+  all:
+  - node: glass_cup
+    attr: espresso_ml
+    min: 59.5
+  - node: glass_cup
+    attr: espresso_ml
+    max: 60.5

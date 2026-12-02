@@ -1,0 +1,1355 @@
+# microwave_v2 device adapter - GENERATED from the measured JSON by `python -m device_video.microwave_v2 yaml`.
+# Device frame: metres, origin at the body bbox centre, +Z up, front faces -Y, hinge on -X. Keys: 1.5 mm tactile membrane
+# slide joints pressed toward +Y (face normal -Y); dial: hinge about +Y with a Select key on its axis; door: hinge about +Z.
+device_id: microwave_v2
+source_asset: 'procedural (blender/build_microwave.py): generic Samsung MC28-class convection microwave laid out after the user''s reference video;
+  no manufacturer accuracy claimed'
+scene_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/microwave_v2/microwave_v2.blend
+measured_json: /gpfs/scrubbed/jxb1st/human_device/assets/processed/microwave_v2/microwave_v2.measured.json
+generated_by: python -m device_video.microwave_v2 yaml (do not edit numbers by hand)
+units: meters
+frame:
+  front: -Y
+  up: +Z
+  hinge_side: -X
+bbox:
+  min:
+  - -0.2585
+  - -0.238
+  - -0.163
+  max:
+  - 0.2585
+  - 0.2375
+  - 0.155
+placement:
+  bottom_offset_m: 0.163
+parts:
+  body:
+    blender_objects:
+    - dev.microwave_v2.object.cavity_liner
+    - dev.microwave_v2.object.cord_a
+    - dev.microwave_v2.object.cord_b
+    - dev.microwave_v2.object.display
+    - dev.microwave_v2.object.fan_grille
+    - dev.microwave_v2.object.fan_hub_30
+    - dev.microwave_v2.object.fan_hub_46
+    - dev.microwave_v2.object.fan_hub_62
+    - dev.microwave_v2.object.foot_-1_-1
+    - dev.microwave_v2.object.foot_-1_1
+    - dev.microwave_v2.object.foot_1_-1
+    - dev.microwave_v2.object.foot_1_1
+    - dev.microwave_v2.object.front_plate
+    - dev.microwave_v2.object.grill_tube_a
+    - dev.microwave_v2.object.grill_tube_b
+    - dev.microwave_v2.object.lamp_grille
+    - dev.microwave_v2.object.mica_cover
+    - dev.microwave_v2.object.motor_shaft
+    - dev.microwave_v2.object.panel_line_0
+    - dev.microwave_v2.object.panel_line_1
+    - dev.microwave_v2.object.panel_line_2
+    - dev.microwave_v2.object.panel_line_3
+    - dev.microwave_v2.object.panel_line_4
+    - dev.microwave_v2.object.panel_line_5
+    - dev.microwave_v2.object.panel_line_6
+    - dev.microwave_v2.object.shell
+    joint: null
+  door:
+    blender_objects:
+    - dev.microwave_v2.door.frame
+    - dev.microwave_v2.door.glass_inner
+    - dev.microwave_v2.door.glass_outer
+    - dev.microwave_v2.door.handle
+    - dev.microwave_v2.door.handle_post_0
+    - dev.microwave_v2.door.handle_post_1
+    - dev.microwave_v2.door.hook_0
+    - dev.microwave_v2.door.hook_1
+    - dev.microwave_v2.door.screen
+    - dev.microwave_v2.door.seal
+    pivot_object: dev.microwave_v2.door.pivot.door_hinge
+    joint_name: door_hinge
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - -0.2405
+    - -0.2275
+    - 0.0
+    joint_range_rad:
+    - -1.65
+    - 0.0
+    open_angle_rad: -1.45
+    mechanism_default: assisted_grasp
+  key_auto_cook:
+    blender_objects:
+    - dev.microwave_v2.key_auto_cook.cap
+    pivot_object: dev.microwave_v2.key_auto_cook.pivot.key_auto_cook_slide
+    joint_name: key_auto_cook_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1465
+    - -0.2375
+    - 0.066
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1285
+      - -0.2379
+      - 0.054
+      max:
+      - 0.1645
+      - -0.2355
+      - 0.078
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Auto Cook
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: &id001
+      - -0.05
+      - 0.0
+      - -0.1
+    mechanism_default: contact_dynamics
+  key_healthy_cook:
+    blender_objects:
+    - dev.microwave_v2.key_healthy_cook.cap
+    pivot_object: dev.microwave_v2.key_healthy_cook.pivot.key_healthy_cook_slide
+    joint_name: key_healthy_cook_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - 0.066
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1695
+      - -0.2379
+      - 0.054
+      max:
+      - 0.2055
+      - -0.2355
+      - 0.078
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Healthy Cook
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_kids_menu:
+    blender_objects:
+    - dev.microwave_v2.key_kids_menu.cap
+    pivot_object: dev.microwave_v2.key_kids_menu.pivot.key_kids_menu_slide
+    joint_name: key_kids_menu_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2285
+    - -0.2375
+    - 0.066
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2105
+      - -0.2379
+      - 0.054
+      max:
+      - 0.2465
+      - -0.2355
+      - 0.078
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Kids Menu
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_dough_proof:
+    blender_objects:
+    - dev.microwave_v2.key_dough_proof.cap
+    pivot_object: dev.microwave_v2.key_dough_proof.pivot.key_dough_proof_slide
+    joint_name: key_dough_proof_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1465
+    - -0.2375
+    - 0.036
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1285
+      - -0.2379
+      - 0.024
+      max:
+      - 0.1645
+      - -0.2355
+      - 0.048
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Dough Proof
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_keep_warm:
+    blender_objects:
+    - dev.microwave_v2.key_keep_warm.cap
+    pivot_object: dev.microwave_v2.key_keep_warm.pivot.key_keep_warm_slide
+    joint_name: key_keep_warm_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - 0.036
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1695
+      - -0.2379
+      - 0.024
+      max:
+      - 0.2055
+      - -0.2355
+      - 0.048
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Keep Warm
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_veggie:
+    blender_objects:
+    - dev.microwave_v2.key_veggie.cap
+    pivot_object: dev.microwave_v2.key_veggie.pivot.key_veggie_slide
+    joint_name: key_veggie_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2285
+    - -0.2375
+    - 0.036
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2105
+      - -0.2379
+      - 0.024
+      max:
+      - 0.2465
+      - -0.2355
+      - 0.048
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Veggie
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_power_defrost:
+    blender_objects:
+    - dev.microwave_v2.key_power_defrost.cap
+    pivot_object: dev.microwave_v2.key_power_defrost.pivot.key_power_defrost_slid
+    joint_name: key_power_defrost_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1465
+    - -0.2375
+    - 0.006
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1285
+      - -0.2379
+      - -0.006
+      max:
+      - 0.1645
+      - -0.2355
+      - 0.018
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Power Defrost
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_popcorn:
+    blender_objects:
+    - dev.microwave_v2.key_popcorn.cap
+    pivot_object: dev.microwave_v2.key_popcorn.pivot.key_popcorn_slide
+    joint_name: key_popcorn_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - 0.006
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1695
+      - -0.2379
+      - -0.006
+      max:
+      - 0.2055
+      - -0.2355
+      - 0.018
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Popcorn
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_beverage:
+    blender_objects:
+    - dev.microwave_v2.key_beverage.cap
+    pivot_object: dev.microwave_v2.key_beverage.pivot.key_beverage_slide
+    joint_name: key_beverage_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2285
+    - -0.2375
+    - 0.006
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2105
+      - -0.2379
+      - -0.006
+      max:
+      - 0.2465
+      - -0.2355
+      - 0.018
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Beverage
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_convection:
+    blender_objects:
+    - dev.microwave_v2.key_convection.cap
+    pivot_object: dev.microwave_v2.key_convection.pivot.key_convection_slide
+    joint_name: key_convection_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1465
+    - -0.2375
+    - -0.024
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1285
+      - -0.2379
+      - -0.036
+      max:
+      - 0.1645
+      - -0.2355
+      - -0.012
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Convection
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_grill:
+    blender_objects:
+    - dev.microwave_v2.key_grill.cap
+    pivot_object: dev.microwave_v2.key_grill.pivot.key_grill_slide
+    joint_name: key_grill_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - -0.024
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1695
+      - -0.2379
+      - -0.036
+      max:
+      - 0.2055
+      - -0.2355
+      - -0.012
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Grill
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_microwave:
+    blender_objects:
+    - dev.microwave_v2.key_microwave.cap
+    pivot_object: dev.microwave_v2.key_microwave.pivot.key_microwave_slide
+    joint_name: key_microwave_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2285
+    - -0.2375
+    - -0.024
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2105
+      - -0.2379
+      - -0.036
+      max:
+      - 0.2465
+      - -0.2355
+      - -0.012
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Microwave
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_mw_grill:
+    blender_objects:
+    - dev.microwave_v2.key_mw_grill.cap
+    pivot_object: dev.microwave_v2.key_mw_grill.pivot.key_mw_grill_slide
+    joint_name: key_mw_grill_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1465
+    - -0.2375
+    - -0.054
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1285
+      - -0.2379
+      - -0.066
+      max:
+      - 0.1645
+      - -0.2355
+      - -0.042
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: MW + Grill
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_mw_conv:
+    blender_objects:
+    - dev.microwave_v2.key_mw_conv.cap
+    pivot_object: dev.microwave_v2.key_mw_conv.pivot.key_mw_conv_slide
+    joint_name: key_mw_conv_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - -0.054
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1695
+      - -0.2379
+      - -0.066
+      max:
+      - 0.2055
+      - -0.2355
+      - -0.042
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: MW + Conv
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_clock:
+    blender_objects:
+    - dev.microwave_v2.key_clock.cap
+    pivot_object: dev.microwave_v2.key_clock.pivot.key_clock_slide
+    joint_name: key_clock_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2285
+    - -0.2375
+    - -0.054
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2105
+      - -0.2379
+      - -0.066
+      max:
+      - 0.2465
+      - -0.2355
+      - -0.042
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Clock
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_power_level:
+    blender_objects:
+    - dev.microwave_v2.key_power_level.cap
+    pivot_object: dev.microwave_v2.key_power_level.pivot.key_power_level_slide
+    joint_name: key_power_level_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1465
+    - -0.2375
+    - -0.084
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1285
+      - -0.2379
+      - -0.096
+      max:
+      - 0.1645
+      - -0.2355
+      - -0.072
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Power Level
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_kitchen_timer:
+    blender_objects:
+    - dev.microwave_v2.key_kitchen_timer.cap
+    pivot_object: dev.microwave_v2.key_kitchen_timer.pivot.key_kitchen_timer_slid
+    joint_name: key_kitchen_timer_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - -0.084
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1695
+      - -0.2379
+      - -0.096
+      max:
+      - 0.2055
+      - -0.2355
+      - -0.072
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Kitchen Timer
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_preheat:
+    blender_objects:
+    - dev.microwave_v2.key_preheat.cap
+    pivot_object: dev.microwave_v2.key_preheat.pivot.key_preheat_slide
+    joint_name: key_preheat_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2285
+    - -0.2375
+    - -0.084
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2105
+      - -0.2379
+      - -0.096
+      max:
+      - 0.2465
+      - -0.2355
+      - -0.072
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Preheat
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_stop_eco:
+    blender_objects:
+    - dev.microwave_v2.key_stop_eco.cap
+    pivot_object: dev.microwave_v2.key_stop_eco.pivot.key_stop_eco_slide
+    joint_name: key_stop_eco_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1415
+    - -0.2375
+    - -0.121
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1265
+      - -0.2379
+      - -0.133
+      max:
+      - 0.1565
+      - -0.2355
+      - -0.109
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Stop / Eco
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  key_start_30s:
+    blender_objects:
+    - dev.microwave_v2.key_start_30s.cap
+    pivot_object: dev.microwave_v2.key_start_30s.pivot.key_start_30s_slide
+    joint_name: key_start_30s_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2335
+    - -0.2375
+    - -0.121
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.2185
+      - -0.2379
+      - -0.133
+      max:
+      - 0.2485
+      - -0.2355
+      - -0.109
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: +30s / Start
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  dial:
+    blender_objects:
+    - dev.microwave_v2.dial.knob
+    pivot_object: dev.microwave_v2.dial.pivot.dial_turn
+    joint_name: dial_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2375
+    - -0.121
+    joint_range_rad:
+    - -6.2832
+    - 6.2832
+    bbox:
+      min:
+      - 0.1685
+      - -0.2475
+      - -0.14
+      max:
+      - 0.2065
+      - -0.2375
+      - -0.102
+    mechanism_default: assisted_grasp
+  dial_select:
+    blender_objects:
+    - dev.microwave_v2.dial_select.cap
+    pivot_object: dev.microwave_v2.dial_select.pivot.dial_select_slide
+    joint_name: dial_select_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1875
+    - -0.2475
+    - -0.121
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    parent_part: dial
+    face_bbox:
+      min:
+      - 0.177
+      - -0.2495
+      - -0.1315
+      max:
+      - 0.198
+      - -0.2471
+      - -0.1105
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Select
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  turntable:
+    blender_objects:
+    - dev.microwave_v2.turntable.coupler
+    - dev.microwave_v2.turntable.coupler_arm_0
+    - dev.microwave_v2.turntable.coupler_arm_1
+    - dev.microwave_v2.turntable.coupler_arm_2
+    - dev.microwave_v2.turntable.plate
+    - dev.microwave_v2.turntable.roller_ring
+    - dev.microwave_v2.turntable.wheel_0
+    - dev.microwave_v2.turntable.wheel_1
+    - dev.microwave_v2.turntable.wheel_2
+    pivot_object: dev.microwave_v2.turntable.pivot.turntable_turn
+    joint_name: turntable_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - -0.066
+    - -0.034
+    - -0.106
+    joint_range_rad:
+    - -62.83
+    - 62.83
+    top_surface_z_m: -0.086
+    radius_m: 0.159
+    mechanism_default: device_motor
+cavity:
+  min:
+  - -0.2225
+  - -0.1975
+  - -0.1055
+  max:
+  - 0.0905
+  - 0.1215
+  - 0.1055
+anchors:
+  door_handle:
+    parent_part: door
+    position_m:
+    - 0.0825
+    - -0.2785
+    - 0.0
+    handle_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    approach_dir_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.08
+    grip_template: handle_wrap
+  key_auto_cook_face:
+    parent_part: body
+    position_m:
+    - 0.1465
+    - -0.2379
+    - 0.066
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_healthy_cook_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2379
+    - 0.066
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_kids_menu_face:
+    parent_part: body
+    position_m:
+    - 0.2285
+    - -0.2379
+    - 0.066
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_dough_proof_face:
+    parent_part: body
+    position_m:
+    - 0.1465
+    - -0.2379
+    - 0.036
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_keep_warm_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2379
+    - 0.036
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_veggie_face:
+    parent_part: body
+    position_m:
+    - 0.2285
+    - -0.2379
+    - 0.036
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_power_defrost_face:
+    parent_part: body
+    position_m:
+    - 0.1465
+    - -0.2379
+    - 0.006
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_popcorn_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2379
+    - 0.006
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_beverage_face:
+    parent_part: body
+    position_m:
+    - 0.2285
+    - -0.2379
+    - 0.006
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_convection_face:
+    parent_part: body
+    position_m:
+    - 0.1465
+    - -0.2379
+    - -0.024
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_grill_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2379
+    - -0.024
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_microwave_face:
+    parent_part: body
+    position_m:
+    - 0.2285
+    - -0.2379
+    - -0.024
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_mw_grill_face:
+    parent_part: body
+    position_m:
+    - 0.1465
+    - -0.2379
+    - -0.054
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_mw_conv_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2379
+    - -0.054
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_clock_face:
+    parent_part: body
+    position_m:
+    - 0.2285
+    - -0.2379
+    - -0.054
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_power_level_face:
+    parent_part: body
+    position_m:
+    - 0.1465
+    - -0.2379
+    - -0.084
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_kitchen_timer_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2379
+    - -0.084
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_preheat_face:
+    parent_part: body
+    position_m:
+    - 0.2285
+    - -0.2379
+    - -0.084
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_stop_eco_face:
+    parent_part: body
+    position_m:
+    - 0.1415
+    - -0.2379
+    - -0.121
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  key_start_30s_face:
+    parent_part: body
+    position_m:
+    - 0.2335
+    - -0.2379
+    - -0.121
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  dial_grip:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2475
+    - -0.121
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+  dial_select_face:
+    parent_part: body
+    position_m:
+    - 0.1875
+    - -0.2495
+    - -0.121
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  cavity_place:
+    parent_part: body
+    position_m:
+    - -0.066
+    - -0.034
+    - -0.086
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  cavity_place_right:
+    parent_part: body
+    position_m:
+    - 0.029
+    - -0.034
+    - -0.086
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+displays:
+  main:
+    material: microwave_v2_display
+    size:
+    - 600
+    - 260
+    color:
+    - 90
+    - 170
+    - 255
+    idle: '18:00'
+    default: true
+illustrative_effects:
+  display:
+    blender_objects:
+    - dev.microwave_v2.object.display
+    note: 'emissive 7-segment texture: the text follows the authored `display:` states of the sequence (bake_run), brightened during a cycle'
+  interior_light:
+    note: point light in the cavity during the cycle (bake_run), labelled illustrative_effect
+catalog:
+  open_pose:
+    door: -1.1
+  view_dir:
+  - 1.0
+  - -1.3
+  - 0.7
+  parts_view_dir:
+  - 0.45
+  - -1.0
+  - 0.32
+  marker_r: 1.7
+  views:
+  - id: front
+    view_dir:
+    - 0.6
+    - -1.2
+    - 0.45
+    caption: closed, three-quarter front
+  - id: interior
+    view_dir:
+    - -0.2
+    - -1.0
+    - 0.25
+    open: true
+    pad: 1.0
+    caption: 'door open: turntable, roller ring, lamp grille, mica cover'
+  - id: panel
+    view_dir:
+    - 0.0
+    - -1.0
+    - 0.0
+    size:
+    - 600
+    - 900
+    pad: 1.04
+    caption: 'control panel: display, 18 preset keys, dial, Stop/Eco, +30s/Start'
+    include:
+    - dev.microwave_v2.key_
+    - dev.microwave_v2.dial
+    - dev.microwave_v2.object.display
+    - dev.microwave_v2.object.panel_line

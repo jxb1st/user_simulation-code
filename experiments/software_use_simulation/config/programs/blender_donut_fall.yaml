@@ -1,0 +1,29 @@
+# DigitalCoach task 0203 "Add a Falling Animation to a Donut in Blender" (4 coached sessions). Initial file: donut + icing with materials.
+program_id: blender_donut_fall
+software: blender
+goal: "Animate the donut falling straight down: two location keyframes on the timeline, the first high above, the second on the ground, then play it."
+task_source: {dataset: DigitalCoach, task: "0203", sessions: 4}
+initial_file: donut_fall_start.blend
+names: {donut: Torus.001, icing: Torus.002}
+actions:
+- proc: drop_object
+  args: {object: the donut, height: "2 m", frame: "24"}
+- set the end frame to 48
+- play the animation
+- wait 3 seconds
+- stop the animation
+subgoals:
+- id: keyframes
+  words: "two location keyframes on the donut"
+  all: [{node: Torus.001, attr: n_keyframes, min: 2}]
+- id: falls
+  words: "the donut ends lower than it starts (z drops ≥ 1 m)"
+  all: [{node: Torus.001, attr: keyframe_z_drop, min: 1.0}]
+- id: animation_workspace
+  words: "the Animation workspace was used"
+  when: once
+  all: [{node: blender, attr: workspace, is: Animation}]
+- id: played
+  words: "the animation was played"
+  when: once
+  all: [{node: blender, attr: playing, is: true}]

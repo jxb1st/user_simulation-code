@@ -1,0 +1,110 @@
+# Coffee corpus v2 row 39 (maintenance, R = rendered): `end_of_day` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_end_of_day
+scene: coffee_machine
+seed: 37
+goal: 'Close down for the day: clean the portafilter and wand, empty, refill, wipe, switch off'
+corpus:
+  row: 39
+  tier: maintenance
+  rendered: true
+start_state:
+  device:
+    wand_dirty: true
+    clean:
+      portafilter: false
+  ledger:
+    portafilter:
+      contents:
+        grounds: 18
+      flags:
+        puck: true
+    drip_tray:
+      contents:
+        water: 300
+    knock_box:
+      contents:
+        puck: 2
+    water_tank:
+      contents:
+        water: 500
+  at:
+    portafilter: group_locked
+actions:
+- unlock the portafilter
+- proc: knock_out
+- proc: rinse_portafilter
+- move the portafilter back where it was
+- proc: purge_wand
+  args:
+    dur: 2 seconds
+- wipe the steam wand with the cloth
+- proc: empty_tray
+- empty out the knock box into the sink
+- proc: refill_tank
+  args:
+    qty: up to 2000 mL
+- wipe the machine with the cloth
+- switch the machine off
+subgoals:
+- id: puck_out
+  words: spent puck out of the portafilter
+  when: once
+  all:
+  - node: portafilter
+    attr: puck
+    is: false
+- id: wand_clean
+  words: steam wand clean
+  when: once
+  all:
+  - node: device
+    attr: wand_dirty
+    is: false
+- id: tray_empty
+  words: drip tray empty
+  when: once
+  all:
+  - node: device
+    attr: tray_ml
+    max: 0
+- id: knock_box_empty
+  words: knock box empty
+  when: once
+  all:
+  - node: device
+    attr: knock_box_pucks
+    max: 0
+- id: tank_full
+  words: water tank refilled (1900 mL or more)
+  when: once
+  all:
+  - node: device
+    attr: tank_ml
+    min: 1900
+- id: closed
+  words: machine off, everything home
+  when: end
+  all:
+  - node: device
+    attr: power
+    is: false
+  - edge: at
+    from: portafilter
+    to: home
+  - edge: at
+    from: cloth
+    to: home
+  - edge: at
+    from: knock_box
+    to: home
+  - edge: at
+    from: water_pitcher
+    to: home
+  - node: drip_tray
+    attr: open
+    max: 0
+  - node: water_tank
+    attr: open
+    max: 0

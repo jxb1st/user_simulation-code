@@ -1,0 +1,52 @@
+{
+ "scope": "The closed-loop rollout of one episode, in plain words.",
+ "running_example": "latte_v1-classic_novice-s37 (the forced tamp skip at ticks 40–48) and the baseline's first lines (tick 16).",
+ "figures": [
+  {
+   "file": "fig1-overview.svg",
+   "title": "The loop, tick by tick",
+   "sources": "userloop/rollout.py",
+   "description": [
+    "Every 1.2 s tick: the scheduler may force an error, a pending assistant line is delivered, the user speaks or issues the next sentence, the assistant is asked, the simulator advances. The assistant sees frames and the dialogue only; the user sees the machine state and the dialogue only."
+   ]
+  },
+  {
+   "file": "fig2-user-turn.svg",
+   "title": "A user turn",
+   "sources": "userloop/user_agent.py",
+   "description": [
+    "The user reads the machine as text, its hands, its plan, the feedback of its last commands and the dialogue, then answers with a line, a verdict on the assistant, a move and a plan edit. During a forced error its plan edits are overridden."
+   ]
+  },
+  {
+   "file": "fig3-engine.svg",
+   "title": "From a sentence to frames",
+   "sources": "userloop/engine.py; userloop/frames.py",
+   "description": [
+    "A sentence is planned whole and occupies as many ticks as its motion needs. After each accepted sentence the episode's motion is re-baked and only the new ticks are rendered, one external and one first-person frame per tick; the re-bake is most of the loop's wall time."
+   ]
+  },
+  {
+   "file": "fig4-assistant-call.svg",
+   "title": "An assistant call",
+   "sources": "userloop/assistant_agent.py",
+   "description": [
+    "Every second tick the assistant gets the 8 latest frames, the time, its previous reply and the dialogue, and answers with a line and an error flag; the line is heard two ticks later and triggers a user turn."
+   ]
+  },
+  {
+   "file": "fig5-scheduled-error.svg",
+   "title": "A scheduled error",
+   "sources": "userloop/events.py; userloop/rollout.py",
+   "description": [
+    "When the step before the skipped one is done, the harness replaces the user's plan with a short forced block and briefs the user privately. The error is released when the user accepts a correct warning (prevented if the committing command has not been issued) or when the block has run."
+   ]
+  }
+ ],
+ "examples_from_run": [
+  "novice record: ticks 40–48",
+  "baseline record: tick 16",
+  "actions[0]: the pour"
+ ],
+ "illustrative": []
+}

@@ -1,0 +1,207 @@
+# Parameter sweeps (gallery tab "Parameter sweeps"): one action family, one sentence template, a different argument value per
+# program. `python -m device_video semantic sweeps` writes config/programs/sweep_<id>_<k>.yaml (k = 1-based position in
+# `values`); a set with `programs:` reuses recorded programs instead (program id → the value shown under its clip).
+# Fields: id, title (⟨…⟩ marks the slot), scene, view (the clip shown first: external | ego | detail), before (sentences
+# issued before the varied one), command (with {v}), values | programs, after (sentences issued after), note (one line).
+sweeps:
+- id: dial_time
+  title: turn the dial to ⟨time⟩
+  scene: microwave_v2
+  view: detail
+  before:
+  - press the Microwave key
+  command: turn the dial to {v}
+  values:
+  - 0:30
+  - '1:37'
+  - '2:25'
+  - '7:00'
+  after:
+  - wait 1 second
+  note: Any m:ss (or '45 seconds', 'three and a half minutes') maps to a dial angle at 100 s per radian; the Samsung-style panel shows it in 5 s steps, so 1:37 reads
+    1:35.
+- id: timer_knob
+  title: turn the timer knob to ⟨time⟩
+  scene: microwave
+  view: ego
+  command: turn the timer knob to {v}
+  values:
+  - 0:45
+  - '3:21'
+  - '8:40'
+  after:
+  - wait 1 second
+  note: The mechanical timer takes any time to the second, up to the knob's end stop (8:43).
+- id: zone_level
+  title: turn the front-left knob to level ⟨n⟩
+  scene: induction_range
+  view: detail
+  command: turn the front-left knob to level {v}
+  values:
+  - '2'
+  - '5'
+  - '9'
+  after:
+  - wait 2 seconds
+  note: Integer levels 0–9 at 30° per level; the zone glows while the level is above 0 (level 9 reaches the knob's end stop).
+- id: oven_temp
+  title: set the oven to ⟨temperature⟩
+  scene: induction_range
+  view: detail
+  command: set the oven to {v}
+  values:
+  - 350 °F
+  - 400 °F
+  - 450 °F
+  after:
+  - wait 1 second
+  note: 'A keypad setting: the device logic plans Bake then + presses in 25 °F steps from 350 (0, 2 and 4 presses here).'
+- id: grind_dose
+  title: turn the grind amount dial to ⟨mass⟩
+  scene: coffee_machine
+  view: detail
+  command: turn the grind amount dial to {v}
+  values:
+  - 8 g
+  - 15 g
+  - 22 g
+  after:
+  - wait 1 second
+  note: 'A continuous dose 8–22 g (18 g at rest): the angle is linear in grams.'
+- id: pour_amount
+  title: pour ⟨volume⟩ of milk from the milk carton into the jug
+  scene: coffee_machine
+  view: external
+  command: pour {v} of milk from the milk carton into the jug
+  values:
+  - 50 mL
+  - 150 mL
+  - 300 mL
+  note: The ledger moves the asked volume (the jug holds 350 mL); the pour lasts longer for more milk.
+- id: pour_small
+  title: pour ⟨volume⟩ of milk into the glass (small amounts)
+  scene: coffee_machine
+  view: detail
+  before:
+  - move the glass onto the top deck
+  command: pour {v} of milk from the milk carton into the glass
+  values:
+  - 30 mL
+  - 50 mL
+  - 100 mL
+  after:
+  - move the glass back where it was
+  note: 'The milk level in the glass is one mesh scaled per frame from the ledger: 30, 50 and 100 mL are three different heights, and the pour lasts 0.5, 0.8 and
+    1.7 s.'
+- id: wand_angle
+  title: swing out the steam wand to ⟨angle⟩
+  scene: coffee_machine
+  view: detail
+  command: swing out the steam wand to {v}
+  values:
+  - 20°
+  - 40°
+  - 55°
+  after:
+  - wait 1 second
+  note: 'An angle instead of a fraction: the wand swings to 57°, so 55° is almost its end stop; a request past the travel is refused.'
+- id: hot_water
+  title: wait until the glass cup holds ⟨volume⟩ of hot water
+  scene: coffee_machine
+  view: detail
+  before:
+  - move the glass cup under the hot water outlet
+  - turn the steam dial to hot water
+  command: wait until the glass cup holds {v} of hot water
+  values:
+  - 50 mL
+  - 100 mL
+  - 200 mL
+  after:
+  - turn the steam dial to off
+  - move the glass cup back where it was
+  note: 'The outlet runs 15 mL/s: 50, 100 and 200 mL fill the glass cup''s column to three heights in 3.3, 6.7 and 13.3 s.'
+- id: steam_time
+  title: 'steam the milk: wait ⟨time⟩ with the dial on steam'
+  scene: coffee_machine
+  view: detail
+  before:
+  - lock the portafilter into the group head
+  - pour 150 mL of milk from the milk carton into the jug
+  - swing out the steam wand
+  - move the jug under the steam wand
+  - turn the steam dial to steam
+  command: wait {v}
+  values:
+  - 4 seconds
+  - 8 seconds
+  - 12 seconds
+  after:
+  - turn the steam dial to off
+  - move the jug beside the machine
+  note: 'No foam before 4 s of steam; from 4 s on the foam is 10 mL per second of the whole steaming (40 mL at 4 s, at most 120 mL), and the milk warms 5 °C/s from
+    4 °C: 4, 8 and 12 s give 40, 80 and 120 mL of foam at 24, 44 and 64 °C.'
+- id: grind_mass
+  title: grind ⟨mass⟩ (the portafilter in the cradle, the push held)
+  scene: coffee_machine
+  view: detail
+  before:
+  - move the portafilter in the grinder cradle
+  command: grind {v}
+  values:
+  - 10 g
+  - 14 g
+  - 18 g
+  after:
+  - move the portafilter back where it was
+  note: 'The grinder runs 2 g/s: 10, 14 and 18 g take 5, 7 and 9 s and raise the portafilter''s grounds column (22 g = full) to three heights.'
+- id: tamp_pressure
+  title: tamp the grounds ⟨pressure⟩
+  scene: coffee_machine
+  view: detail
+  before:
+  - move the portafilter in the grinder cradle
+  - grind
+  - wait until the grinder stops
+  - move the portafilter back where it was
+  command: tamp the grounds {v}
+  values:
+  - lightly
+  - firmly
+  - with 25 kg
+  note: 'Lightly = 5 kPa, firmly = 15 kPa, with 25 kg = 25 kPa (the design equates kg with kPa): the 18 g column presses from 18 mm to 16.9, 14.7 and 12.5 mm (with
+    20 kg pressed it to 13.6 mm, a 1.1 mm step from firmly that the detail frames did not show apart).'
+- id: press_count
+  title: press the Start key ⟨count⟩
+  scene: microwave_v2
+  view: detail
+  command: press the Start key {v}
+  values:
+  - once
+  - twice
+  - three times
+  after:
+  - wait 1 second
+  note: +30s / Start from idle starts a 0:30 cycle and adds 30 s per further press.
+- id: open_fraction
+  title: open the microwave door to ⟨fraction⟩
+  scene: microwave_v2
+  view: external
+  command: open the microwave door to {v}
+  programs:
+    fam_open_025: 25%
+    fam_open_037: 37%
+    fam_open_060: 60%
+    fam_open_100: 100%
+  note: 'Recorded earlier for the Action families tab: the door is driven to closed + fraction · (open − closed).'
+- id: move_place
+  title: move the saucepan onto ⟨place⟩
+  scene: induction_range
+  view: external
+  command: move the saucepan onto {v}
+  programs:
+    fam_move_fl: the front-left zone
+    fam_move_rl: the rear-left zone
+    fam_move_nearme: the zone nearest me
+    fam_move_pot_fl: the front-left zone (the pot)
+  note: 'Recorded earlier for the Action families tab: the same pick-and-place expansion sent to different places.'

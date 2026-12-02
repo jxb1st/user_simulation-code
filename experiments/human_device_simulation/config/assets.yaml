@@ -1,0 +1,173 @@
+# Asset registry (spec 7.2). File paths are relative to paths.assets_raw unless absolute.
+# publication_video / redistribution_source ∈ allowed | allowed_with_attribution | unknown | blocked.
+assets:
+  - id: blender
+    source: https://download.blender.org/release/Blender4.5/blender-4.5.14-linux-x64.tar.xz
+    author: Blender Foundation
+    version: "4.5.14 LTS (hash 62c1db4208e8, built 2026-09-15)"
+    license: GPL-3.0-or-later
+    license_file: assets/licenses/GPL-3.0.txt
+    retrieved: "2026-10-05"
+    native_format: tar.xz (portable Linux build)
+    files:
+      - {path: /gpfs/scrubbed/jxb1st/human_device/tools/blender-4.5.14-linux-x64.tar.xz,
+         sha256: 9ba871ff2ecd36526b77432745980b7e6664ecd0c7ca11c48849073dcfe06da3}
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Rendered with Blender 4.5 LTS (blender.org)"
+    notes: tool, not content; checksum verified against the official blender-4.5.14.sha256
+
+  - id: mpfb
+    source: https://extensions.blender.org/add-ons/mpfb/
+    author: MakeHuman Community (Joel Palmius and contributors)
+    version: "2.0.17 (extension build 20260722)"
+    license: GPL-3.0-or-later
+    license_file: assets/licenses/GPL-3.0.txt
+    retrieved: "2026-10-05"
+    native_format: Blender extension zip
+    files:
+      - {path: /gpfs/scrubbed/jxb1st/human_device/tools/add-on-mpfb-v2.0.17.zip,
+         sha256: 4f0a879d64a39bf646fbf5f53601ac678855da329d650617dca5737548239a87}
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Character generated with MPFB 2 (makehumancommunity.org)"
+    notes: code only; the character mesh/targets it ships are CC0 per MakeHuman
+
+  - id: makehuman_system_assets
+    source: https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+    author: MakeHuman Community
+    version: "makehuman_system_assets_cc0.zip (pack release 2023-07-17)"
+    license: CC0-1.0
+    license_file: assets/licenses/CC0-1.0.txt
+    retrieved: "2026-10-05"
+    native_format: MakeHuman mhclo/obj/mhmat/png (clothes, eyes, eyebrows, eyelashes, hair, proxymeshes, skins, teeth, tongue)
+    conversion: unzipped into the MPFB user data dir (~/.config/blender/4.5/extensions/.user/user_default/mpfb/data); MPFB fits meshes to the base mesh
+    scale: MakeHuman decimetres → MPFB scale 0.1 → metres
+    files:
+      - {path: makehuman/makehuman_system_assets_cc0.zip, sha256: b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107}
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "MakeHuman system assets, CC0"
+    candidate_review: >-
+      Built headless with MPFB 2.0.17 (blender/build_human.py): 1.765 m adult, young_caucasian_male skin, procedural eyes,
+      eyebrow001, eyelashes01, male_casualsuit02 + shoes05, default 163-bone rig with finger bones; rest turnaround and
+      Gate C pose tests in results/human_device_simulation/figures/{assets_gate_b,rig_gate_c_poses}.png. Verified: articulated
+      fingers, deforming skin, left/right hands correct, shoulders/elbows/wrists usable, clothing deforms with the rig, feet.
+
+  - id: makehuman_clothes_packs
+    source: https://static.makehumancommunity.org/assets/assetpacks.html (pants01, shirts01, shoes01)
+    author: MakeHuman asset repository contributors (Cortu, Elvaerwyn, toigo, namuhekam, culturalibre, …; see per-asset mhclo headers)
+    version: "pants01_cc0.zip, shirts01_cc0.zip, shoes01_cc0.zip"
+    license: CC0-1.0
+    license_file: assets/licenses/CC0-1.0.txt
+    retrieved: "2026-10-05"
+    native_format: MakeHuman mhclo/obj/mhmat/png
+    conversion: unzipped into the MPFB user data dir
+    scale: MakeHuman decimetres → MPFB scale 0.1 → metres
+    files:
+      - {path: makehuman/pants01_cc0.zip, sha256: e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9}
+      - {path: makehuman/shirts01_cc0.zip, sha256: a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3}
+      - {path: makehuman/shoes01_cc0.zip, sha256: ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada}
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Clothing from the MakeHuman asset repository, CC0"
+    notes: downloaded and unpacked as alternatives; the production human wears male_casualsuit02 + shoes05 from the system assets pack
+
+  - id: robocasa_fixtures_lightwheel
+    source: https://github.com/robocasa/robocasa (robocasa/models/assets/box_links/box_links_assets.json → fixtures_lightwheel); upstream https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Objects-Kitchen-MJCF
+    author: NVIDIA (PhysicalAI Kitchen MJCF; Lightwheel-made models), packaged by RoboCasa
+    version: "fixtures_lightwheel.zip 529745465 bytes; upstream HF dataset revision 420a04af939c34873e6839a586b70844baf28aab (2026-03-07)"
+    license: CC-BY-4.0
+    license_file: assets/licenses/CC-BY-4.0.txt
+    retrieved: "2026-10-05"
+    native_format: MJCF model.xml + OBJ visuals + PNG textures + box/cylinder collision geoms
+    conversion: selected microwave folders extracted (Microwave011, Microwave031, Microwave032); OBJ visuals imported into Blender under the MJCF body hierarchy; collision geoms kept for MuJoCo
+    scale: metres (MJCF native); no rescaling
+    files:
+      - {path: robocasa/fixtures_lightwheel.zip, sha256: 62c1c87776edda9b7c42dda7b00781a1e5a7f90acc3e49d06c39c9545cbd6c3e}
+    publication_video: allowed_with_attribution
+    redistribution_source: allowed_with_attribution
+    attribution: "Microwave model from NVIDIA PhysicalAI-Robotics-Manipulation-Objects-Kitchen-MJCF (CC BY 4.0), distributed with RoboCasa (Nasiriany et al.)"
+    notes: the RoboCasa README states Assets and Datasets CC BY 4.0; the upstream HF card states license cc-by-4.0, not gated
+    candidate_review: >-
+      Three candidates imported and rendered closed/open (results/human_device_simulation/figures/microwave_candidates.png).
+      Microwave032 chosen: door hinge + glass, visible interior and turntable, START/STOP keys modelled as 3 mm slide-joint
+      bodies (contact-dynamics ready), timer knob hinge, 8 visual meshes. Microwave011 (keypad with labels, 38 meshes,
+      buttons fused into the body) kept as the alternative. Microwave031 rejected: flat keypad, no articulated controls,
+      plain window.
+
+  - id: printer_generic
+    source: experiments/human_device_simulation/blender/build_printer.py (procedural, this project)
+    author: this project
+    version: "build_printer.py as of 2026-10-05; geometry parameters in the script header"
+    license: project work (no third-party material)
+    license_file: assets/licenses/ATTRIBUTION.md
+    retrieved: "2026-10-05"
+    native_format: Blender scene generated from primitives (printer_generic.blend) + measured JSON
+    files: []
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Generic printer model made for this project"
+    candidate_review: >-
+      No downloadable articulated printer was obtainable: PartNet-Mobility (which has a Printer category) is gated and
+      the user has not accepted its licence; the NVIDIA PhysicalAI manipulation sets (8 662 + 90 files) contain no
+      printer. Decision: a documented generic desktop printer modelled procedurally (sliding paper tray with cover,
+      grip and A4 stack; front OK key on a slide joint; lid, control strip, output slot and flap). It claims no
+      manufacturer accuracy. Swapping in a real asset later needs only a new device scene with the same object naming
+      and an updated config/devices/printer.yaml (parts, pivots, anchors); the motion and physics layers read the YAML.
+  - id: microwave_v2_procedural
+    source: experiments/human_device_simulation/blender/build_microwave.py (procedural, this project; textures from device_video/microwave_v2.py)
+    author: this project
+    version: "build_microwave.py as of 2026-10-09; geometry parameters in the script header"
+    license: project work (no third-party material; the layout follows a user-supplied reference video of a Samsung MC28-class unit)
+    license_file: assets/licenses/ATTRIBUTION.md
+    retrieved: "2026-10-09"
+    native_format: Blender scene generated from primitives (microwave_v2.blend) + measured JSON + packed PNG label textures (Ubuntu font)
+    files: []
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Generic Samsung-style convection microwave modelled for this project"
+    candidate_review: >-
+      Replaces the RoboCasa Microwave032 for new sequences (the old asset, scene and runs are kept). 0.517 x 0.310 x 0.475 m body,
+      left-hinged door with a vertical handle bar, glossy black front, LED 7-segment display, 3 x 6 membrane preset keys plus
+      Stop/Eco and +30s/Start (1.5 mm tactile-membrane slide joints, contact-dynamics ready), jog dial with a Select key on its axis, glass
+      turntable on a roller ring, lamp grille, mica cover, convection fan grille, grill tubes, vents, feet, cord.
+  - id: coffee_machine_procedural
+    source: experiments/human_device_simulation/blender/build_coffee_machine.py (procedural, this project; textures from device_video/coffee_machine.py; props portafilter/tamper/jug/cup in build_props.py)
+    author: this project
+    version: "build_coffee_machine.py as of 2026-10-11; geometry parameters in the script header"
+    license: project work (no third-party material; the layout follows a user-supplied reference video of a Breville/Sage Barista Express)
+    license_file: assets/licenses/ATTRIBUTION.md
+    retrieved: "2026-10-11"
+    native_format: Blender scene generated from primitives (coffee_machine.blend) + measured JSON + packed PNG textures (Ubuntu font)
+    files: []
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Generic Barista Express-style espresso machine modelled for this project"
+    candidate_review: >-
+      0.31 x 0.335 x 0.33 m brushed-steel body with hopper (0.465 m overall): 5 chrome push buttons (2 mm slide joints, contact-dynamics
+      ready), grind-amount / grind-size / steam dials (hinges), pressure gauge needle (hinge driven as an effect), steam wand (hinge),
+      drip tray and water tank (slides), group head, grinder cradle, effects for grinding, brewing and steaming; props: 54 mm portafilter,
+      tamper, milk jug, espresso cup.
+  - id: induction_range_procedural
+    source: experiments/human_device_simulation/blender/build_induction_range.py (procedural, this project; textures from device_video/induction_range.py; props saucepan/stockpot in build_props.py)
+    author: this project
+    version: "build_induction_range.py as of 2026-10-11; geometry parameters in the script header"
+    license: project work (no third-party material; the layout follows a user-supplied Frigidaire how-to video)
+    license_file: assets/licenses/ATTRIBUTION.md
+    retrieved: "2026-10-11"
+    native_format: Blender scene generated from primitives (induction_range.blend) + measured JSON + packed PNG prints (Ubuntu font)
+    files: []
+    publication_video: allowed
+    redistribution_source: allowed
+    attribution: "Generic Frigidaire-style induction range modelled for this project"
+    candidate_review: >-
+      0.762 x 0.65 x 0.914 m stainless freestanding range with a 0.23 m backguard: black glass cooktop with four printed zones and glow
+      rings (effects), capacitive touch panel (24 keys as anchors, oven and zone displays), oven door (bottom hinge) with window and bar
+      handle, storage drawer (slide), oven cavity with two racks; props: saucepan (long handle), stockpot (loop handles).
+  - id: partnet_mobility
+    status: blocked
+    blocked_reason: "HuggingFace dataset sapien-sim/PartNetMobility is gated (manual approval); the spec forbids accepting licences on the user's behalf. Nothing downloaded."
+    source: https://huggingface.co/datasets/sapien-sim/PartNetMobility
+    publication_video: unknown
+    redistribution_source: unknown

@@ -1,0 +1,16 @@
+ACT — output your action json:
+{"utterance": "<one natural sentence to the assistant, in character — or \"\" to stay silent>",
+  "assistant_error_call": "none" | "correct" | "wrong",
+  "move": "<one of the moves>",
+  "close_conversation": true|false,
+  "plan_update": {"op": "drop" | "append" | "replace",
+                  "actions": [<exact sentences — empty for drop>] }}
+
+IMPORTANT — DO NOT IMAGINE ANY ACTION. Every sentence in `actions` must come from ONE of exactly
+two places:
+  (1) the ASSISTANT's suggestion you just parsed — translate ONLY the steps it ACTUALLY named
+      into exact sentences (do not add steps it did not mention), OR
+  (2) a step you worked out yourself from the ORDER, the STATE MAP and the forms above, when
+      your persona says you can work steps out for yourself.
+You may NOT invent steps the order does not need, and every sentence must be one of the forms —
+a sentence the engine does not accept is REJECTED and does nothing. No made-up steps, ever.

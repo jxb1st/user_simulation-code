@@ -1,0 +1,9 @@
+CURRENT TIMESTAMP: t={now}
+
+== YOUR PREVIOUS OUTPUT (your memory — update user_progress, then reply) ==
+{prev_json}
+
+== COMMUNICATION HISTORY (public — everything said so far) ==
+{history}{just_said_block}
+
+Below are your last {n_frames} frames (one per tick, oldest first). Output your JSON for NOW.

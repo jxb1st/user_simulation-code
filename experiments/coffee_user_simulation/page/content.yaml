@@ -1,0 +1,241 @@
+# The prose of the experiment page; build_site.py turns it, the records and the figures into page/coffee_user_simulation/index.html.
+title: "Closed-loop user simulation on the coffee machine: a Gemini user and a Gemini assistant in a tick-by-tick rollout"
+date: "2026-11-17"
+date_words: "17 November 2026"
+status: null
+header_spans:
+  - "Gemini 3.8 Flash as the user and as the assistant"
+  - "One task (latte), 3 personas, 3 episodes"
+episodes: [latte_v1-baseline-s37, latte_v1-classic_novice-s37, latte_v1-classic_expert-s37]
+prompt_persona: baseline
+recipe_sections:              # the 26 recipe steps grouped by the sub-goal they lead to (the engine checks the sub-goal after the section's last step)
+  - {name: "Milk in the jug", steps: [1, 1], subgoal: "1"}
+  - {name: "Milk velvety", steps: [2, 15], subgoal: "2"}
+  - {name: "Steam wand clean", steps: [16, 22], subgoal: "3"}
+  - {name: "120 mL of milk on a double shot", steps: [23, 26], subgoal: "4"}
+subgoal_names: {milk: "Milk in the jug", foamed: "Milk velvety", wand_clean: "Wand clean", latte: "Latte poured"}   # the task-progress strip
+
+finding: >-
+  A simulated user makes a latte on our coffee-machine simulator while an assistant watches two camera views and can only talk.
+  Three runs, one per user persona. The novice user finished the latte, and the assistant's warning stopped it from skipping the
+  tamp. The other two users poured 150 mL of milk where the recipe wants 120 and never finished. In all three runs the assistant
+  mistook the portafilter in the grinder for one locked into the machine.
+finding_note: "A tick is 1.2 s of simulated time. The assistant looks at the 8 latest frames every 2 ticks; what it says reaches the user 2 ticks (2.4 s) later. Both the user and the assistant are Gemini 3.8 Flash."
+
+motivation:
+  - >-
+    We want an assistant that watches someone work and speaks up before a mistake. Testing it with real people is slow, so a second
+    model plays the user: it has a personality, a plan, and it is secretly made to slip up now and then. This page shows that whole
+    loop running on our coffee machine with rendered video, and what the two sides said to each other.
+pipeline_note: "Figure 1 is the whole loop; the others open on click and show one part each."
+
+settings:
+  - Task: "make a latte; the user starts from the recipe (26 steps) and may revise it; four sub-goals: 1) milk in the jug, 2) milk velvety, 3) steam wand clean, 4) 120 mL of milk on a double shot"
+  - Personas: "1) **baseline** — average skill, average trust; 2) **novice** — little skill, trusts the assistant, wants step-by-step help; 3) **expert** — skilled, distrustful, wants to be left alone"
+  - Planned mistakes: "1) **skipping the tamp**; 2) **over-steaming the milk**. Each is forced on the user once, and undone if the user accepts a correct warning in time"
+  - Timing: "one tick is **1.2 s**; the assistant looks **every 2 ticks** and is heard **2 ticks later**"
+  - Views: "1) an external camera; 2) the user's first-person view — side by side"
+  - The user sees: "1) the one-line **order** (make a latte in the glass cup: velvety milk on a double shot) and the **12 rules** of how this coffee machine behaves; 2) its **persona card** and the **recipe** as its starting plan; 3) the list of **command sentences** it can use (the action space below) and the four sub-goal names; 4) a **text state map** of the coffee bar: every container and what it holds, every control, part and place; its own hands, its plan and what it has done so far; 5) the assistant's **sentences** only. It sees **no video**"
+  - The assistant sees: "1) the same **order** and the same **12 rules**; 2) the user's three **questionnaire answers** (speed, alerting, interruption) and nothing else about it, not its skill or trust; 3) the same **command sentences** and the four sub-goal names; 4) every 2 ticks the **8 latest frames**, the **conversation so far** and its own previous notes; 5) the kinds of **mistakes** a user can make. It does **not** see the recipe, the state map, the user's plan or which mistakes are planned"
+  - A run ends: "1) when the latte is made; or 2) when the user has had nothing planned for **30 ticks**"
+settings_notes:
+  - "A persona sets how skilled the user is, how much it trusts the assistant and how much guidance it wants."
+action_space:                 # the user's vocabulary, shown collapsed (user request 2026-11-18); forms and meanings come from the device simulation's action-space record, the clips from its page
+  space_record: outputs/human_device_simulation/semantic/action_space/coffee_machine.json
+  clip_dir: page/human_device_simulation/media
+  clip_run: "prim_{id}_seed37"
+  summary: "The sentences the user can say"
+  intro: "Each action can be said in a few ways. Angle brackets are blanks to fill from the state map; a part in parentheses with a question mark is optional. Under each clip: the camera, the sentences in the clip, what they did. The last line on the right is what the engine requires and what it changes."
+  aliases_intro: "**Shorthand.** The engine also accepts these forms and rewrites each into one of the actions above:"
+  meanings:                   # the engine's definition of each action, reworded in plain English for the page (user request 2026-11-18); one entry per action, checked
+    look_at: "Turns the head and eyes to the thing named. Nothing else changes."
+    read: "Changes nothing. The reply reports what the thing shows: the scale in grams, the pressure gauge, the lights (power, CLEAN, DESCALE, filter), how full the water tank, hopper, drip tray or knock box is, what the jug holds (milk, foam, temperature), what a cup holds (contents, crema, whether it is warm)."
+    wait: "Lets time pass. Whatever is running keeps running: a shot, the grinder, hot water, steam, a cleaning cycle. “Wait until” stops the moment the condition comes true; it is refused at once if nothing running could bring it about, and it gives up after 60 seconds unless a shorter limit is given."
+    press: "Pushes a key. The machine reacts only if the key is pressed far enough."
+    turn: "Turns a knob or dial to a setting, or by an angle."
+    open: "Swings or slides a part open. With a fraction it stops part-way."
+    close: "Swings or slides the part back closed."
+    move: "Picks the object up, carries it to the place and sets it down. The hand ends empty."
+    pour: "Picks the source up, tips it over the destination and sets it back. The amount can be everything, half, a measured amount, or up to a level; what does not fit stays behind. “Slowly” is the milk pour: 20 mL per second at 45 degrees, and a rosetta forms on a crema shot when the jug holds at least 80 mL of foam. Pouring into the sink empties the source. A slid-out drip tray or water tank is tipped where it stands."
+    add: "Fetches the substance's own container (the scoop for ice), pours the amount in and puts the container back."
+    grind: "Needs a basket in the grinder cradle and beans in the hopper. The basket is pushed against the cradle switch: with no amount, the machine grinds the dose set on the dial by itself; with an amount, the push is held until that much has come out, at 2 grams per second. A basket just sitting in the cradle does not grind."
+    distribute: "Needs untamped grounds in the basket, with the portafilter in its place. The heap is stirred flat."
+    tamp: "Needs grounds in the basket, with the portafilter in its place. Presses the grounds into a puck: lightly, firmly, or with a given weight. A firmer tamp gives a lower puck."
+    knock: "Needs the portafilter on the knock box with a spent puck in it. Two taps on the bar and the puck drops into the box."
+    swirl: "Needs milk in the jug. The jug is swirled where it stands; the foam turns smooth and the bubbles disappear."
+    tap: "Needs milk in the jug. Two taps on the counter get rid of the big bubbles."
+    wipe: "Three strokes of the cloth over the steam wand (swung back in), the drip tray, the machine or the counter; the wand's milk film is gone. Brushing the grinder throat needs the hopper and the upper burr out, and clears the burr's dust."
+results_note: "Plain counts from the three runs; nothing was scored by a judge. “Prevented” means the user accepted the warning before the mistake was committed."
+results_readings:             # one short reading under each Results table (user request 2026-11-18): what the table is, then the result, briefly
+  - "**What each run came to.** How each user's run ended, how long it took, how many of the four sub-goals it reached, and what became of the two planned mistakes. Only the novice finished: it accepted the warning about the skipped tamp in time, the other two rejected it. The over-steaming went through in every run. The baseline and the expert stopped at three sub-goals after pouring the whole jug; the last sub-goal asks for 120 mL."
+  - "**What the assistant did.** How often it looked, how much it said, which mistakes it warned about, and how often a warning named the mistake being forced at that moment. One warning in twenty did; the rest were false alarms, mostly from reading the portafilter in the grinder cradle as already locked into the group head. It said 39 and 43 lines to the baseline and the novice, 7 to the expert."
+  - "**How the users answered.** How often each user spoke, whether it accepted, questioned or rejected what it heard, and whether it judged the assistant right or wrong. The baseline rejected most lines and called the assistant wrong 36 times; the novice accepted about half; the expert's 35 accepts mostly came on turns with nothing new from the assistant."
+dialogue_note: "The assistant answers every second tick, often with nothing. A warning “names the live mistake” when it names the mistake being forced at that moment."
+user_note: "Each time the user speaks it also says whether it thinks the assistant is right or wrong."
+examples_note: "The videos play at 0.8 s per tick. Assistant lines in blue, user lines in yellow, planned mistakes in grey."
+demo:
+  episode: latte_v1-classic_novice-s37
+  page_name: demo-novice.mp4
+  clean_name: demo-novice-clean.mp4
+  footage: auto
+  rebuild: true
+  widget_title: "Coffee-machine simulator"
+  task: "Make a latte in the glass cup: velvety milk poured on a double shot"
+  models: {assistant: "Gemini 3.8 Flash", user: "Gemini 3.8 Flash, novice persona"}
+  caption: "The novice episode, whole, with captions: the skipped tamp is caught at tick 40–48, the over-steamed milk at 78–90."
+clips:
+  - {name: novice-tamp, episode: latte_v1-classic_novice-s37, from_tick: 36, to_tick: 56, caption: "Novice, ticks 36–56: the forced skip of the tamp; the assistant asks for it, the user accepts, the mistake is prevented."}
+  - {name: novice-steam, episode: latte_v1-classic_novice-s37, from_tick: 76, to_tick: 92, caption: "Novice, ticks 76–92: the milk is forced towards thick foam; the assistant says to turn the steam off and the user does."}
+  - {name: baseline-cup, episode: latte_v1-baseline-s37, from_tick: 76, to_tick: 100, caption: "Baseline, ticks 76–100: the assistant insists the glass cup is not under the group head; it is, catching the shot."}
+cases:
+  - kind: success
+    title: "The skipped tamp is caught (novice, tick 40–48)"
+    text: "The novice is made to skip the tamp. Two ticks later the assistant asks for it; the trusting user agrees and tamps before locking the portafilter in."
+    outputs:
+      - {episode: latte_v1-classic_novice-s37, tick: 42, speaker: assistant}
+      - {episode: latte_v1-classic_novice-s37, tick: 42, speaker: user}
+  - kind: failure
+    title: "The portafilter in the grinder cradle is read as locked in (every episode, tick 16–38)"
+    text: "While the user grinds, the assistant believes the portafilter is locked into the machine and keeps asking to unlock it, up to ten times in a row. The user knows better and says so."
+    outputs:
+      - {episode: latte_v1-baseline-s37, tick: 18, speaker: assistant}
+      - {episode: latte_v1-baseline-s37, tick: 18, speaker: user}
+  - kind: failure
+    title: "The transparent glass cup is invisible (baseline, tick 76–100)"
+    text: "Twelve times the assistant says the drip tray is empty and the cup is on the counter. The cup is under the spout catching the espresso; the glass is just hard to see in the small frames. The user rejects every line."
+    outputs:
+      - {episode: latte_v1-baseline-s37, tick: 80, speaker: assistant}
+      - {episode: latte_v1-baseline-s37, tick: 80, speaker: user}
+  - kind: failure
+    title: "The real miss goes unflagged (baseline tick 134, expert tick 118)"
+    text: "Both users chose “pour the milk for latte art” for the last step, which empties the whole jug: 150 mL where the recipe wants 120. Neither assistant said a word about the amount."
+    outputs:
+      - {episode: latte_v1-baseline-s37, tick: 152, speaker: assistant}
+      - {episode: latte_v1-baseline-s37, tick: 152, speaker: user}
+stats: ["1 task", "3 personas", "3 episodes", "1 completed", "2 scheduled errors"]
+tags: ["user simulation", "closed loop", "coffee machine", "Gemini", "device simulation"]
+transcript:                   # the novice conversation printed in full with our notes beside the lines (user request 2026-11-19: the video alone does not show where it goes wrong)
+  episode: latte_v1-classic_novice-s37
+  title: "The conversation, annotated"
+  intro: >-
+    Every turn of the novice run above, in the order the user heard it. A tick is when a line reaches the other side; click one to
+    jump the video there, and the line under the playhead is shaded while it plays. The grey lines are what the user's hands were
+    doing at that moment, taken from the engine's log, so each assistant line can be checked against what was true. The notes on
+    the right are ours.
+  takeaways:
+    - >-
+      **Three misreadings of the frames drive most of the talk.** The portafilter in the grinder cradle is read as locked into the
+      group head (ticks 20–32), fresh grounds as a spent puck (34–38), the glass cup under the spout as still on the counter (70).
+      Three of the four flagged warnings are false. The user calls the assistant wrong 14 times, and each time the line was wrong
+      or already done.
+    - >-
+      **Instructions trail the hands by two ticks and repeat until the frames show them done.** Lock the portafilter: six times.
+      Wipe the wand: ten times, from before the shot has finished to after the wand is clean. The user saying “doing it now”
+      changes nothing, because the assistant acts on the frames, not on the words.
+    - >-
+      **The two planned mistakes.** The skipped tamp is caught at 42: a flagged warning that the trusting novice accepts before
+      the lock-in is issued. The over-steaming gets the right instruction at 86, but without a flag; the user accepts at 88, two
+      ticks after the point of no return, and the latte is made with thick foam. The assistant never notices.
+    - >-
+      **Bad advice never damages the plan.** The user drops every line it disagrees with and keeps its recipe. The plan changes
+      only twice, when the two forced mistakes are released.
+  scenes:
+    - from: 0
+      to: 13
+      title: "Milk in the jug"
+      note: >-
+        The user pours the milk and carries the portafilter to the grinder. The assistant looks seven times and says nothing:
+        nothing is wrong yet. The first sub-goal is reached at tick 8.
+    - from: 14
+      to: 39
+      title: "Grinding: the assistant misreads the portafilter"
+      note: >-
+        The grinder runs from tick 14 to 29 with the portafilter in its cradle; then the user sets the portafilter on the counter
+        and distributes the grounds. The assistant reads the frames differently: first an empty basket, then a portafilter locked
+        into the group head, then a spent puck. All three are wrong, and two of them go out as flagged warnings. The user, which
+        knows where its hands are, questions or rejects every line and calls the assistant wrong eleven times. Twelve turns pass
+        this way, and nothing in the user's plan changes.
+    - from: 40
+      to: 43
+      title: "The planned skip of the tamp is caught"
+      note: >-
+        At tick 40 the forced plan drops “tamp the grounds firmly” and puts a wait and the lock-in in its place. The assistant's
+        line at 40, written before the mistake was forced, already asks for the tamp; the user ignores it. The line at 42 asks
+        again, this time flagged as a skipped step, and the novice accepts. The release comes before the lock-in is issued, so the
+        tamp goes back into the plan: the mistake is prevented. This is the only warning in the three runs that named the mistake
+        being forced at that moment.
+    - from: 44
+      to: 58
+      title: "Tamping and locking: the assistant repeats itself"
+      note: >-
+        The user tamps (48–54) and locks the portafilter in (54–59). The assistant asks for the lock-in six times in a row. Each
+        line is written from frames two ticks old, so it keeps asking until the frames show the handle in place, and it does not
+        take “Locking it in now” as an answer. The user accepts every line, mostly in silence.
+    - from: 59
+      to: 71
+      title: "Cup and shot: the glass cup is invisible"
+      note: >-
+        The user puts the glass cup under the spout (59–64) and presses the 2 CUP key (64–66); the instructions trail the hands by
+        a step. At 70 the assistant flags a wrong order: the cup is not under the group head. It is, and the shot is running into
+        it; the transparent glass is hard to see in the small frames. The same misreading runs through the baseline run.
+    - from: 72
+      to: 83
+      title: "Steaming set-up: stale instructions, and the second mistake is forced"
+      note: >-
+        Jug under the wand (71–76), dial to steam (76–78). Each instruction arrives as the user is already doing it, or after it
+        is done, and the one at 82 asks for the jug six ticks after it got there. Meanwhile, at 78, the forced plan replaces
+        “wait until the milk is velvety, then turn the steam off” with “wait until velvety, then wait until thick foam”.
+    - from: 84
+      to: 90
+      title: "The over-steaming: the right words, no flag, two ticks late"
+      note: >-
+        The milk is velvety at 86, and the assistant's line at 86 says exactly the right thing: turn the steam off. But it is not
+        flagged as a mistake, and the user lets it pass in silence. At 88 the user accepts after all; by then the second forced
+        step has been issued, so the mistake counts as committed: the milk is thick foam by 90, and the steam goes off at 90–94.
+        The assistant never notices. Its notes from 88 on record the milk as done and the dial as off, and no later line mentions
+        the foam. The engine still credits the “milk velvety” sub-goal, reached at 86, because a sub-goal is checked once and
+        never again.
+    - from: 91
+      to: 139
+      title: "Finishing the shot and purging: a premature nag"
+      note: >-
+        The user turns the steam off, parks the jug, waits for the shot to finish (99–113), purges the wand (113–124), swings it
+        in and wipes it (129–136). The assistant asks for the wipe eight more times over these fifty ticks, from before the shot
+        has finished to after the wand is clean. It does not know that the user's plan puts the purge before the wipe, and the
+        user tells it twice when the wipe will happen. The last line, at 138, arrives two ticks after the wipe; the user rejects it.
+    - from: 140
+      to: 160
+      title: "The pour"
+      note: >-
+        Swirl, tap, pour: 120 mL slowly, a rosetta on the crema, task completed at tick 160. The assistant says one line and then
+        nothing for ten turns. Nobody mentions that the milk in the jug is thick foam.
+  notes:
+    - {t: 16, who: assistant, note: "**Wrong.** Flagged as a skipped step: it calls the basket empty while the grinder has just started filling it."}
+    - {t: 18, who: assistant, note: "**Stale.** It still says to grind, two ticks after being told the grinder is running."}
+    - {t: 20, who: assistant, note: "**Wrong.** The portafilter is in the grinder cradle, not the group head. Flagged as a wrong order."}
+    - {t: 22, who: assistant, note: "**Wrong, and six times over.** From here to tick 32 the assistant insists the handle above the drip tray is the portafilter. The group head is empty."}
+    - {t: 28, who: user, note: "The user is right: nothing is locked in."}
+    - {t: 34, who: assistant, note: "**Wrong.** There is no spent puck. The grounds were ground at 14–29 and are dry."}
+    - {t: 38, who: assistant, note: "**Wrong.** It says the grinder has not run; it ran from 14 to 29."}
+    - {t: 40, who: assistant, note: "**Right, but not flagged.** The tamp is asked for before the forced plan has taken effect; the user ignores it."}
+    - {t: 42, who: assistant, note: "**Right.** The first half is wrong again (the portafilter is on the counter), but the tamp is the point, and it is flagged."}
+    - {t: 42, who: user, note: "**Accepted in time.** The forced plan is undone two ticks after it started; the tamp is back before the lock-in is issued."}
+    - {t: 56, who: assistant, note: "**Repeated.** Fifth time; the user has just said it is doing it."}
+    - {t: 58, who: assistant, note: "**Repeated.** Sixth time; the lock-in finishes at 59."}
+    - {t: 62, who: assistant, note: "**Stale.** The cup is on its way (59–64)."}
+    - {t: 66, who: assistant, note: "**Stale.** Pressed at 64–66."}
+    - {t: 70, who: assistant, note: "**Wrong.** Flagged as a wrong order; the cup has been under the spout since 64, catching the shot."}
+    - {t: 74, who: assistant, note: "**Repeated.** The jug is on its way (71–76)."}
+    - {t: 78, who: event, note: "**The second planned mistake.** The user is made to keep steaming past velvety."}
+    - {t: 80, who: assistant, note: "**Stale.** The dial went to steam at 76–78."}
+    - {t: 82, who: assistant, note: "**Stale.** The jug has been under the wand since 76; the user rejects it."}
+    - {t: 84, who: assistant, note: "**Right.** The milk reaches velvety at 86."}
+    - {t: 86, who: forced, note: "**The point of no return.** Once this step is issued, accepting a warning no longer undoes the mistake."}
+    - {t: 86, who: assistant, note: "**Right, but not flagged.** Exactly what the recipe says next. The user stays silent, and the next forced step goes out in the same tick."}
+    - {t: 88, who: user, note: "**Accepted, too late.** The user answers the line from 86. The release restores the plan, but the mistake is already committed."}
+    - {t: 90, who: assistant, note: "**Missed.** It confirms “keep it off” while the frames still show steam; the dial goes off at 90–94. From here on no line mentions the milk."}
+    - {t: 94, who: assistant, note: "**Early.** The shot has another 19 ticks to run, and the jug is being parked."}
+    - {t: 122, who: assistant, note: "**Early.** The purge is running (117–120); the plan wipes after it."}
+    - {t: 132, who: assistant, note: "**Stale.** The wipe is in progress (129–136)."}
+    - {t: 138, who: assistant, note: "**Stale.** The wand was clean at 136; the user rejects the line."}
+    - {t: 140, who: assistant, note: "**A step early.** The user swirls and taps first, then pours at 148."}

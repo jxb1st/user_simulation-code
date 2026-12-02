@@ -1,0 +1,9 @@
+# Final profile: 1080p, constant 30 fps; quality by measured performance (M0: Cycles OptiX ≈ 1.4 s/frame at 960×540/64 spp).
+profile: final
+engine: CYCLES
+width: 1920
+height: 1080
+samples: 96
+denoise: true
+max_bounces: 8
+fps: 30

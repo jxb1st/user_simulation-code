@@ -1,0 +1,22 @@
+# Task coffee_steam_milk: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: coffee_steam_milk
+scene: coffee_machine
+seed: 37
+goal: 'With the portafilter locked in, swing the steam wand out, put the jug under it, steam, close the steam dial and set the jug down beside the machine (its home spot is at the arm''s reach limit: the
+  wrist drifts 15 mm there)'
+actions:
+- move the portafilter into the group head
+- swing out the steam wand to 60%
+- move the jug under the steam wand
+- turn the steam dial to steam
+- wait 4 seconds
+- turn the steam dial to off
+- move the jug beside the machine
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: locked, words: portafilter locked in the group head, when: once, all: [{edge: locked_in, from: portafilter, to: group_locked}]}
+- {id: wand_out, words: steam wand swung out, when: once, all: [{node: steam_wand, attr: open, min: 0.5}]}
+- {id: jug_under, words: jug under the wand, when: once, all: [{edge: at, from: jug, to: jug_place}]}
+- {id: steamed, words: steam run for 4 s, when: once, all: [{node: device, attr: steam_s_total, min: 4}]}
+- {id: done, words: "steam dial off, jug set down beside the machine", all: [{node: device, attr: steam, is: "off"}, {edge: at, from: jug, to: jug_down}, {node: device, attr: busy, is: false}]}

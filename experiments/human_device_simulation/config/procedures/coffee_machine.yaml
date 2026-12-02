@@ -1,0 +1,152 @@
+# The coffee machine's procedure library (minimal-actions design 2026-10-21, Part C): named lists of primitive / alias sentences
+# (config/families/coffee_machine.yaml) with {param} substitution. A program step `{proc: <id>, args: {...}, times: n}` is expanded to
+# these sentences when the program is loaded (device_video/semantic/procedures.py); the user model never says a procedure.
+# words = the sentence the corpus document prints; example_args = one value per param, used to parse every step at load.
+procedures:
+  - id: pull_shot
+    params: {key: key}
+    words: "pull the {key} shot"
+    example_args: {key: "2 CUP"}
+    steps: ["press the {key} key", "wait until the shot stops"]
+  - id: brew_to
+    params: {key: key, cup: container, qty: quantity}
+    words: "brew {qty} of espresso into {cup} with the {key} key"
+    example_args: {key: "1 CUP", cup: "the glass cup", qty: "20 mL"}
+    steps: ["press the {key} key", "wait until {cup} holds {qty} of espresso", "press the {key} key"]
+  - id: program_shot
+    params: {key: key, qty: quantity}
+    words: "program the {key} shot to {qty}"
+    example_args: {key: "2 CUP", qty: "45 mL"}
+    steps: ["press the PROGRAM key", "press the {key} key", "wait until the {key} key has run {qty}", "press the {key} key"]
+  - id: hot_water
+    params: {cup: container, qty: quantity}
+    words: "dispense {qty} of hot water into {cup}"
+    example_args: {cup: "the glass cup", qty: "120 mL"}
+    steps: ["move {cup} under the hot water outlet", "turn the steam dial to hot water", "wait until {cup} holds {qty} of hot water", "turn the steam dial to off"]
+  - id: preheat
+    params: {cup: container}
+    words: "preheat {cup}"
+    example_args: {cup: "the glass cup"}
+    steps: ["move {cup} under the hot water outlet", "turn the steam dial to hot water", "wait 4 seconds", "turn the steam dial to off",
+            "pour everything from {cup} into the sink", "move {cup} back where it was"]
+  - id: rinse
+    params: {container: container}
+    words: "rinse {container} under the hot water outlet"
+    example_args: {container: "the jug"}
+    steps: ["move {container} under the hot water outlet", "turn the steam dial to hot water", "wait 3 seconds", "turn the steam dial to off",
+            "pour everything from {container} into the sink", "move {container} back where it was"]
+  - id: rinse_portafilter
+    params: {}
+    words: "rinse the portafilter under the hot water outlet"
+    example_args: {}
+    steps: ["move the portafilter under the hot water outlet", "turn the steam dial to hot water", "wait 3 seconds", "turn the steam dial to off",
+            "move the portafilter back where it was"]
+  - id: purge_group
+    params: {dur: duration}
+    words: "purge the group head for {dur}"
+    example_args: {dur: "3 seconds"}
+    steps: ["hold the 1 CUP key for {dur}"]
+  - id: steam
+    params: {dur: duration}
+    words: "steam the milk for {dur}"
+    example_args: {dur: "8 seconds"}
+    steps: ["swing out the steam wand", "move the jug under the steam wand", "turn the steam dial to steam", "wait {dur}",
+            "turn the steam dial to off", "move the jug beside the machine"]
+  - id: steam_until
+    params: {texture: texture}
+    words: "steam the milk until {texture}"
+    example_args: {texture: "velvety"}
+    steps: ["swing out the steam wand", "move the jug under the steam wand", "turn the steam dial to steam", "wait until the milk is {texture}",
+            "turn the steam dial to off", "move the jug beside the machine"]
+  - id: steam_to
+    params: {celsius: level}
+    words: "steam the milk to {celsius}"
+    example_args: {celsius: "60 °C"}
+    steps: ["swing out the steam wand", "move the jug under the steam wand", "turn the steam dial to steam", "wait until the milk reaches {celsius}",
+            "turn the steam dial to off", "move the jug beside the machine"]
+  - id: purge_wand
+    params: {dur: duration}
+    words: "purge the steam wand for {dur}"
+    example_args: {dur: "2 seconds"}
+    steps: ["turn the steam dial to steam", "wait {dur}", "turn the steam dial to off"]
+  - id: wipe_wand
+    params: {}
+    words: "wipe the steam wand"
+    example_args: {}
+    steps: ["swing in the steam wand", "wipe the steam wand with the cloth"]
+  - id: weigh
+    params: {obj: object}
+    words: "weigh {obj}"
+    example_args: {obj: "the portafilter"}
+    steps: ["move {obj} on the scale", "read the scale"]
+  - id: knock_out
+    params: {}
+    words: "knock out the puck"
+    example_args: {}
+    steps: ["move the portafilter on the knock box", "knock out the puck", "move the portafilter back where it was"]
+  - id: fill_hopper
+    params: {qty: quantity}
+    words: "fill the hopper with {qty} of beans"
+    example_args: {qty: "120 g"}
+    steps: ["move the hopper lid on the top deck", "pour {qty} of beans from the bean bag into the hopper", "move the hopper lid back where it was"]
+  - id: empty_hopper
+    params: {}
+    words: "empty the hopper into the bean bag"
+    example_args: {}
+    steps: ["move the hopper lid on the top deck", "move the hopper on the scale", "pour everything from the hopper into the bean bag",
+            "move the hopper back where it was", "move the hopper lid back where it was"]
+  - id: refill_tank
+    params: {qty: quantity}
+    words: "fill the water tank with {qty}"
+    example_args: {qty: "500 mL"}
+    steps: ["slide out the water tank", "pour {qty} of water from the water pitcher into the water tank", "slide in the water tank"]
+  - id: empty_tray
+    params: {}
+    words: "empty the drip tray into the sink"
+    example_args: {}
+    steps: ["slide out the drip tray", "pour everything from the drip tray into the sink", "slide in the drip tray"]
+  - id: empty_tank
+    params: {}
+    words: "empty the water tank into the sink"
+    example_args: {}
+    steps: ["slide out the water tank", "pour everything from the water tank into the sink", "slide in the water tank"]
+  - id: replace_filter
+    params: {}
+    words: "replace the water filter"
+    example_args: {}
+    steps: ["slide out the water tank", "move the old filter cartridge in the sink", "move the new filter cartridge in the filter seat", "slide in the water tank"]
+  - id: backflush_cycle
+    params: {}
+    words: "one backflush cycle"
+    example_args: {}
+    steps: ["hold the 1 CUP key for 10 seconds", "wait until the cycle ends"]
+  - id: blind_basket_in
+    params: {}
+    words: "the cleaning disc into the basket, the portafilter locked in"
+    example_args: {}
+    steps: ["move the cleaning disc on the portafilter", "lock the portafilter into the group head"]
+  - id: blind_basket_out
+    params: {}
+    words: "the portafilter unlocked, the cleaning disc back"
+    example_args: {}
+    steps: ["unlock the portafilter", "move the cleaning disc back where it was"]
+  - id: clean_cycle
+    params: {}
+    words: "run the cleaning cycle"
+    example_args: {}
+    steps: ["move the cleaning disc on the portafilter", "add 1 tablet of cleaning tablets into the portafilter", "lock the portafilter into the group head",
+            "hold the 1 CUP key for 3 seconds", "wait until the cleaning cycle ends", "unlock the portafilter", "move the cleaning disc back where it was"]
+  - id: descale
+    params: {}
+    words: "descale the machine"
+    example_args: {}
+    steps: ["slide out the water tank", "pour 100 mL of descaler from the descaler into the water tank",
+            "pour up to 1000 mL of water from the water pitcher into the water tank", "slide in the water tank",
+            "hold the 2 CUP key for 5 seconds", "wait until the descaling cycle ends"]
+  - id: clean_grinder
+    params: {}
+    words: "clean the grinder"
+    example_args: {}
+    steps: ["move the hopper lid on the top deck", "move the hopper on the scale", "move the burr under the group head",
+            "brush the grinder throat with the grinder brush", "brush out the grinder", "move the burr back where it was", "move the hopper back where it was",
+            "move the hopper lid back where it was"]

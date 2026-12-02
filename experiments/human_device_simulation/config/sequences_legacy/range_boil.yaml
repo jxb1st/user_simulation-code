@@ -1,0 +1,46 @@
+# Task A — heat a saucepan on the induction range: pan from the left counter onto the front-left zone (LEFT hand throughout), the
+# front-left knob turned clockwise to level 5 in two pinch turns (re-grip between them), the zone glows and steams while its display
+# counts the level, the knob turned back to Off (two turns, display "H" = hot surface), pan back to the counter.
+# Knob turns are assisted_grasp (the knob follows the pinch); the zone display text is an authored display state.
+sequence_id: range_boil
+seed: 37
+scene: induction_range
+device: induction_range
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,       duration_s: 1.0}
+  - {id: look_pan,       action: look_at,    target: prop_home.saucepan, duration_s: 0.6, overlap: true}
+  - {id: pan_to_zone,    action: pick_place, hand: left, prop: saucepan, grasp: handle, place: zone_fl, lift_m: 0.12, duration_s: 6.0,
+     mechanism: assisted_grasp}
+  - {id: left_back_0,    action: retreat,    hand: left, duration_s: 1.2}
+  # front-left knob: Off -> level 5 (150 deg) in two turns
+  - {id: look_knob,      action: look_at,    target: knob_fl_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_knob,     action: reach,      hand: left, target: knob_fl_grip, grip: pinch_side, duration_s: 1.6, standoff_m: 0.05}
+  - {id: pinch_knob,     action: pregrasp,   hand: left, target: knob_fl_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_1,         action: rotate,     hand: left, part: knob_fl, anchor: knob_fl_grip, grip: pinch_side, to: 1.31, duration_s: 1.2,
+     mechanism: assisted_grasp, display: {zone_fl: ["1", "2"]}}
+  - {id: regrip_1,       action: release,    hand: left, target: knob_fl_grip, standoff_m: 0.03, duration_s: 0.5}
+  - {id: pinch_knob_2,   action: pregrasp,   hand: left, target: knob_fl_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_2,         action: rotate,     hand: left, part: knob_fl, anchor: knob_fl_grip, grip: pinch_side, to: 2.62, duration_s: 1.2,
+     mechanism: assisted_grasp, display: {zone_fl: ["3", "4", "5"]}}
+  - {id: release_knob,   action: release,    hand: left, target: knob_fl_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: left_back_1,    action: retreat,    hand: left, duration_s: 1.4}
+  - {id: heat,           action: idle,       duration_s: 8.0, effects: [fx_zone_fl, fx_steam_fl, display], look: zone_fl}
+  # back to Off in two turns
+  - {id: look_knob_2,    action: look_at,    target: knob_fl_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_knob_2,   action: reach,      hand: left, target: knob_fl_grip, grip: pinch_side, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_knob_3,   action: pregrasp,   hand: left, target: knob_fl_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_3,         action: rotate,     hand: left, part: knob_fl, anchor: knob_fl_grip, grip: pinch_side, to: 1.31, duration_s: 1.2,
+     mechanism: assisted_grasp, display: {zone_fl: ["4", "3", "2"]}}
+  - {id: regrip_2,       action: release,    hand: left, target: knob_fl_grip, standoff_m: 0.03, duration_s: 0.5}
+  - {id: pinch_knob_4,   action: pregrasp,   hand: left, target: knob_fl_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_4,         action: rotate,     hand: left, part: knob_fl, anchor: knob_fl_grip, grip: pinch_side, to: 0.0, duration_s: 1.2,
+     mechanism: assisted_grasp, display: {zone_fl: ["1", "H"]}}
+  - {id: release_knob_2, action: release,    hand: left, target: knob_fl_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: left_back_2,    action: retreat,    hand: left, duration_s: 1.4}
+  - {id: look_pan_2,     action: look_at,    target: zone_fl, duration_s: 0.5, overlap: true}
+  - {id: pan_back,       action: pick_place, hand: left, prop: saucepan, grasp: handle, place: prop_home.saucepan, lift_m: 0.12, duration_s: 6.0,
+     mechanism: assisted_grasp}
+  - {id: left_back_3,    action: retreat,    hand: left, duration_s: 1.2}
+  - {id: end,            action: idle,       duration_s: 1.5}

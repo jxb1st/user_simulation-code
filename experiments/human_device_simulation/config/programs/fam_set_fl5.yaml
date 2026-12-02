@@ -1,0 +1,8 @@
+# Reference generalization: the same set family on different zone knobs named by different referring expressions.
+program_id: fam_set_fl5
+scene: induction_range
+seed: 37
+actions:
+  - set the front-left zone to level 5
+  - wait 2 seconds
+  - set the knob I just turned to off

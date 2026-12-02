@@ -1,0 +1,113 @@
+# Microwave device adapter. All numbers measured from the asset by blender/build_device.py
+# (assets/processed/microwave/Microwave032.measured.json) in the device frame: metres, origin at the model centre,
+# +Z up, front (door and control panel) facing -Y, hinge on the -X side. Quaternions are [w, x, y, z].
+device_id: microwave_robocasa_032
+source_asset: robocasa_fixtures_lightwheel/fixtures/microwaves/Microwave032   # CC BY 4.0, see config/assets.yaml
+scene_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/microwave/Microwave032.blend
+description_json: /gpfs/scrubbed/jxb1st/human_device/assets/processed/microwave/Microwave032.desc.json
+units: meters
+frame: {front: "-Y", up: "+Z", hinge_side: "-X"}
+bbox: {min: [-0.3269, -0.2452, -0.1751], max: [0.3269, 0.2452, 0.1751]}     # 0.654 × 0.490 × 0.350 m
+placement:
+  # Put the device on a counter: device origin = counter_top + 0.1751 in Z.
+  bottom_offset_m: 0.1751
+
+parts:
+  body:
+    blender_objects: [dev.microwave.object.Body001_vis]
+    joint: null
+  door:
+    blender_objects: [dev.microwave.door.door_vis, dev.microwave.door_Clear.door_Clear_vis]
+    pivot_object: dev.microwave.door.pivot.microjoint
+    joint_name: microjoint
+    joint_type: hinge
+    joint_axis_world: [0.0, 0.0, 1.0]
+    joint_pivot_m: [-0.3103, -0.1841, -0.0001]
+    joint_range_rad: [-1.5708, 0.0]           # negative = open (swings toward -Y and -X)
+    open_angle_rad: -1.45
+    mechanism_default: assisted_grasp          # door motion follows the grasping hand; labelled, not frictional
+  start_button:
+    blender_objects: [dev.microwave.Button002.Button002_vis]
+    pivot_object: dev.microwave.Button002.pivot.Button002_joint
+    joint_name: Button002_joint
+    joint_type: slide
+    joint_axis_world: [0.0, 1.0, 0.0]          # pressing pushes toward +Y (into the panel)
+    joint_pivot_m: [0.2570, -0.1976, -0.1375]
+    joint_range_m: [0.0, 0.003]
+    face_bbox: {min: [0.2392, -0.2008, -0.1430], max: [0.2748, -0.1944, -0.1320]}   # 36 mm wide, 11 mm tall
+    face_normal_world: [0.0, -1.0, 0.0]        # the face the finger touches points toward the user (against the press)
+    # project assumptions (M0 test values) and the explicit per-interaction thresholds of spec 13.1:
+    # travel ≥ 2 mm of the 3 mm key, activation at 2 mm (tactile-switch-like), penetration < 2.5 mm (below the travel)
+    physics: {spring_n_per_m: 400.0, damping_n_s_per_m: 2.0, mass_kg: 0.01,
+              min_travel_m: 0.002, activation_m: 0.002, max_penetration_m: 0.0025}
+    mechanism_default: contact_dynamics        # the required contact interval for this device
+  stop_button:
+    blender_objects: [dev.microwave.Button001.Button001_vis]
+    pivot_object: dev.microwave.Button001.pivot.Button001_joint
+    joint_name: Button001_joint
+    joint_type: slide
+    joint_axis_world: [0.0, 1.0, 0.0]
+    joint_pivot_m: [0.2570, -0.1976, -0.0824]
+    joint_range_m: [0.0, 0.003]
+    face_bbox: {min: [0.2383, -0.2008, -0.0879], max: [0.2757, -0.1944, -0.0769]}
+    face_normal_world: [0.0, -1.0, 0.0]
+    physics: {spring_n_per_m: 400.0, damping_n_s_per_m: 2.0, mass_kg: 0.01,
+              min_travel_m: 0.002, activation_m: 0.002, max_penetration_m: 0.0025}
+    mechanism_default: contact_dynamics
+  timer_knob:
+    blender_objects: [dev.microwave.Knob001.Knob001_vis]
+    pivot_object: dev.microwave.Knob001.pivot.Knob001_joint
+    joint_name: Knob001_joint
+    joint_type: hinge
+    joint_axis_world: [0.0, 1.0, 0.0]
+    joint_pivot_m: [0.2570, -0.2081, -0.0073]
+    joint_range_rad: [0.0, 5.2360]
+    bbox: {min: [0.2344, -0.2219, -0.0299], max: [0.2796, -0.1944, 0.0152]}         # 45 mm knob, protrudes 14 mm
+    mechanism_default: assisted_grasp          # turned by a pinch grasp; kinematic knob angle
+  turntable:
+    blender_objects: [dev.microwave.Disc001.Disc001_vis]
+    pivot_object: dev.microwave.Disc001.pivot.Disc001_joint
+    joint_name: Disc001_joint
+    joint_type: hinge
+    joint_axis_world: [0.0, 0.0, 1.0]
+    joint_pivot_m: [-0.0749, 0.0360, -0.1443]
+    top_surface_z_m: -0.1370
+    radius_m: 0.1718
+    mechanism_default: device_motor            # rotates only during the illustrative cycle
+
+cavity:   # from the MJCF region geom reg_int
+  min: [-0.3012, -0.1610, -0.1351]
+  max: [0.1512, 0.2242, 0.1407]
+
+anchors:
+  door_handle:
+    parent_part: door
+    position_m: [0.1737, -0.2352, 0.0028]      # centre of the vertical handle cylinder (radius 10 mm, half-length 152 mm)
+    handle_axis_world: [0.0, 0.0, 1.0]
+    approach_dir_world: [0.0, -1.0, 0.0]
+    approach_distance_m: 0.08
+    grip_template: handle_wrap
+  start_button_face:
+    parent_part: body
+    position_m: [0.2570, -0.2008, -0.1375]     # centre of the START key face (bbox y-min)
+    normal_world: [0.0, -1.0, 0.0]
+    approach_distance_m: 0.06
+    grip_template: index_point
+  timer_knob_grip:
+    parent_part: body
+    position_m: [0.2570, -0.2219, -0.0073]     # knob front face centre
+    normal_world: [0.0, -1.0, 0.0]
+    approach_distance_m: 0.06
+    grip_template: pinch
+  cavity_place:
+    parent_part: body
+    position_m: [-0.0749, 0.0360, -0.1370]     # turntable centre, top surface
+    rotation_wxyz: [1.0, 0.0, 0.0, 0.0]
+  cavity_place_right:
+    parent_part: body
+    position_m: [0.0200, 0.0360, -0.1370]      # on the turntable (radius 0.172 m), 95 mm right of its centre: reachable
+    rotation_wxyz: [1.0, 0.0, 0.0, 0.0]        # for a left-hand place and a right-side take from the production stance
+
+illustrative_effects:
+  display: {blender_objects: [], note: "display texture is baked into Body001; a running-timer overlay is an authored effect"}
+  interior_light: {note: "interior lamp during the cycle is an authored light, labelled illustrative_effect"}

@@ -1,0 +1,27 @@
+# Coffee corpus v2 row 35 (maintenance, C = CPU only): `wipe_machine` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_wipe_machine
+scene: coffee_machine
+seed: 37
+goal: Wipe the machine and the counter with the cloth
+corpus:
+  row: 35
+  tier: maintenance
+  rendered: false
+actions:
+- wipe the machine with the cloth
+- wipe down the counter
+subgoals:
+- id: wiped
+  words: machine and counter wiped, cloth home
+  when: end
+  all:
+  - node: device
+    attr: wiped
+    is:
+    - counter
+    - machine
+  - edge: at
+    from: cloth
+    to: home

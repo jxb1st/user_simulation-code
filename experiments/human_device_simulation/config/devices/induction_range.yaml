@@ -1,0 +1,1188 @@
+# induction_range device adapter - GENERATED from the measured JSON by `python -m device_video.induction_range yaml`.
+# Device frame: metres, origin at the body bbox centre, +Z up, front faces -Y. Zone knobs: hinges about +Y on the panel (positive =
+# clockwise for the user, Off at the top, one level per 30 deg); oven keys: 1.5 mm membrane slide joints pressed toward +Y (face
+# normal -Y); oven door: hinge about +X at its bottom edge (positive = open); drawer and lower rack: slides toward -Y.
+device_id: induction_range
+source_asset: 'procedural (blender/build_induction_range.py): generic 30-inch freestanding induction range with knob-and-keypad controls laid
+  out after the user''s reference video; no manufacturer accuracy claimed'
+scene_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/induction_range/induction_range.blend
+measured_json: /gpfs/scrubbed/jxb1st/human_device/assets/processed/induction_range/induction_range.measured.json
+generated_by: python -m device_video.induction_range yaml (do not edit numbers by hand)
+units: meters
+frame:
+  front: -Y
+  up: +Z
+  hinge_side: bottom
+bbox:
+  min:
+  - -0.381
+  - -0.325
+  - -0.477
+  max:
+  - 0.381
+  - 0.325
+  - 0.687
+placement:
+  bottom_offset_m: 0.477
+  stands_on_floor: true
+parts:
+  body:
+    blender_objects:
+    - dev.induction_range.object.backguard
+    - dev.induction_range.object.body
+    - dev.induction_range.object.cooktop_glass
+    - dev.induction_range.object.cooktop_trim
+    - dev.induction_range.object.foot_-1_-1
+    - dev.induction_range.object.foot_-1_1
+    - dev.induction_range.object.foot_1_-1
+    - dev.induction_range.object.foot_1_1
+    - dev.induction_range.object.knob_bezel_fl
+    - dev.induction_range.object.knob_bezel_fr
+    - dev.induction_range.object.knob_bezel_rl
+    - dev.induction_range.object.knob_bezel_rr
+    - dev.induction_range.object.oven_display
+    - dev.induction_range.object.oven_lamp
+    - dev.induction_range.object.oven_liner
+    - dev.induction_range.object.panel_glass
+    - dev.induction_range.object.panel_surround
+    - dev.induction_range.object.rack1_bar0
+    - dev.induction_range.object.rack1_bar1
+    - dev.induction_range.object.rack1_bar2
+    - dev.induction_range.object.rack1_bar3
+    - dev.induction_range.object.rack1_bar4
+    - dev.induction_range.object.rack1_bar5
+    - dev.induction_range.object.rack1_bar6
+    - dev.induction_range.object.rack1_bar7
+    - dev.induction_range.object.rack1_raill
+    - dev.induction_range.object.rack1_railr
+    - dev.induction_range.object.zone_display_fl
+    - dev.induction_range.object.zone_display_fr
+    - dev.induction_range.object.zone_display_rl
+    - dev.induction_range.object.zone_display_rr
+    joint: null
+  oven_door:
+    blender_objects:
+    - dev.induction_range.oven_door.handle
+    - dev.induction_range.oven_door.handle_post_l
+    - dev.induction_range.oven_door.handle_post_r
+    - dev.induction_range.oven_door.panel
+    - dev.induction_range.oven_door.trim
+    - dev.induction_range.oven_door.window
+    - dev.induction_range.oven_door.window_inner
+    pivot_object: dev.induction_range.oven_door.pivot.oven_door_hinge
+    joint_name: oven_door_hinge
+    joint_type: hinge
+    joint_axis_world:
+    - 1.0
+    - 0.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0
+    - -0.321
+    - -0.307
+    joint_range_rad:
+    - 0.0
+    - 1.45
+    open_angle_rad: 1.2
+    mechanism_default: assisted_grasp
+  drawer:
+    blender_objects:
+    - dev.induction_range.drawer.box
+    - dev.induction_range.drawer.front
+    - dev.induction_range.drawer.handle
+    pivot_object: dev.induction_range.drawer.pivot.drawer_slide
+    joint_name: drawer_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0
+    - -0.325
+    - -0.387
+    joint_range_m:
+    - 0.0
+    - 0.3
+    mechanism_default: assisted_grasp
+  rack:
+    blender_objects:
+    - dev.induction_range.rack.bar0
+    - dev.induction_range.rack.bar1
+    - dev.induction_range.rack.bar2
+    - dev.induction_range.rack.bar3
+    - dev.induction_range.rack.bar4
+    - dev.induction_range.rack.bar5
+    - dev.induction_range.rack.bar6
+    - dev.induction_range.rack.bar7
+    - dev.induction_range.rack.raill
+    - dev.induction_range.rack.railr
+    pivot_object: dev.induction_range.rack.pivot.rack_slide
+    joint_name: rack_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0
+    - -0.068
+    - -0.157
+    joint_range_m:
+    - 0.0
+    - 0.25
+    mechanism_default: assisted_grasp
+  knob_fl:
+    blender_objects:
+    - dev.induction_range.knob_fl.knob
+    - dev.induction_range.knob_fl.pointer
+    pivot_object: dev.induction_range.knob_fl.pivot.knob_fl_turn
+    joint_name: knob_fl_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.3145
+    - 0.231
+    - 0.56016
+    joint_range_rad:
+    - 0.0
+    - 4.71
+    bbox:
+      min:
+      - -0.3335
+      - 0.209
+      - 0.54116
+      max:
+      - -0.2955
+      - 0.231
+      - 0.57916
+    label: front-left zone
+    level_deg: 30.0
+    mechanism_default: assisted_grasp
+  knob_rl:
+    blender_objects:
+    - dev.induction_range.knob_rl.knob
+    - dev.induction_range.knob_rl.pointer
+    pivot_object: dev.induction_range.knob_rl.pivot.knob_rl_turn
+    joint_name: knob_rl_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.2331
+    - 0.231
+    - 0.56016
+    joint_range_rad:
+    - 0.0
+    - 4.71
+    bbox:
+      min:
+      - -0.2521
+      - 0.209
+      - 0.54116
+      max:
+      - -0.2141
+      - 0.231
+      - 0.57916
+    label: rear-left zone
+    level_deg: 30.0
+    mechanism_default: assisted_grasp
+  knob_fr:
+    blender_objects:
+    - dev.induction_range.knob_fr.knob
+    - dev.induction_range.knob_fr.pointer
+    pivot_object: dev.induction_range.knob_fr.pivot.knob_fr_turn
+    joint_name: knob_fr_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2331
+    - 0.231
+    - 0.56016
+    joint_range_rad:
+    - 0.0
+    - 4.71
+    bbox:
+      min:
+      - 0.2141
+      - 0.209
+      - 0.54116
+      max:
+      - 0.2521
+      - 0.231
+      - 0.57916
+    label: front-right zone
+    level_deg: 30.0
+    mechanism_default: assisted_grasp
+  knob_rr:
+    blender_objects:
+    - dev.induction_range.knob_rr.knob
+    - dev.induction_range.knob_rr.pointer
+    pivot_object: dev.induction_range.knob_rr.pivot.knob_rr_turn
+    joint_name: knob_rr_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.3145
+    - 0.231
+    - 0.56016
+    joint_range_rad:
+    - 0.0
+    - 4.71
+    bbox:
+      min:
+      - 0.2955
+      - 0.209
+      - 0.54116
+      max:
+      - 0.3335
+      - 0.231
+      - 0.57916
+    label: rear-right zone
+    level_deg: 30.0
+    mechanism_default: assisted_grasp
+  key_bake:
+    blender_objects:
+    - dev.induction_range.key_bake.cap
+    pivot_object: dev.induction_range.key_bake.pivot.key_bake_slide
+    joint_name: key_bake_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.1591
+    - 0.231
+    - 0.60604
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - -0.1771
+      - 0.2306
+      - 0.59404
+      max:
+      - -0.1411
+      - 0.233
+      - 0.61804
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Bake
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_quick_bake:
+    blender_objects:
+    - dev.induction_range.key_quick_bake.cap
+    pivot_object: dev.induction_range.key_quick_bake.pivot.key_quick_bake_slide
+    joint_name: key_quick_bake_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.1147
+    - 0.231
+    - 0.60604
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - -0.1327
+      - 0.2306
+      - 0.59404
+      max:
+      - -0.0967
+      - 0.233
+      - 0.61804
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Quick Bake
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_broil:
+    blender_objects:
+    - dev.induction_range.key_broil.cap
+    pivot_object: dev.induction_range.key_broil.pivot.key_broil_slide
+    joint_name: key_broil_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.0703
+    - 0.231
+    - 0.60604
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - -0.0883
+      - 0.2306
+      - 0.59404
+      max:
+      - -0.0523
+      - 0.233
+      - 0.61804
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Broil
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_up:
+    blender_objects:
+    - dev.induction_range.key_up.cap
+    pivot_object: dev.induction_range.key_up.pivot.key_up_slide
+    joint_name: key_up_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0703
+    - 0.231
+    - 0.60604
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.0523
+      - 0.2306
+      - 0.59404
+      max:
+      - 0.0883
+      - 0.233
+      - 0.61804
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: +
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_timer:
+    blender_objects:
+    - dev.induction_range.key_timer.cap
+    pivot_object: dev.induction_range.key_timer.pivot.key_timer_slide
+    joint_name: key_timer_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1147
+    - 0.231
+    - 0.60604
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.0967
+      - 0.2306
+      - 0.59404
+      max:
+      - 0.1327
+      - 0.233
+      - 0.61804
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: "Timer On\xB7Off"
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_bake_time:
+    blender_objects:
+    - dev.induction_range.key_bake_time.cap
+    pivot_object: dev.induction_range.key_bake_time.pivot.key_bake_time_slide
+    joint_name: key_bake_time_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1591
+    - 0.231
+    - 0.60604
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1411
+      - 0.2306
+      - 0.59404
+      max:
+      - 0.1771
+      - 0.233
+      - 0.61804
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Bake Time
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_light:
+    blender_objects:
+    - dev.induction_range.key_light.cap
+    pivot_object: dev.induction_range.key_light.pivot.key_light_slide
+    joint_name: key_light_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.1591
+    - 0.231
+    - 0.53796
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - -0.1771
+      - 0.2306
+      - 0.52596
+      max:
+      - -0.1411
+      - 0.233
+      - 0.54996
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Oven Light
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_self_clean:
+    blender_objects:
+    - dev.induction_range.key_self_clean.cap
+    pivot_object: dev.induction_range.key_self_clean.pivot.key_self_clean_slide
+    joint_name: key_self_clean_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.1147
+    - 0.231
+    - 0.53796
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - -0.1327
+      - 0.2306
+      - 0.52596
+      max:
+      - -0.0967
+      - 0.233
+      - 0.54996
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Self Clean
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_set_clock:
+    blender_objects:
+    - dev.induction_range.key_set_clock.cap
+    pivot_object: dev.induction_range.key_set_clock.pivot.key_set_clock_slide
+    joint_name: key_set_clock_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.0703
+    - 0.231
+    - 0.53796
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - -0.0883
+      - 0.2306
+      - 0.52596
+      max:
+      - -0.0523
+      - 0.233
+      - 0.54996
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Set Clock
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_down:
+    blender_objects:
+    - dev.induction_range.key_down.cap
+    pivot_object: dev.induction_range.key_down.pivot.key_down_slide
+    joint_name: key_down_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0703
+    - 0.231
+    - 0.53796
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.0523
+      - 0.2306
+      - 0.52596
+      max:
+      - 0.0883
+      - 0.233
+      - 0.54996
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: "\u2013"
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_off:
+    blender_objects:
+    - dev.induction_range.key_off.cap
+    pivot_object: dev.induction_range.key_off.pivot.key_off_slide
+    joint_name: key_off_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1147
+    - 0.231
+    - 0.53796
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.0967
+      - 0.2306
+      - 0.52596
+      max:
+      - 0.1327
+      - 0.233
+      - 0.54996
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: 'OFF'
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+  key_start_time:
+    blender_objects:
+    - dev.induction_range.key_start_time.cap
+    pivot_object: dev.induction_range.key_start_time.pivot.key_start_time_slide
+    joint_name: key_start_time_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.1591
+    - 0.231
+    - 0.53796
+    joint_range_m:
+    - 0.0
+    - 0.0015
+    face_bbox:
+      min:
+      - 0.1411
+      - 0.2306
+      - 0.52596
+      max:
+      - 0.1771
+      - 0.233
+      - 0.54996
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: Start Time
+    physics:
+      spring_n_per_m: 900.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.004
+      min_travel_m: 0.001
+      activation_m: 0.0009
+      max_penetration_m: 0.001
+      negative_offset_m:
+      - 0.0
+      - 0.0
+      - 0.1
+    mechanism_default: contact_dynamics
+anchors:
+  knob_fl_grip:
+    parent_part: knob_fl
+    position_m:
+    - -0.3145
+    - 0.209
+    - 0.56016
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  knob_rl_grip:
+    parent_part: knob_rl
+    position_m:
+    - -0.2331
+    - 0.209
+    - 0.56016
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  knob_fr_grip:
+    parent_part: knob_fr
+    position_m:
+    - 0.2331
+    - 0.209
+    - 0.56016
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  knob_rr_grip:
+    parent_part: knob_rr
+    position_m:
+    - 0.3145
+    - 0.209
+    - 0.56016
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  key_bake_face:
+    parent_part: body
+    position_m:
+    - -0.1591
+    - 0.2306
+    - 0.60604
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Bake
+  key_quick_bake_face:
+    parent_part: body
+    position_m:
+    - -0.1147
+    - 0.2306
+    - 0.60604
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Quick Bake
+  key_broil_face:
+    parent_part: body
+    position_m:
+    - -0.0703
+    - 0.2306
+    - 0.60604
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Broil
+  key_up_face:
+    parent_part: body
+    position_m:
+    - 0.0703
+    - 0.2306
+    - 0.60604
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: +
+  key_timer_face:
+    parent_part: body
+    position_m:
+    - 0.1147
+    - 0.2306
+    - 0.60604
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: "Timer On\xB7Off"
+  key_bake_time_face:
+    parent_part: body
+    position_m:
+    - 0.1591
+    - 0.2306
+    - 0.60604
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Bake Time
+  key_light_face:
+    parent_part: body
+    position_m:
+    - -0.1591
+    - 0.2306
+    - 0.53796
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Oven Light
+  key_self_clean_face:
+    parent_part: body
+    position_m:
+    - -0.1147
+    - 0.2306
+    - 0.53796
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Self Clean
+  key_set_clock_face:
+    parent_part: body
+    position_m:
+    - -0.0703
+    - 0.2306
+    - 0.53796
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Set Clock
+  key_down_face:
+    parent_part: body
+    position_m:
+    - 0.0703
+    - 0.2306
+    - 0.53796
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: "\u2013"
+  key_off_face:
+    parent_part: body
+    position_m:
+    - 0.1147
+    - 0.2306
+    - 0.53796
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: 'OFF'
+  key_start_time_face:
+    parent_part: body
+    position_m:
+    - 0.1591
+    - 0.2306
+    - 0.53796
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+    label: Start Time
+  door_handle:
+    parent_part: oven_door
+    position_m:
+    - 0.0
+    - -0.385
+    - 0.208
+    handle_axis_world:
+    - 1.0
+    - 0.0
+    - 0.0
+    approach_dir_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.08
+    grip_template: handle_wrap
+  drawer_handle:
+    parent_part: drawer
+    position_m:
+    - 0.0
+    - -0.337
+    - -0.357
+    approach_dir_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.08
+    grip_template: bar_hook
+  rack_grip:
+    parent_part: rack
+    position_m:
+    - 0.0
+    - -0.251
+    - -0.157
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  zone_fl:
+    parent_part: body
+    position_m:
+    - -0.196
+    - -0.092
+    - 0.463
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  zone_fr:
+    parent_part: body
+    position_m:
+    - 0.196
+    - -0.092
+    - 0.463
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  zone_rl:
+    parent_part: body
+    position_m:
+    - -0.196
+    - 0.1432
+    - 0.463
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  zone_rr:
+    parent_part: body
+    position_m:
+    - 0.196
+    - 0.1432
+    - 0.463
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  cavity_place:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.068
+    - -0.153
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+displays:
+  oven:
+    material: induction_range_display
+    size:
+    - 600
+    - 220
+    color: &id001
+    - 240
+    - 210
+    - 40
+    idle: '12:00'
+    default: true
+  zone_fl:
+    material: induction_range_display_zone_fl
+    size:
+    - 220
+    - 220
+    color: *id001
+    idle: ''
+  zone_rl:
+    material: induction_range_display_zone_rl
+    size:
+    - 220
+    - 220
+    color: *id001
+    idle: ''
+  zone_fr:
+    material: induction_range_display_zone_fr
+    size:
+    - 220
+    - 220
+    color: *id001
+    idle: ''
+  zone_rr:
+    material: induction_range_display_zone_rr
+    size:
+    - 220
+    - 220
+    color: *id001
+    idle: ''
+illustrative_effects:
+  fx_zone_fl:
+    blender_objects: []
+    note: red glow ring under a pot
+  fx_zone_fr:
+    blender_objects: []
+    note: red glow ring under a pot
+  fx_zone_rl:
+    blender_objects: []
+    note: red glow ring under a pot
+  fx_zone_rr:
+    blender_objects: []
+    note: red glow ring under a pot
+  fx_steam_fl:
+    blender_objects: []
+    note: steam over the front-left zone
+  display:
+    note: oven display (material induction_range_display) brightened; the oven and zone display texts follow the authored `display:` states
+  interior_light:
+    note: oven lamp (bake_run point light at cavity_place)
+catalog:
+  open_pose:
+    oven_door: 1.2
+    drawer: 0.2
+    rack: 0.16
+    knob_fl: 2.1
+  view_dir:
+  - 0.9
+  - -1.3
+  - 0.5
+  parts_view_dir:
+  - 0.6
+  - -1.2
+  - 0.35
+  marker_r: 2.2
+  views:
+  - id: front
+    view_dir:
+    - 0.05
+    - -1.0
+    - 0.25
+    caption: 'front: cooktop, control panel, oven door, drawer'
+  - id: panel
+    view_dir:
+    - 0.0
+    - -1.0
+    - 0.25
+    size:
+    - 1600
+    - 400
+    pad: 1.02
+    caption: 'control panel: four zone knobs with level displays, twelve oven keys, oven display'
+    include:
+    - dev.induction_range.object.panel
+    - dev.induction_range.object.oven_display
+    - dev.induction_range.object.zone_display
+    - dev.induction_range.object.backguard
+    - dev.induction_range.object.knob_bezel
+    - dev.induction_range.knob_
+    - dev.induction_range.key_
+  - id: cooktop
+    view_dir:
+    - 0.1
+    - -0.6
+    - 1.0
+    pad: 1.02
+    caption: 'cooktop: four printed zones (front-left glowing)'
+    include:
+    - dev.induction_range.object.cooktop_glass
+    - dev.induction_range.object.cooktop_trim
+    - dev.induction_range.object.fx_zone_fl
+    - dev.induction_range.object.backguard
+    - dev.induction_range.object.panel
+    - dev.induction_range.object.oven_display
+    - dev.induction_range.object.zone_display
+    - dev.induction_range.object.knob_bezel
+    - dev.induction_range.knob_
+    - dev.induction_range.key_

@@ -1,0 +1,8 @@
+# Destination generalization: the same move family with the saucepan sent to different places.
+program_id: fam_move_rl
+scene: induction_range
+seed: 37
+actions:
+  - move the saucepan onto the rear-left zone
+  - wait 1 second
+  - move the pan back where it was

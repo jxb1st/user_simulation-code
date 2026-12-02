@@ -1,0 +1,15 @@
+# Action-space coverage for the induction range (ACTION_SPACE.md Sec. 9): one command per available family, each in the model-facing form the scene's action space prints.
+program_id: space_induction_range
+scene: induction_range
+seed: 37
+goal: Every command family of the range action space once, in the printed form
+actions:
+- move the saucepan on the front-left zone
+- turn the front-left zone knob to level 5
+- wait 3 seconds
+- turn the front-left zone knob by 60 degrees counter-clockwise
+- set the front-left zone to off
+- set the oven to 400 °F
+- wait 2 seconds
+- press the OFF key
+- move the saucepan back where it was

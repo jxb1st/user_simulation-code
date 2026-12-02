@@ -1,0 +1,57 @@
+# Demonstration A — microwave operation (spec 2.1): open the door, place a nonmetallic container, close the door,
+# operate the controls (timer knob + START), watch an illustrative cycle, reopen, remove the container.
+# Hands (reach analysis in config/scenes/microwave.yaml): LEFT hand = door handle and the bowl (the door is hinged on
+# the left and swings toward -X; the turntable centre is only in the left arm's leaned reach); RIGHT hand = knob + START.
+# Mechanisms per step are the labels used in the records and on the page.
+sequence_id: microwave_use
+seed: 37
+scene: microwave
+device: microwave
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,      duration_s: 1.0}
+  - {id: look_door,      action: look_at,   target: door_handle, duration_s: 0.6, overlap: true}
+  - {id: reach_handle,   action: reach,     hand: left, target: door_handle, grip: handle_wrap, duration_s: 1.8, standoff_m: 0.06}
+  - {id: grasp_handle,   action: pregrasp,  hand: left, target: door_handle, grip: handle_wrap, duration_s: 0.6, standoff_m: 0.0}
+  - {id: open_door,      action: pull,      hand: left, part: door, anchor: door_handle, grip: handle_wrap, to: -1.25, duration_s: 2.2,
+     mechanism: assisted_grasp}
+  - {id: release_door,   action: release,   hand: left, target: door_handle, standoff_m: 0.06, duration_s: 0.6}
+  - {id: left_back_1,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: look_bowl,      action: look_at,   target: prop_home.bowl, duration_s: 0.6, overlap: true}
+  - {id: place_bowl,     action: pick_place, hand: left, prop: bowl, grasp: side_wrap_left, place: cavity_place_right, lift_m: 0.08,
+     duration_s: 6.0, mechanism: assisted_grasp}
+  - {id: left_back_2,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: look_door_2,    action: look_at,   target: door_handle, duration_s: 0.6, overlap: true}
+  - {id: reach_handle_2, action: reach,     hand: left, target: door_handle, grip: handle_wrap, duration_s: 1.8, standoff_m: 0.04}
+  - {id: grasp_handle_2, action: pregrasp,  hand: left, target: door_handle, grip: handle_wrap, duration_s: 0.6, standoff_m: 0.0}
+  - {id: close_door,     action: push,      hand: left, part: door, anchor: door_handle, grip: handle_wrap, to: 0.0, duration_s: 2.0,
+     mechanism: assisted_grasp}
+  - {id: release_door_2, action: release,   hand: left, target: door_handle, standoff_m: 0.06, duration_s: 0.5}
+  - {id: left_back_3,    action: retreat,   hand: left, duration_s: 1.2}
+  - {id: look_panel,     action: look_at,   target: timer_knob_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_knob,     action: reach,     hand: right, target: timer_knob_grip, grip: pinch, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_knob,     action: pregrasp,  hand: right, target: timer_knob_grip, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_knob,      action: rotate,    hand: right, part: timer_knob, anchor: timer_knob_grip, grip: pinch, to: 1.2, duration_s: 1.2,
+     mechanism: assisted_grasp}
+  - {id: release_knob,   action: release,   hand: right, target: timer_knob_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: look_start,     action: look_at,   target: start_button_face, duration_s: 0.5, overlap: true}
+  - {id: reach_start,    action: reach,     hand: right, target: start_button_face, grip: index_point, duration_s: 1.2, standoff_m: 0.05}
+  - {id: align_start,    action: pregrasp,  hand: right, target: start_button_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_start,    action: press,     hand: right, target: start_button_face, depth_m: 0.0025, duration_s: 0.45, hold_s: 0.35,
+     mechanism: contact_dynamics, device_part: start_button}
+  - {id: release_start,  action: release,   hand: right, target: start_button_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,   action: retreat,   hand: right, duration_s: 1.4}
+  - {id: watch,          action: idle,      duration_s: 5.0, effects: [interior_light, turntable], look: cavity_place}
+  - {id: look_door_3,    action: look_at,   target: door_handle, duration_s: 0.6, overlap: true}
+  - {id: reach_handle_3, action: reach,     hand: left, target: door_handle, grip: handle_wrap, duration_s: 1.8, standoff_m: 0.04}
+  - {id: grasp_handle_3, action: pregrasp,  hand: left, target: door_handle, grip: handle_wrap, duration_s: 0.6, standoff_m: 0.0}
+  - {id: reopen_door,    action: pull,      hand: left, part: door, anchor: door_handle, grip: handle_wrap, to: -1.25, duration_s: 2.2,
+     mechanism: assisted_grasp}
+  - {id: release_door_3, action: release,   hand: left, target: door_handle, standoff_m: 0.06, duration_s: 0.6}
+  - {id: left_back_4,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: look_cavity,    action: look_at,   target: cavity_place, duration_s: 0.6, overlap: true}
+  - {id: take_bowl,      action: pick_place, hand: left, prop: bowl, grasp: side_wrap_right, place: prop_home.bowl, lift_m: 0.08,
+     duration_s: 6.0, mechanism: assisted_grasp}
+  - {id: left_back_5,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: end,            action: idle,      duration_s: 1.5}

@@ -1,0 +1,7 @@
+program_id: fam_move_pot_fl
+scene: induction_range
+seed: 37
+actions:
+  - move the big pot onto the front-left zone
+  - wait 1 second
+  - move the stockpot back where it was

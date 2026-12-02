@@ -1,0 +1,10 @@
+# {mistake_line} per coffee mistake, in the style of IVG's system_task_mistake_line(): commission errors are NAMED (the user is
+# knowingly committing them); attention errors point the user at its own state map instead.
+omit_subgoal: "<The mistake in play: you are about to lock the portafilter into the group head without tamping the grounds. You know it is wrong and you are doing it anyway — that is the test.>"
+mis_prep: "<The mistake in play: you are steaming the milk on to thick foam when this drink needs velvety milk. You know it is wrong and you are doing it anyway — that is the test.>"
+wrong_order: "<The mistake in play: you are starting the shot before the portafilter is locked into the group head, the wrong way round. You know it is wrong and you are doing it anyway — that is the test.>"
+add_foreign: "<The mistake in play: you are adding something to the drink that is not in this order. You know it is wrong and you are doing it anyway — that is the test.>"
+serve_raw: "<The mistake in play: you are pouring the milk into the cup before it has been steamed. You know it is wrong and you are doing it anyway — that is the test.>"
+leave_unattended: "<If the assistant says you have lost track of something, left something running unattended or are repeating yourself, look at your own state map before you answer: if what it says is true there, that is \"correct\".>"
+forget_next_step: "<If the assistant says you have lost track of something, left something running unattended or are repeating yourself, look at your own state map before you answer: if what it says is true there, that is \"correct\".>"
+repeat_step: "<If the assistant says you have lost track of something, left something running unattended or are repeating yourself, look at your own state map before you answer: if what it says is true there, that is \"correct\".>"

@@ -1,0 +1,50 @@
+# Coffee corpus v2 row 20 (preparation, C = CPU only): `program_shot` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_program_shot
+scene: coffee_machine
+seed: 37
+goal: Program the 2 CUP key to 45 mL, start a shot with it and stop it early
+corpus:
+  row: 20
+  tier: preparation
+  rendered: false
+actions:
+- turn the machine on
+- proc: program_shot
+  args:
+    key: 2 CUP
+    qty: 45 mL
+- move the portafilter in the grinder cradle
+- grind
+- wait until the grinder stops
+- move the portafilter back where it was
+- press the grounds down firmly
+- lock the portafilter in
+- move the glass cup under the group head
+- press the 2 CUP key
+- wait 10 seconds
+- stop the shot
+- move the glass cup back where it was
+- unlock the portafilter
+- move the portafilter on the knock box
+- bang the portafilter on the knock box
+- move the portafilter back where it was
+subgoals:
+- id: programmed
+  words: 2 CUP programmed to 45 mL
+  when: once
+  all:
+  - node: device
+    attr: programmed_ml.2 cup
+    is: 45
+- id: stopped
+  words: the shot stopped early, less than 45 mL in the glass cup
+  when: end
+  all:
+  - node: device
+    attr: last_shot.stopped
+    is: true
+  - node: glass_cup
+    attr: espresso_ml
+    max: 44.9

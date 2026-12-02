@@ -1,0 +1,25 @@
+# Action-space coverage for the coffee station (ACTION_SPACE.md Sec. 9): one command per available family, each in the model-facing form the scene's action space prints.
+# Rewritten 2026-10-18 for the station's rules (grind a dose, tamp, lock in, cup under the group before a shot; three-position steam dial); pour / add are added in B4.
+program_id: space_coffee_machine
+scene: coffee_machine
+seed: 37
+goal: Every command family of the coffee-station action space once, in the printed form
+actions:
+- press the POWER key
+- turn the grind size dial by 45 degrees clockwise
+- open the drip tray
+- close the drip tray
+- move the portafilter in the grinder cradle
+- wait 9 seconds
+- move the portafilter back where it was
+- move the tamper onto the portafilter
+- move the tamper back where it was
+- move the portafilter in the group head
+- move the cup under the group head
+- press the 2 CUP key
+- wait 25 seconds
+- turn the steam dial to steam
+- wait 2 seconds
+- set the steam dial to off
+- pour 100 mL of milk from the milk carton into the jug
+- add 2 scoops of ice into the glass

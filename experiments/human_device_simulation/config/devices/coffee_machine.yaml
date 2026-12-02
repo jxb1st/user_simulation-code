@@ -1,0 +1,905 @@
+# coffee_machine device adapter - GENERATED from the measured JSON by `python -m device_video.coffee_machine yaml`.
+# Device frame: metres, origin at the shell bbox centre, +Z up, front faces -Y, steam side +X. Buttons: 2 mm chrome push buttons
+# (slide +Y, face normal -Y); dials: hinges; steam wand: hinge about +Z (negative = swung out); drip tray / water tank: slides.
+device_id: coffee_machine
+source_asset: 'procedural (blender/build_coffee_machine.py): generic Breville/Sage Barista Express-style espresso machine with grinder, laid out
+  after the user''s reference video; no manufacturer accuracy claimed'
+scene_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/coffee_machine/coffee_machine.blend
+measured_json: /gpfs/scrubbed/jxb1st/human_device/assets/processed/coffee_machine/coffee_machine.measured.json
+generated_by: python -m device_video.coffee_machine yaml (do not edit numbers by hand)
+units: meters
+frame:
+  front: -Y
+  up: +Z
+  steam_side: +X
+bbox:
+  min:
+  - -0.1555
+  - -0.173
+  - -0.1775
+  max:
+  - 0.36
+  - 0.165
+  - 0.1795
+placement:
+  bottom_offset_m: 0.1775
+parts:
+  body:
+    blender_objects:
+    - dev.coffee_machine.object.alcove_back
+    - dev.coffee_machine.object.btn_filter_size_bezel
+    - dev.coffee_machine.object.btn_one_cup_bezel
+    - dev.coffee_machine.object.btn_power_bezel
+    - dev.coffee_machine.object.btn_program_bezel
+    - dev.coffee_machine.object.btn_tare_bezel
+    - dev.coffee_machine.object.btn_two_cup_bezel
+    - dev.coffee_machine.object.chest_seam
+    - dev.coffee_machine.object.cord
+    - dev.coffee_machine.object.cradle_bar
+    - dev.coffee_machine.object.cradle_prong_l
+    - dev.coffee_machine.object.cradle_prong_r
+    - dev.coffee_machine.object.foot_-1_-1
+    - dev.coffee_machine.object.foot_-1_1
+    - dev.coffee_machine.object.foot_1_-1
+    - dev.coffee_machine.object.foot_1_1
+    - dev.coffee_machine.object.gauge_bezel
+    - dev.coffee_machine.object.gauge_face
+    - dev.coffee_machine.object.grind_amount_bezel
+    - dev.coffee_machine.object.grind_size_ring
+    - dev.coffee_machine.object.grinder_chute
+    - dev.coffee_machine.object.grinder_outlet
+    - dev.coffee_machine.object.group_collar
+    - dev.coffee_machine.object.group_head
+    - dev.coffee_machine.object.hopper_base
+    - dev.coffee_machine.object.hot_water_outlet
+    - dev.coffee_machine.object.led_clean
+    - dev.coffee_machine.object.led_filter_size_d
+    - dev.coffee_machine.object.led_filter_size_s
+    - dev.coffee_machine.object.led_hotwater
+    - dev.coffee_machine.object.led_power
+    - dev.coffee_machine.object.panel_print
+    - dev.coffee_machine.object.scale_body
+    - dev.coffee_machine.object.scale_face
+    - dev.coffee_machine.object.scale_pan
+    - dev.coffee_machine.object.shell
+    - dev.coffee_machine.object.steam_ring
+    - dev.coffee_machine.object.throat_floor
+    - dev.coffee_machine.object.top_deck
+    - dev.coffee_machine.object.tray_rim_back
+    - dev.coffee_machine.object.tray_rim_l
+    - dev.coffee_machine.object.tray_rim_r
+    - dev.coffee_machine.object.wand_mount
+    joint: null
+    display_pos_m:
+    - 0.255
+    - -0.0204
+    - -0.1605
+  btn_power:
+    blender_objects:
+    - dev.coffee_machine.btn_power.cap
+    pivot_object: dev.coffee_machine.btn_power.pivot.btn_power_slide
+    joint_name: btn_power_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.12
+    - -0.165
+    - 0.125
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.1275
+      - -0.173
+      - 0.1175
+      max:
+      - -0.1125
+      - -0.165
+      - 0.1325
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: POWER
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: &id001
+      - 0.0
+      - 0.0
+      - 0.05
+    mechanism_default: contact_dynamics
+  btn_filter_size:
+    blender_objects:
+    - dev.coffee_machine.btn_filter_size.cap
+    pivot_object: dev.coffee_machine.btn_filter_size.pivot.btn_filter_size_slide
+    joint_name: btn_filter_size_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.048
+    - -0.165
+    - 0.125
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.0605
+      - -0.173
+      - 0.1125
+      max:
+      - -0.0355
+      - -0.165
+      - 0.1375
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: FILTER SIZE
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_program:
+    blender_objects:
+    - dev.coffee_machine.btn_program.cap
+    pivot_object: dev.coffee_machine.btn_program.pivot.btn_program_slide
+    joint_name: btn_program_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.048
+    - -0.165
+    - 0.125
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - 0.0355
+      - -0.173
+      - 0.1125
+      max:
+      - 0.0605
+      - -0.165
+      - 0.1375
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: PROGRAM
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_one_cup:
+    blender_objects:
+    - dev.coffee_machine.btn_one_cup.cap
+    pivot_object: dev.coffee_machine.btn_one_cup.pivot.btn_one_cup_slide
+    joint_name: btn_one_cup_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.084
+    - -0.165
+    - 0.125
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - 0.0715
+      - -0.173
+      - 0.1125
+      max:
+      - 0.0965
+      - -0.165
+      - 0.1375
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: 1 CUP
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_two_cup:
+    blender_objects:
+    - dev.coffee_machine.btn_two_cup.cap
+    pivot_object: dev.coffee_machine.btn_two_cup.pivot.btn_two_cup_slide
+    joint_name: btn_two_cup_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.12
+    - -0.165
+    - 0.125
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - 0.1075
+      - -0.173
+      - 0.1125
+      max:
+      - 0.1325
+      - -0.165
+      - 0.1375
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: 2 CUP
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_tare:
+    blender_objects:
+    - dev.coffee_machine.btn_tare.cap
+    pivot_object: dev.coffee_machine.btn_tare.pivot.btn_tare_slide
+    joint_name: btn_tare_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.33
+    - -0.02
+    - -0.1605
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - 0.3245
+      - -0.028
+      - -0.166
+      max:
+      - 0.3355
+      - -0.02
+      - -0.155
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: TARE
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  grind_amount:
+    blender_objects:
+    - dev.coffee_machine.grind_amount.knob
+    pivot_object: dev.coffee_machine.grind_amount.pivot.grind_amount_turn
+    joint_name: grind_amount_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.084
+    - -0.165
+    - 0.125
+    joint_range_rad:
+    - -2.4
+    - 2.4
+    mechanism_default: assisted_grasp
+  grind_size:
+    blender_objects:
+    - dev.coffee_machine.grind_size.knob
+    - dev.coffee_machine.grind_size.pointer
+    pivot_object: dev.coffee_machine.grind_size.pivot.grind_size_turn
+    joint_name: grind_size_turn
+    joint_type: hinge
+    joint_axis_world:
+    - -1.0
+    - 0.0
+    - 0.0
+    joint_pivot_m:
+    - -0.155
+    - 0.0
+    - 0.085
+    joint_range_rad:
+    - -2.1
+    - 2.1
+    mechanism_default: assisted_grasp
+  steam_dial:
+    blender_objects:
+    - dev.coffee_machine.steam_dial.knob
+    - dev.coffee_machine.steam_dial.pointer
+    pivot_object: dev.coffee_machine.steam_dial.pivot.steam_dial_turn
+    joint_name: steam_dial_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 1.0
+    - 0.0
+    - 0.0
+    joint_pivot_m:
+    - 0.155
+    - -0.03
+    - 0.11
+    joint_range_rad:
+    - -1.5
+    - 1.5
+    mechanism_default: assisted_grasp
+  gauge_needle:
+    blender_objects:
+    - dev.coffee_machine.gauge_needle.hub
+    - dev.coffee_machine.gauge_needle.needle
+    pivot_object: dev.coffee_machine.gauge_needle.pivot.gauge_needle_turn
+    joint_name: gauge_needle_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0
+    - -0.168
+    - 0.125
+    joint_range_rad:
+    - 0.0
+    - 2.4
+    mechanism_default: illustrative_effect
+    effect_profile:
+      to: 2.09
+      ramp_s: 2.0
+      mechanism: illustrative_effect
+  steam_wand:
+    blender_objects:
+    - dev.coffee_machine.steam_wand.ball
+    - dev.coffee_machine.steam_wand.grip
+    - dev.coffee_machine.steam_wand.stub
+    - dev.coffee_machine.steam_wand.tip
+    - dev.coffee_machine.steam_wand.tube
+    pivot_object: dev.coffee_machine.steam_wand.pivot.steam_wand_swing
+    joint_name: steam_wand_swing
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - 0.167
+    - -0.13
+    - 0.07
+    joint_range_rad:
+    - -1.0
+    - 0.0
+    mechanism_default: assisted_grasp
+  drip_tray:
+    blender_objects:
+    - dev.coffee_machine.drip_tray.float
+    - dev.coffee_machine.drip_tray.grid
+    - dev.coffee_machine.drip_tray.lip
+    - dev.coffee_machine.drip_tray.tray
+    pivot_object: dev.coffee_machine.drip_tray.pivot.drip_tray_slide
+    joint_name: drip_tray_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0
+    - -0.165
+    - -0.1445
+    joint_range_m:
+    - 0.0
+    - 0.12
+    mechanism_default: assisted_grasp
+  water_tank:
+    blender_objects:
+    - dev.coffee_machine.water_tank.body
+    - dev.coffee_machine.water_tank.handle
+    - dev.coffee_machine.water_tank.lid
+    pivot_object: dev.coffee_machine.water_tank.pivot.water_tank_lift
+    joint_name: water_tank_lift
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - 0.08
+    - 0.125
+    - -0.1075
+    joint_range_m:
+    - 0.0
+    - 0.1
+    mechanism_default: assisted_grasp
+anchors:
+  btn_power_face:
+    parent_part: body
+    position_m:
+    - -0.12
+    - -0.173
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_filter_size_face:
+    parent_part: body
+    position_m:
+    - -0.048
+    - -0.173
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_program_face:
+    parent_part: body
+    position_m:
+    - 0.048
+    - -0.173
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_one_cup_face:
+    parent_part: body
+    position_m:
+    - 0.084
+    - -0.173
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_two_cup_face:
+    parent_part: body
+    position_m:
+    - 0.12
+    - -0.173
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_tare_face:
+    parent_part: body
+    position_m:
+    - 0.33
+    - -0.028
+    - -0.1605
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  grind_amount_grip:
+    parent_part: body
+    position_m:
+    - -0.084
+    - -0.177
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+  grind_size_grip:
+    parent_part: body
+    position_m:
+    - -0.169
+    - 0.0
+    - 0.085
+    normal_world:
+    - -1.0
+    - 0.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  steam_dial_grip:
+    parent_part: body
+    position_m:
+    - 0.171
+    - -0.03
+    - 0.11
+    normal_world:
+    - 1.0
+    - 0.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  wand_grip:
+    parent_part: steam_wand
+    position_m:
+    - 0.21373
+    - -0.13
+    - 0.02364
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+  gauge_face:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.168
+    - 0.125
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    note: 'the pressure gauge''s face: a camera subject (backflush), not a hand target'
+  tray_lip:
+    parent_part: drip_tray
+    position_m:
+    - 0.0
+    - -0.171
+    - -0.1305
+    approach_dir_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.08
+    grip_template: bar_hook
+  tank_handle:
+    parent_part: water_tank
+    position_m:
+    - 0.08
+    - 0.102
+    - 0.1445
+    approach_dir_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    handle_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    approach_distance_m: 0.08
+    grip_template: knob_grip
+  cradle_rest:
+    parent_part: body
+    position_m:
+    - -0.095
+    - -0.105
+    - -0.023
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  group_locked:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.0925
+    - -0.045
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  cup_place:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.0985
+    - -0.1185
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  hot_water_place:
+    parent_part: body
+    position_m:
+    - 0.075
+    - -0.105
+    - -0.1185
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  scale_place:
+    parent_part: body
+    position_m:
+    - 0.285
+    - 0.055
+    - -0.1495
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  deck_place:
+    parent_part: body
+    position_m:
+    - 0.045
+    - 0.085
+    - 0.1705
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  hopper_fill:
+    parent_part: body
+    position_m:
+    - -0.075
+    - -0.04
+    - 0.3195
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    on_object: hopper
+  tank_fill:
+    parent_part: body
+    position_m:
+    - 0.08
+    - 0.147
+    - 0.1145
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  burr_seat:
+    parent_part: body
+    position_m:
+    - -0.075
+    - -0.04
+    - 0.1495
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  top_shelf:
+    parent_part: body
+    position_m:
+    - 0.085
+    - -0.075
+    - 0.1675
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  deck_end_left:
+    parent_part: body
+    position_m:
+    - -0.061
+    - 0.085
+    - 0.1705
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  hopper_seat:
+    parent_part: body
+    position_m:
+    - -0.075
+    - -0.04
+    - 0.1795
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    twist_rad: 0.5
+  tank_filter_seat:
+    parent_part: water_tank
+    position_m:
+    - 0.08
+    - 0.113
+    - -0.1035
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  jug_place:
+    parent_part: body
+    position_m:
+    - 0.24731
+    - -0.18494
+    - -0.1775
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    note: under the wand tip swung to -0.6 rad
+displays:
+  scale:
+    material: coffee_scale_display
+    size:
+    - 600
+    - 260
+    color:
+    - 90
+    - 170
+    - 255
+    idle: '0.0'
+    default: true
+fills:
+  fx_tank_fill: 0.18
+  fx_tray_fill: 0.035
+illustrative_effects:
+  fx_grind:
+    blender_objects:
+    - dev.coffee_machine.object.fx_grind_grounds
+    note: grounds appear in the cradle basket while grinding
+  fx_brew:
+    blender_objects:
+    - dev.coffee_machine.object.fx_brew_stream_l
+    - dev.coffee_machine.object.fx_brew_stream_r
+    note: two espresso streams from the spouts; the gauge needle rises (effect_profile)
+  fx_steam:
+    blender_objects:
+    - dev.coffee_machine.steam_wand.fx_steam_cone
+    note: steam cone at the wand tip
+  fx_hot_water:
+    blender_objects:
+    - dev.coffee_machine.object.fx_hot_water
+    note: water stream from the hot-water outlet
+  fx_tank_fill:
+    blender_objects:
+    - dev.coffee_machine.water_tank.fx_tank_fill
+    note: water level in the tank, one column scaled per frame (level effect)
+  fx_wand_milk:
+    blender_objects:
+    - dev.coffee_machine.steam_wand.fx_wand_milk
+    note: dried milk film on the wand tip after steaming (state effect; wiping clears it)
+  fx_led_clean_on:
+    blender_objects:
+    - dev.coffee_machine.object.fx_led_clean_on
+    note: the CLEAN ME light lit (state effect)
+  fx_led_descale_on:
+    blender_objects:
+    - dev.coffee_machine.object.fx_led_descale_on
+    note: the descale light lit (state effect)
+  fx_led_power_on:
+    blender_objects:
+    - dev.coffee_machine.object.fx_led_power_on
+    note: the POWER light lit while the machine is on (state effect)
+  fx_led_filter_on:
+    blender_objects:
+    - dev.coffee_machine.object.fx_led_filter_on
+    note: the FILTER SIZE light lit while the double wall filter is selected (state effect)
+  fx_tray_fill:
+    blender_objects:
+    - dev.coffee_machine.drip_tray.fx_tray_fill
+    note: water level in the drip tray's basin, one column scaled per frame (level effect; slides with the tray)
+  display:
+    note: button rings (material coffee_machine_display) brighten; the scale display (coffee_scale_display) shows grams
+catalog:
+  open_pose:
+    steam_wand: -0.6
+    drip_tray: 0.05
+  view_dir:
+  - 0.9
+  - -1.2
+  - 0.55
+  parts_view_dir:
+  - 0.35
+  - -1.0
+  - 0.3
+  marker_r: 2.2
+  views:
+  - id: front
+    view_dir:
+    - 0.05
+    - -1.0
+    - 0.15
+    caption: 'front: grinder outlet and cradle, panel, group head, drip tray'
+  - id: left
+    view_dir:
+    - -1.2
+    - -0.8
+    - 0.4
+    caption: 'left side: grind size dial, hopper seat'
+  - id: right
+    view_dir:
+    - 1.2
+    - -0.8
+    - 0.35
+    open: true
+    caption: 'right side: steam dial, wand swung out'
+  - id: scale
+    view_dir:
+    - 0.6
+    - -1.0
+    - 0.7
+    size:
+    - 900
+    - 675
+    pad: 1.1
+    caption: 'scale: pan, display, TARE key'
+    include:
+    - dev.coffee_machine.object.scale_
+    - dev.coffee_machine.btn_tare
+  - id: panel
+    view_dir:
+    - 0.0
+    - -1.0
+    - 0.05
+    size:
+    - 1200
+    - 450
+    pad: 1.03
+    caption: 'panel: POWER, GRIND AMOUNT, FILTER SIZE, gauge, PROGRAM, 1 CUP, 2 CUP'
+    include:
+    - dev.coffee_machine.btn_
+    - dev.coffee_machine.object.panel_print
+    - dev.coffee_machine.object.gauge
+    - dev.coffee_machine.gauge_needle
+    - dev.coffee_machine.grind_amount
+    - dev.coffee_machine.object.grind_amount_bezel
+    - dev.coffee_machine.object.led

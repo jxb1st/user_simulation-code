@@ -1,0 +1,11 @@
+# Plan 2 whole-plan review check program (2026-10-20): the tools at their work after the Critical 1 / 2 fixes (WDT needles in the
+# grounds, the tamper base on the grounds at full press, the cloth beside the steam wand). Check frames only: never published.
+program_id: check_tools_a
+scene: coffee_machine
+seed: 37
+start_state: {device: {wand_dirty: true}}
+actions:
+  - grind into the portafilter
+  - distribute the grounds with the WDT tool
+  - tamp the grounds firmly
+  - wipe the steam wand with the cloth

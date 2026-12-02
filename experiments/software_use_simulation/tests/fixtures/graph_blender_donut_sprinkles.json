@@ -1,0 +1,278 @@
+{
+ "edges": [],
+ "nodes": {
+  "Camera": {
+   "attrs": {
+    "active": false,
+    "base_color": null,
+    "faces": 0,
+    "has_geometry_nodes": false,
+    "instances": 0,
+    "keyframe_z_drop": 0.0,
+    "keyframes": [],
+    "location": {
+     "x": 7.3589,
+     "y": -6.9258,
+     "z": 4.9583
+    },
+    "material": null,
+    "materials": [],
+    "mode": "OBJECT",
+    "modifier_types": [],
+    "modifiers": {},
+    "n_keyframes": 0,
+    "n_materials": 0,
+    "n_modifiers": 0,
+    "nodes": {
+     "has_distribute": false,
+     "has_instance": false,
+     "has_join": false,
+     "has_object_info": false,
+     "has_realize": false,
+     "has_set_material": false,
+     "n_links": 0,
+     "n_nodes": 0,
+     "node_types": []
+    },
+    "rotation": {
+     "x": 63.5593,
+     "y": 0.0,
+     "z": 46.6919
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    },
+    "selected": false,
+    "smooth": false,
+    "type": "CAMERA",
+    "verts": 0
+   },
+   "kind": "object"
+  },
+  "Sun": {
+   "attrs": {
+    "active": false,
+    "base_color": null,
+    "faces": 0,
+    "has_geometry_nodes": false,
+    "instances": 0,
+    "keyframe_z_drop": 0.0,
+    "keyframes": [],
+    "location": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "material": null,
+    "materials": [],
+    "mode": "OBJECT",
+    "modifier_types": [],
+    "modifiers": {},
+    "n_keyframes": 0,
+    "n_materials": 0,
+    "n_modifiers": 0,
+    "nodes": {
+     "has_distribute": false,
+     "has_instance": false,
+     "has_join": false,
+     "has_object_info": false,
+     "has_realize": false,
+     "has_set_material": false,
+     "n_links": 0,
+     "n_nodes": 0,
+     "node_types": []
+    },
+    "rotation": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    },
+    "selected": false,
+    "smooth": false,
+    "type": "LIGHT",
+    "verts": 0
+   },
+   "kind": "object"
+  },
+  "Torus.001": {
+   "attrs": {
+    "active": false,
+    "base_color": {
+     "b": 0.1266,
+     "g": 0.4343,
+     "r": 0.8
+    },
+    "faces": 768,
+    "has_geometry_nodes": false,
+    "instances": 0,
+    "keyframe_z_drop": 0.0,
+    "keyframes": [],
+    "location": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "material": "donut-base",
+    "materials": [
+     "donut-base"
+    ],
+    "mode": "OBJECT",
+    "modifier_types": [],
+    "modifiers": {},
+    "n_keyframes": 0,
+    "n_materials": 1,
+    "n_modifiers": 0,
+    "nodes": {
+     "has_distribute": false,
+     "has_instance": false,
+     "has_join": false,
+     "has_object_info": false,
+     "has_realize": false,
+     "has_set_material": false,
+     "n_links": 0,
+     "n_nodes": 0,
+     "node_types": []
+    },
+    "rotation": {
+     "x": 0.0,
+     "y": -0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    },
+    "selected": false,
+    "smooth": true,
+    "type": "MESH",
+    "verts": 768
+   },
+   "kind": "object"
+  },
+  "Torus.002": {
+   "attrs": {
+    "active": true,
+    "base_color": {
+     "b": 0.0036,
+     "g": 0.0275,
+     "r": 0.0862
+    },
+    "faces": 1164,
+    "has_geometry_nodes": false,
+    "instances": 0,
+    "keyframe_z_drop": 3.9749,
+    "keyframes": [
+     0,
+     12,
+     24,
+     36,
+     48,
+     60
+    ],
+    "location": {
+     "x": 0.0214,
+     "y": 0.0,
+     "z": 2.3507
+    },
+    "material": "frosting",
+    "materials": [
+     "frosting"
+    ],
+    "mode": "OBJECT",
+    "modifier_types": [
+     "solidify"
+    ],
+    "modifiers": {
+     "solidify": {
+      "index": 0,
+      "name": "Solidify",
+      "offset": 1.0,
+      "show_viewport": true,
+      "thickness": 0.035,
+      "type": "SOLIDIFY"
+     }
+    },
+    "n_keyframes": 6,
+    "n_materials": 1,
+    "n_modifiers": 1,
+    "nodes": {
+     "has_distribute": false,
+     "has_instance": false,
+     "has_join": false,
+     "has_object_info": false,
+     "has_realize": false,
+     "has_set_material": false,
+     "n_links": 0,
+     "n_nodes": 0,
+     "node_types": []
+    },
+    "rotation": {
+     "x": 0.0,
+     "y": -0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    },
+    "selected": false,
+    "smooth": true,
+    "type": "MESH",
+    "verts": 1263
+   },
+   "kind": "object"
+  },
+  "blender": {
+   "attrs": {
+    "active": "Torus.002",
+    "file": "donut_sprinkles_start.blend",
+    "frame": 0,
+    "frame_end": 72,
+    "frame_start": 1,
+    "menu": null,
+    "mode": "OBJECT",
+    "n_materials": 2,
+    "n_objects": 4,
+    "playing": false,
+    "proportional": false,
+    "sculpt_strokes": 0,
+    "selected": [],
+    "shading": "SOLID",
+    "workspace": "Layout"
+   },
+   "kind": "device"
+  },
+  "material:donut-base": {
+   "attrs": {
+    "base_color": {
+     "b": 0.1266,
+     "g": 0.4343,
+     "r": 0.8
+    },
+    "users": 1
+   },
+   "kind": "material"
+  },
+  "material:frosting": {
+   "attrs": {
+    "base_color": {
+     "b": 0.0036,
+     "g": 0.0275,
+     "r": 0.0862
+    },
+    "users": 1
+   },
+   "kind": "material"
+  }
+ },
+ "t": 0.0
+}

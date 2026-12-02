@@ -1,0 +1,35 @@
+# Coffee corpus v2 row 18 (preparation, C = CPU only): `weigh_tare` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_weigh_tare
+scene: coffee_machine
+seed: 37
+goal: Tare the scale under the portafilter and grind 18 g into it by weight
+corpus:
+  row: 18
+  tier: preparation
+  rendered: false
+actions:
+- move the portafilter on the scale
+- zero the scale
+- move the portafilter in the grinder cradle
+- grind 18 g
+- move the portafilter on the scale
+- look at the scale
+- check the scale
+- move the portafilter back where it was
+subgoals:
+- id: tared
+  words: scale reads 0 after the tare
+  when: once
+  all:
+  - node: display:scale
+    attr: text
+    is: '0.0'
+- id: weighed
+  words: scale reads 18 g
+  when: once
+  all:
+  - node: display:scale
+    attr: text
+    is: '18.0'

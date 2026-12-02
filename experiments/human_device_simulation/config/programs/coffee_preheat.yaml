@@ -1,0 +1,35 @@
+# Coffee corpus v2 row 22 (preparation, C = CPU only): `preheat` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_preheat
+scene: coffee_machine
+seed: 37
+goal: Preheat the glass cup and the cup
+corpus:
+  row: 22
+  tier: preparation
+  rendered: false
+actions:
+- proc: preheat
+  args:
+    cup: the glass cup
+- proc: preheat
+  args:
+    cup: the cup
+subgoals:
+- id: warm
+  words: glass cup and cup warm, both empty
+  when: end
+  all:
+  - node: glass_cup
+    attr: warm
+    is: true
+  - node: cup
+    attr: warm
+    is: true
+  - node: glass_cup
+    attr: total
+    max: 0
+  - node: cup
+    attr: total
+    max: 0

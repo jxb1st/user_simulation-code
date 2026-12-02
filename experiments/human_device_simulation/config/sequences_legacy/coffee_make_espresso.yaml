@@ -1,0 +1,48 @@
+# Task A — make a double espresso on the coffee_machine: portafilter from the counter into the grinder cradle (grounds appear:
+# fx_grind), onto the counter, tamp with the tamper, lock the portafilter into the group head, cup under the spouts, press 2 CUP
+# (measured contact), extraction (fx_brew + gauge needle), take the cup. Portafilter/tamper/cup moves are assisted grasps.
+# Hands: RIGHT = portafilter, tamper, 2 CUP; LEFT = cup.
+sequence_id: coffee_make_espresso
+seed: 37
+scene: coffee_machine
+device: coffee_machine
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,          action: idle,       duration_s: 1.0}
+  - {id: look_pf,         action: look_at,    target: prop_home.portafilter, duration_s: 0.6, overlap: true}
+  - {id: pf_to_cradle,    action: pick_place, hand: right, prop: portafilter, grasp: handle, place: cradle_rest, lift_m: 0.12, duration_s: 5.5,
+     mechanism: assisted_grasp}
+  - {id: right_back_1,    action: retreat,    hand: right, duration_s: 1.2}
+  - {id: grind,           action: idle,       duration_s: 4.0, effects: [fx_grind], look: cradle_rest}
+  - {id: look_cradle,     action: look_at,    target: cradle_rest, duration_s: 0.5, overlap: true}
+  - {id: pf_to_counter,   action: pick_place, hand: right, prop: portafilter, grasp: handle, place: prop_home.portafilter, lift_m: 0.10, duration_s: 5.0,
+     mechanism: assisted_grasp}
+  - {id: right_back_2,    action: retreat,    hand: right, duration_s: 1.0}
+  - {id: look_tamper,     action: look_at,    target: prop_home.tamper, duration_s: 0.5, overlap: true}
+  - {id: tamp,            action: pick_place, hand: right, prop: tamper, grasp: knob, place: tamp_on_basket, lift_m: 0.10, duration_s: 4.0,
+     mechanism: assisted_grasp}
+  - {id: tamper_back,     action: pick_place, hand: right, prop: tamper, grasp: knob, place: prop_home.tamper, lift_m: 0.10, duration_s: 3.5,
+     mechanism: assisted_grasp}
+  - {id: right_back_3,    action: retreat,    hand: right, duration_s: 1.0}
+  - {id: look_group,      action: look_at,    target: group_locked, duration_s: 0.5, overlap: true}
+  - {id: pf_to_group,     action: pick_place, hand: right, prop: portafilter, grasp: handle, place: group_locked, lift_m: 0.10, duration_s: 5.5,
+     mechanism: assisted_grasp}
+  - {id: right_back_4,    action: retreat,    hand: right, duration_s: 1.2}
+  - {id: look_cup,        action: look_at,    target: prop_home.cup, duration_s: 0.5, overlap: true}
+  - {id: cup_under,       action: pick_place, hand: left, prop: cup, grasp: handle, place: cup_place, lift_m: 0.08, duration_s: 5.0,
+     mechanism: assisted_grasp}
+  - {id: left_back_1,     action: retreat,    hand: left, duration_s: 1.2}
+  - {id: look_2cup,       action: look_at,    target: btn_two_cup_face, duration_s: 0.5, overlap: true}
+  - {id: reach_2cup,      action: reach,      hand: right, target: btn_two_cup_face, grip: index_point, duration_s: 1.4, standoff_m: 0.05}
+  - {id: align_2cup,      action: pregrasp,   hand: right, target: btn_two_cup_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_2cup,      action: press,      hand: right, target: btn_two_cup_face, depth_m: 0.0010, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: btn_two_cup}
+  - {id: release_2cup,    action: release,    hand: right, target: btn_two_cup_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_5,    action: retreat,    hand: right, duration_s: 1.2}
+  - {id: extract,         action: idle,       duration_s: 8.0, effects: [fx_brew, gauge_needle, display], look: cup_place}
+  - {id: look_cup_2,      action: look_at,    target: cup_place, duration_s: 0.5, overlap: true}
+  - {id: take_cup,        action: pick_place, hand: left, prop: cup, grasp: handle, place: prop_home.cup, lift_m: 0.08, duration_s: 5.0,
+     mechanism: assisted_grasp}
+  - {id: left_back_2,     action: retreat,    hand: left, duration_s: 1.2}
+  - {id: end,             action: idle,       duration_s: 1.5}

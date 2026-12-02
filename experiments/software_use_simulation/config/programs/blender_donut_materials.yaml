@@ -1,0 +1,31 @@
+# DigitalCoach task 0202 "Assign Materials to a Donut Model in Blender" (5 coached sessions). Initial file: the dataset's prepared
+# donut (Torus.001) and icing (Torus.002 with Solidify), no materials.
+program_id: blender_donut_materials
+software: blender
+goal: "Give the existing donut and its icing two separate materials (a brown base, a pink frosting) and preview them in the Shading workspace."
+task_source: {dataset: DigitalCoach, task: "0202", sessions: 5}
+initial_file: donut_materials_start.blend
+names: {donut: Torus.001, icing: Torus.002}
+actions:
+- select the donut
+- add a new material to the donut
+- rename the material of the donut to donut-base
+- set the base color of the donut to brown
+- select the icing
+- add a material named frosting to the icing
+- set the base color of the icing to pink
+- switch to the shading workspace
+- set the viewport shading to material preview
+subgoals:
+- id: donut_material
+  words: "the donut has a material"
+  all: [{node: Torus.001, attr: n_materials, min: 1}]
+- id: icing_material
+  words: "the icing has its own material"
+  all: [{node: Torus.002, attr: n_materials, min: 1}, {node: Torus.002, attr: material, not: donut-base}]
+- id: colors
+  words: "the two materials differ in base colour"
+  all: [{node: Torus.001, attr: base_color.r, min: 0.3}, {node: Torus.002, attr: base_color.b, min: 0.3}]
+- id: preview
+  words: "the viewport shows the materials"
+  all: [{node: blender, attr: shading, is: MATERIAL}]

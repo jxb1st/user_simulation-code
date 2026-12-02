@@ -1,0 +1,97 @@
+# Generic desktop printer adapter. The device is a documented procedural model (blender/build_printer.py); no
+# manufacturer accuracy is claimed. Numbers come from printer_generic.measured.json (device frame: metres, origin at the
+# body centre, +Z up, front faces -Y). Quaternions are [w, x, y, z].
+device_id: printer_generic
+source_asset: procedural (blender/build_printer.py)      # PartNet-Mobility printer blocked (gated); see asset audit
+scene_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/printer/printer_generic.blend
+measured_json: /gpfs/scrubbed/jxb1st/human_device/assets/processed/printer/printer_generic.measured.json
+units: meters
+frame: {front: "-Y", up: "+Z"}
+bbox: {min: [-0.220, -0.268, -0.0885], max: [0.220, 0.170, 0.0825]}   # 0.44 × 0.44 (incl. flap) × 0.171 m
+placement:
+  bottom_offset_m: 0.0885          # device origin = desk top + 0.0885 in Z (feet included)
+
+parts:
+  body:
+    blender_objects: [dev.printer.object.base, dev.printer.object.body, dev.printer.object.lid, dev.printer.object.lid_seam,
+                      dev.printer.object.panel, dev.printer.object.display, dev.printer.object.output_flap,
+                      dev.printer.object.btn_power, dev.printer.object.btn_menu, dev.printer.object.btn_cancel,
+                      dev.printer.object.led_power]
+    joint: null
+  paper_tray:
+    blender_objects: [dev.printer.paper_tray.tray, dev.printer.paper_tray.cover, dev.printer.paper_tray.grip]
+    pivot_object: dev.printer.paper_tray.pivot.tray_slide
+    joint_name: tray_slide
+    joint_type: slide
+    joint_axis_world: [0.0, -1.0, 0.0]        # positive value = pulled out toward the user
+    joint_pivot_m: [0.0, -0.010, -0.0595]
+    joint_range_m: [0.0, 0.26]              # long travel: the well is exposed enough to lower a stack in (demo simplification)
+    cover_face: {center: [0.0, -0.170, -0.0575], size: [0.33, 0.0, 0.044], normal: [0.0, -1.0, 0.0]}
+    physics: {mass_kg: 0.45, damping_n_s_per_m: 6.0, friction_n: 1.5}    # project assumptions for the push-close test
+    mechanism_pull_open: assisted_grasp       # grip bar held by the fingers; tray follows the hand
+    mechanism_push_close: contact_dynamics    # palm pushes the cover face; the required contact interval for this device
+  paper_stack:
+    blender_objects: [dev.printer.paper_tray.paper_stack]
+    parent_part: paper_tray
+    bbox: {min: [-0.105, -0.1525, -0.0715], max: [0.105, 0.1445, -0.0615]}   # A4 stack, 10 mm thick, rides with the tray
+    mechanism_default: assisted_grasp         # placed as a rigid stack (simplified; not sheet mechanics)
+  ok_button:
+    blender_objects: [dev.printer.btn_ok.key]
+    pivot_object: dev.printer.btn_ok.pivot.btn_ok_slide
+    joint_name: btn_ok_slide
+    joint_type: slide
+    joint_axis_world: [0.0, -1.0, 0.0]        # pressing = negative value (toward +Y)
+    joint_pivot_m: [0.170, -0.170, 0.0325]
+    joint_range_m: [-0.002, 0.0]
+    face_bbox: {min: [0.155, -0.178, 0.026], max: [0.185, -0.170, 0.039]}      # 30 mm wide, 13 mm tall
+    face_normal_world: [0.0, -1.0, 0.0]
+    # 2 mm key: travel ≥ 1.3 mm, actuation at 1.3 mm, penetration < 1.5 mm (below the travel) — project assumptions
+    physics: {spring_n_per_m: 400.0, damping_n_s_per_m: 2.0, mass_kg: 0.01,
+              min_travel_m: 0.0013, activation_m: 0.0013, max_penetration_m: 0.0015}
+    mechanism_default: contact_dynamics
+  output_sheet:
+    blender_objects: [dev.printer.object.output_sheet]
+    rest_center: [0.0, -0.260, -0.0085]       # measured (sheet unhidden): lies on the output flap, tilted -6°
+    rest_bbox: {min: [-0.105, -0.4077, -0.0243], max: [0.105, -0.1123, 0.0073]}
+    mechanism_default: illustrative_effect    # authored sheet-feed path; not sheet-contact physics
+
+anchors:
+  tray_grip:
+    parent_part: paper_tray
+    position_m: [0.0, -0.175, -0.0575]        # rubber grip bar on the tray cover (100 × 6 × 12 mm)
+    approach_dir_world: [0.0, -1.0, 0.0]
+    approach_distance_m: 0.08
+    grip_template: bar_hook                   # fingers hook under/over the bar
+  tray_cover_push:
+    parent_part: paper_tray
+    position_m: [0.0, -0.170, -0.0575]        # palm contact point on the cover face (moves with the tray)
+    normal_world: [0.0, -1.0, 0.0]
+    approach_distance_m: 0.08
+    grip_template: open_palm
+  paper_stack_place:
+    parent_part: paper_tray
+    position_m: [0.0, -0.004, -0.0615]        # top of the stack in the tray well
+    rotation_wxyz: [1.0, 0.0, 0.0, 0.0]
+  ok_button_face:
+    parent_part: body
+    position_m: [0.170, -0.178, 0.0325]
+    normal_world: [0.0, -1.0, 0.0]
+    approach_distance_m: 0.06
+    grip_template: index_point
+    grip_template: index_point
+  power_button_top:
+    parent_part: body
+    position_m: [0.165, -0.097, 0.0685]
+    normal_world: [0.0, 0.0, 1.0]
+    approach_distance_m: 0.06
+    grip_template: index_point
+  output_sheet_pick:
+    parent_part: body
+    position_m: [0.0, -0.400, -0.0215]        # measured front edge of the sheet at rest on the flap (bbox y-min, mid z)
+    normal_world: [0.0, 0.0, 1.0]
+    approach_distance_m: 0.06
+    grip_template: pinch
+
+illustrative_effects:
+  display: {blender_objects: [dev.printer.object.display], note: "emissive display colour changes during the print cycle"}
+  print_cycle: {note: "output sheet emerges along an authored path over the flap; labelled illustrative_effect"}

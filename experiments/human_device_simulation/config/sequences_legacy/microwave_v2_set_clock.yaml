@@ -1,0 +1,40 @@
+# Task D — set the clock on microwave_v2, panel only (no door, no prop): press Clock, turn the dial to the hour, press the
+# dial's Select key, turn the dial back for the minutes, press Select again. Three measured contact_dynamics presses, two of
+# them on the Select key that rides on the dial axis; the dial turns are assisted_grasp. Right hand throughout.
+sequence_id: microwave_v2_set_clock
+seed: 37
+scene: microwave_v2
+device: microwave_v2
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,      duration_s: 1.0}
+  - {id: look_clock,     action: look_at,   target: key_clock_face, duration_s: 0.6, overlap: true}
+  - {id: reach_clock,    action: reach,     hand: right, target: key_clock_face, grip: index_point, duration_s: 1.6, standoff_m: 0.05}
+  - {id: align_clock,    action: pregrasp,  hand: right, target: key_clock_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_clock,    action: press,     hand: right, target: key_clock_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_clock, display: "12:00"}
+  - {id: release_clock,  action: release,   hand: right, target: key_clock_face, standoff_m: 0.05, duration_s: 0.5}
+  # hours
+  - {id: look_dial,      action: look_at,   target: dial_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_dial,     action: reach,     hand: right, target: dial_grip, grip: pinch, duration_s: 1.2, standoff_m: 0.05}
+  - {id: pinch_dial,     action: pregrasp,  hand: right, target: dial_grip, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_hours,     action: rotate,    hand: right, part: dial, anchor: dial_grip, grip: pinch, to: 1.2, duration_s: 1.2,
+     mechanism: assisted_grasp, display: ["1:00", "2:00", "4:00", "6:00"]}
+  - {id: release_dial,   action: release,   hand: right, target: dial_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: align_select,   action: pregrasp,  hand: right, target: dial_select_face, grip: index_point, duration_s: 0.6, standoff_m: 0.012}
+  - {id: press_select,   action: press,     hand: right, target: dial_select_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: dial_select, display: "6:00"}
+  - {id: release_select, action: release,   hand: right, target: dial_select_face, standoff_m: 0.05, duration_s: 0.5}
+  # minutes (turn the other way)
+  - {id: reach_dial_2,   action: reach,     hand: right, target: dial_grip, grip: pinch, duration_s: 0.8, standoff_m: 0.04}
+  - {id: pinch_dial_2,   action: pregrasp,  hand: right, target: dial_grip, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_minutes,   action: rotate,    hand: right, part: dial, anchor: dial_grip, grip: pinch, to: 0.2, duration_s: 1.0,
+     mechanism: assisted_grasp, display: ["6:10", "6:20", "6:30"]}
+  - {id: release_dial_2, action: release,   hand: right, target: dial_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: align_select_2, action: pregrasp,  hand: right, target: dial_select_face, grip: index_point, duration_s: 0.6, standoff_m: 0.012}
+  - {id: press_select_2, action: press,     hand: right, target: dial_select_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: dial_select, display: "6:30"}
+  - {id: release_select_2, action: release, hand: right, target: dial_select_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back,     action: retreat,   hand: right, duration_s: 1.4}
+  - {id: clock_set,      action: idle,      duration_s: 2.0, effects: [display], look: key_clock_face}

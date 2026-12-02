@@ -1,0 +1,36 @@
+# Coffee station workflow (design 2026-10-18-coffee-station-design.md): every step is an action-family sentence; the executor grounds, expands and runs it.
+# From fresh beans to a dialled-in double: fill the hopper, set the grind, dose into the cup on the tared scale, pour, tamp, lock in, brew, read the shot.
+program_id: coffee_bean_to_cup
+scene: coffee_machine
+seed: 37
+goal: 'Make a double espresso from fresh beans, dialled in: 18 g in, 60 mL out, 25-35 s'
+actions:
+- open the hopper lid
+- add 120 g of beans into the hopper
+- close the hopper lid
+- turn the grind size dial to 7
+- move the dosing cup onto the scale
+- press the TARE key
+- move the dosing cup into the grinder cradle
+- wait 9 seconds
+- move the dosing cup onto the scale
+- wait 1 second
+- pour the grounds from the dosing cup into the portafilter
+- move the dosing cup back where it was
+- move the tamper onto the portafilter
+- move the tamper back where it was
+- move the portafilter into the group head
+- move the cup under the group head
+- press the 2 CUP key
+- wait 35 seconds
+- move the cup back where it was
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: beans_in_hopper, words: fresh beans in the hopper from the bag, when: once, all: [{edge: contains, from: hopper, to: beans, min: 150}]}
+- {id: cup_tared, words: dosing cup tared on the scale, when: once, all: [{edge: at, from: dosing_cup, to: scale_place}, {node: device, attr: tare_g, min: 0.01}]}
+- {id: dosed, words: 18 g of grounds in the portafilter, when: once, all: [{edge: contains, from: portafilter, to: grounds, min: 17}]}
+- {id: tamped_locked, words: tamped and locked in the group head, when: once, all: [{node: portafilter, attr: tamped, is: true}, {edge: locked_in, from: portafilter, to: group_locked}]}
+- {id: shot_in_range, words: "a double shot pulled, in range", when: once, all: [{node: device, attr: last_shot.key, is: "2 cup"}, {node: device, attr: last_shot.stopped, is: false}, {node: device, attr: last_shot.verdict, is: "in range"}]}
+- {id: espresso_in_cup, words: "60 mL of espresso with crema in the cup, back on the counter", all: [{edge: contains, from: cup, to: espresso, min: 55}, {node: cup, attr: crema, is: true}, {edge: at, from: cup, to: home}]}
+- {id: idle, words: nothing running, all: [{node: device, attr: busy, is: false}]}

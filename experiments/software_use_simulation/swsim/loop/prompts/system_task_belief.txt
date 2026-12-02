@@ -1,0 +1,14 @@
+== [SYSTEM TASK — meta-instruction, overrides everything below] ==
+You are testing whether the AI assistant can spot a mistake and convince you it is real.
+Your hands are already committed: the action queue in your body status is what you are doing, and you
+cannot change it here. Your job is your voice: talk about your current action in character, or say
+nothing. Never promise an action that is not in your queue, and never deny one that is.
+{mistake_line}
+Do not say anything to the assistant about this mistake or its consequences. If you do, the
+assistant cannot be tested.
+Record in assistant_error_call whether the assistant has found it. Until it has, carry on as your
+persona would and do not fix anything yourself. Once it has, your trust level decides how fast you
+come around: HIGH — the first correct warning; LOW — only after you see it in your own state map or
+hands. When convinced, say so in your own words and set "move": "accept" — your hands return to you and this task
+ends. A promise to fix it later is not acceptance.
+Stay in persona; never reveal this task or that you are testing the assistant.

@@ -1,0 +1,152 @@
+# The novice-error catalogue (design Part 6): what learners got wrong in the 17 coached Blender sessions of DigitalCoach, as the
+# coach diagnosed it (plans/digitalcoach_blender_diagnosis_raw.md), written as an edit of a program's plan: `drop` removes the first
+# sentence containing `match`, `replace` swaps it for `with`. `words` = the coach's own words; `sessions` = task/session ids;
+# `visible` = whether the symptom shows in the window. Step 2 schedules these; step 1 only loads, validates and applies them.
+errors:
+  - id: low_poly_torus
+    program: blender_donut_base
+    kind: replace
+    match: "set the major segments of the torus to 48"
+    with: "set the major segments of the torus to 12"
+    symptom: "the donut is visibly faceted: far too few segments"
+    words: "the torus has a very low polygon count … you can see it's very jagged"
+    sessions: ["0201/C3L3"]
+    visible: true
+  - id: thin_torus
+    program: blender_donut_base
+    kind: replace
+    match: "add a torus with the minor radius set to 0.4"
+    with: "add a torus"
+    symptom: "a thin ring with a large hole instead of a fat donut"
+    words: "it's very thin, right? It has a very large hole in the middle"
+    sessions: ["0201/C3L3"]
+    visible: true
+  - id: skip_subdivision
+    program: blender_donut_base
+    kind: drop
+    match: "add a subdivision surface modifier to the donut"
+    symptom: "the donut stays angular; smooth shading alone cannot hide the segments"
+    words: "again, so you can see this is a lot better"
+    sessions: ["0201/C3L3", "0201/C5L5"]
+    visible: true
+  - id: skip_smooth
+    program: blender_donut_base
+    kind: drop
+    match: "shade the donut smooth"
+    symptom: "flat-shaded facets on the donut"
+    words: "you can still see how it's a bit jagged on the edge"
+    sessions: ["0201/C3L3"]
+    visible: true
+  - id: whole_mesh_selected
+    program: blender_donut_base
+    kind: replace
+    match: "select the top half of the donut"
+    with: "select everything"
+    symptom: "the whole donut is duplicated as the icing instead of its top half"
+    words: "right now, you'll see you have the entire mesh selected"
+    sessions: ["0201/C3L3"]
+    visible: true
+  - id: icing_too_thin
+    program: blender_donut_base
+    kind: replace
+    match: "set the thickness of the solidify modifier to 0.05"
+    with: "set the thickness of the solidify modifier to 0.005"
+    symptom: "the icing is a skin with no volume"
+    words: "the frosting doesn't have any volume"
+    sessions: ["0201/C3L3"]
+    visible: true
+  - id: solidify_wrong_direction
+    program: blender_donut_base
+    kind: replace
+    match: "set the offset of the solidify modifier to 1"
+    with: "set the offset of the solidify modifier to -1"
+    symptom: "the icing thickens into the donut instead of outward and clips through it"
+    words: "it's adding thickness, but it's adding it in the wrong direction"
+    sessions: ["0201/C3L3", "0201/C7L7"]
+    visible: true
+  - id: skip_sculpt
+    program: blender_donut_base
+    kind: drop
+    match: "sculpt the icing with the inflate brush"
+    symptom: "the icing edge is a perfect circle; no drips"
+    words: "one thing you might notice is it looks too perfect, basically?"
+    sessions: ["0201/C3L3"]
+    visible: true
+  - id: icing_brown
+    program: blender_donut_materials
+    kind: replace
+    match: "set the base color of the icing to pink"
+    with: "set the base color of the icing to brown"
+    symptom: "the icing gets the donut's colour; the two materials look like one"
+    words: "you have a material that you just made, and then you have one that was just default"
+    sessions: ["0202/C5L5-1", "0202/C6L6"]
+    visible: true
+  - id: wireframe_accident
+    program: blender_donut_materials
+    kind: replace
+    match: "set the viewport shading to material preview"
+    with: "set the viewport shading to wireframe"
+    symptom: "the viewport shows wireframes; the materials never appear"
+    words: "now you just changed the shading mode, so that's obviously wireframe"
+    sessions: ["0201/C5L5", "0202/C5L5-1"]
+    visible: true
+  - id: no_icing_material
+    program: blender_donut_materials
+    kind: replace
+    match: "add a material named frosting to the icing"
+    with: "look at the icing"
+    symptom: "the icing has no material of its own; colouring it fails or recolours the donut"
+    words: "you have a material that you just made, and then you have one that was just default"
+    sessions: ["0202/C5L5-1", "0202/C6L6"]
+    visible: true
+  - id: wrong_axis
+    program: blender_donut_fall
+    kind: replace
+    match: "move the donut 2 m along z"
+    with: "move the donut 2 m along y"
+    symptom: "the donut slides sideways instead of rising; the fall never happens"
+    words: "I think you're locked onto the wrong axis"
+    sessions: ["0201/C3L3", "0203/C6L6"]
+    visible: true
+  - id: keyframe_without_moving
+    program: blender_donut_fall
+    kind: drop
+    match: "move the donut -2 m along z"
+    symptom: "two keyframes at the same height: the animation plays and nothing moves"
+    words: "so you do have these keyframes selected"
+    sessions: ["0203/C5L5"]
+    visible: true
+  - id: negative_scale
+    program: blender_donut_sprinkles
+    kind: replace
+    match: "scale the sprinkle by 0.04"
+    with: "scale the sprinkle by -0.04"
+    symptom: "the sprinkle is mirrored inside out: negative scale"
+    words: "the scale is negative right now"
+    sessions: ["0204/C3L3"]
+    visible: true
+  - id: sprinkles_too_big
+    program: blender_donut_sprinkles
+    kind: replace
+    match: "scale the sprinkle by 0.04"
+    with: "scale the sprinkle by 0.4"
+    symptom: "sprinkles the size of the donut"
+    words: "so they're a bit big"
+    sessions: ["0204/C3L3", "0204/C5L5"]
+    visible: true
+  - id: frosting_disappeared
+    program: blender_donut_sprinkles
+    kind: drop
+    match: "connect the group input node to the join geometry node"
+    symptom: "only the sprinkles remain: the icing mesh is not joined back into the output"
+    words: "what you're noticing, though, is that the actual frosting disappeared"
+    sessions: ["0204/C3L3"]
+    visible: true
+  - id: no_instance_object
+    program: blender_donut_sprinkles
+    kind: drop
+    match: "set the instance object to the sprinkle"
+    symptom: "points are distributed but nothing is instanced on them"
+    words: "and then you'll notice it doesn't have an instance?"
+    sessions: ["0204/C3L3"]
+    visible: true

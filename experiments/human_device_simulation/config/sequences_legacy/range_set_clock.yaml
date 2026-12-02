@@ -1,0 +1,33 @@
+# Task C — set the oven clock: Set Clock (left hand, left key block) shows 12:00, "+" twice and "–" once (right hand) step the hour,
+# then the display keeps the new time. Four measured contact_dynamics presses on 1.5 mm membrane keys; display texts are authored states.
+sequence_id: range_set_clock
+seed: 37
+scene: induction_range
+device: induction_range
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,       duration_s: 1.0}
+  - {id: look_clock,     action: look_at,    target: key_set_clock_face, duration_s: 0.6, overlap: true}
+  - {id: reach_clock,    action: reach,      hand: left, target: key_set_clock_face, grip: index_point, duration_s: 1.6, standoff_m: 0.05}
+  - {id: align_clock,    action: pregrasp,   hand: left, target: key_set_clock_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_clock,    action: press,      hand: left, target: key_set_clock_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_set_clock, display: {oven: "12:00"}}
+  - {id: lift_clock,     action: release,    hand: left, target: key_set_clock_face, standoff_m: 0.03, duration_s: 0.4}
+  - {id: look_up,        action: look_at,    target: key_up_face, duration_s: 0.5, overlap: true}
+  - {id: reach_up,       action: reach,      hand: right, target: key_up_face, grip: index_point, duration_s: 1.4, standoff_m: 0.05}
+  - {id: align_up,       action: pregrasp,   hand: right, target: key_up_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_up_1,     action: press,      hand: right, target: key_up_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_up, display: {oven: " 1:00"}}
+  - {id: lift_up_1,      action: release,    hand: right, target: key_up_face, standoff_m: 0.02, duration_s: 0.3}
+  - {id: align_up_2,     action: pregrasp,   hand: right, target: key_up_face, grip: index_point, duration_s: 0.4, standoff_m: 0.012}
+  - {id: press_up_2,     action: press,      hand: right, target: key_up_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_up, display: {oven: " 2:00"}}
+  - {id: lift_up_2,      action: release,    hand: right, target: key_up_face, standoff_m: 0.03, duration_s: 0.4}
+  - {id: align_down,     action: pregrasp,   hand: right, target: key_down_face, grip: index_point, duration_s: 0.6, standoff_m: 0.012}
+  - {id: press_down,     action: press,      hand: right, target: key_down_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_down, display: {oven: " 1:00"}}
+  - {id: release_down,   action: release,    hand: right, target: key_down_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back,     action: retreat,    hand: right, duration_s: 1.4}
+  - {id: left_back,      action: retreat,    hand: left, duration_s: 1.0, overlap: true}
+  - {id: clock_set,      action: idle,       duration_s: 2.0, effects: [display], look: key_set_clock_face}

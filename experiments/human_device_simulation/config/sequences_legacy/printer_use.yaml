@@ -1,0 +1,45 @@
+# Demonstration B — desktop printer operation (spec 2.2): pull out the paper tray, place a paper stack, push the tray
+# back, press the OK key (contact dynamics), wait for an illustrative print, pick up the output sheet.
+# Hands: LEFT = tray grip and paper stack (tray centred at x = 0, stack on the left); RIGHT = OK key and output sheet.
+# Tray pull/push are labelled assisted_grasp (explicit attachment); the OK key is the measured contact interaction;
+# the printed sheet is an authored illustrative_effect (rigid stack, no sheet mechanics).
+sequence_id: printer_use
+seed: 37
+scene: printer
+device: printer
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,        action: idle,      duration_s: 1.0}
+  - {id: look_tray,     action: look_at,   target: tray_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_tray,    action: reach,     hand: left, target: tray_grip, grip: bar_hook, duration_s: 1.8, standoff_m: 0.06}
+  - {id: grasp_tray,    action: pregrasp,  hand: left, target: tray_grip, grip: bar_hook, duration_s: 0.6, standoff_m: 0.0}
+  - {id: pull_tray,     action: pull,      hand: left, part: paper_tray, anchor: tray_grip, grip: bar_hook, to: 0.25, duration_s: 2.2,
+     mechanism: assisted_grasp}
+  - {id: release_tray,  action: release,   hand: left, target: tray_grip, standoff_m: 0.06, duration_s: 0.5}
+  - {id: left_back_1,   action: retreat,   hand: left, duration_s: 1.2}
+  - {id: look_stack,    action: look_at,   target: prop_home.paper_stack_desk, duration_s: 0.6, overlap: true}
+  - {id: load_paper,    action: pick_place, hand: left, prop: paper_stack_desk, grasp: right_edge, place: paper_stack_place, lift_m: 0.05,
+     duration_s: 5.5, mechanism: assisted_grasp}
+  - {id: left_back_2,   action: retreat,   hand: left, duration_s: 1.2}
+  - {id: look_tray_2,   action: look_at,   target: tray_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_tray_2,  action: reach,     hand: left, target: tray_grip, grip: bar_hook, duration_s: 1.6, standoff_m: 0.05}
+  - {id: grasp_tray_2,  action: pregrasp,  hand: left, target: tray_grip, grip: bar_hook, duration_s: 0.5, standoff_m: 0.0}
+  - {id: push_tray,     action: push,      hand: left, part: paper_tray, anchor: tray_grip, grip: bar_hook, to: 0.0, duration_s: 1.8,
+     mechanism: assisted_grasp}
+  - {id: release_tray_2, action: release,  hand: left, target: tray_grip, standoff_m: 0.06, duration_s: 0.5}
+  - {id: left_back_3,   action: retreat,   hand: left, duration_s: 1.2}
+  - {id: look_ok,       action: look_at,   target: ok_button_face, duration_s: 0.6, overlap: true}
+  - {id: reach_ok,      action: reach,     hand: right, target: ok_button_face, grip: index_point, duration_s: 1.4, standoff_m: 0.05}
+  - {id: align_ok,      action: pregrasp,  hand: right, target: ok_button_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_ok,      action: press,     hand: right, target: ok_button_face, grip: index_point, depth_m: 0.0018, duration_s: 0.45, hold_s: 0.35,
+     mechanism: contact_dynamics, device_part: ok_button}
+  - {id: release_ok,    action: release,   hand: right, target: ok_button_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,  action: retreat,   hand: right, duration_s: 1.2}
+  - {id: print,         action: idle,      duration_s: 4.0, effects: [display, output_sheet], look: output_sheet_pick}
+  - {id: look_sheet,    action: look_at,   target: output_sheet_pick, duration_s: 0.5, overlap: true}
+  - {id: reach_sheet,   action: reach,     hand: right, target: output_sheet_pick, grip: pinch, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_sheet,   action: pregrasp,  hand: right, target: output_sheet_pick, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: check_sheet,  action: release,   hand: right, target: output_sheet_pick, standoff_m: 0.12, duration_s: 1.2}   # touch-and-lift gesture; the sheet is not picked up (no sheet prop)
+  - {id: right_back_2,  action: retreat,   hand: right, duration_s: 1.4}
+  - {id: end,           action: idle,      duration_s: 1.5}

@@ -1,0 +1,26 @@
+# Task coffee_make_espresso: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+# Rewritten 2026-10-18 for the station's rules: a full 18 g dose (9 s), tamp, lock in, cup under the group, the shot waited out (30 s at the dial's rest size 8.5).
+program_id: coffee_make_espresso
+scene: coffee_machine
+seed: 37
+goal: Grind a dose into the portafilter, tamp it, lock it in and pull a double shot into the cup
+actions:
+- move the portafilter into the grinder cradle
+- wait 9 seconds
+- move the portafilter back where it was
+- move the tamper onto the portafilter
+- wait 1 second
+- move the tamper back where it was
+- move the portafilter into the group head
+- move the cup under the group head
+- press the 2 CUP key
+- wait 32 seconds
+- move the cup back where it was
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: dosed, words: 18 g of grounds in the portafilter, when: once, all: [{edge: contains, from: portafilter, to: grounds, min: 17}]}
+- {id: tamped_locked, words: tamped and locked in the group head, when: once, all: [{node: portafilter, attr: tamped, is: true}, {edge: locked_in, from: portafilter, to: group_locked}]}
+- {id: shot, words: a double shot pulled, when: once, all: [{node: device, attr: last_shot.key, is: "2 cup"}, {node: device, attr: last_shot.stopped, is: false}]}
+- {id: espresso_in_cup, words: "espresso with crema in the cup, back on the counter", all: [{edge: contains, from: cup, to: espresso, min: 55}, {node: cup, attr: crema, is: true}, {edge: at, from: cup, to: home}]}
+- {id: idle, words: nothing running, all: [{node: device, attr: busy, is: false}]}

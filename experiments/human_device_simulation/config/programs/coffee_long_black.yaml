@@ -1,0 +1,55 @@
+# Coffee corpus v2 row 7 (drink, C = CPU only): `long_black` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_long_black
+scene: coffee_machine
+seed: 37
+goal: 'Make a long black in the glass cup: 120 mL of hot water first, the double shot on top'
+corpus:
+  row: 7
+  tier: drink
+  rendered: false
+actions:
+- proc: hot_water
+  args:
+    cup: the glass cup
+    qty: 120 mL
+- move the portafilter in the grinder cradle
+- grind
+- wait until the grinder stops
+- move the portafilter back where it was
+- distribute the grounds
+- tamp the grounds firmly
+- lock the portafilter into the group head
+- move the glass cup under the group head
+- proc: pull_shot
+  args:
+    key: 2 CUP
+- move the glass cup back where it was
+subgoals:
+- id: water_first
+  words: 120 mL of water in the glass cup before any espresso
+  when: once
+  all:
+  - node: glass_cup
+    attr: water_ml
+    min: 119.5
+  - node: glass_cup
+    attr: water_ml
+    max: 120.5
+  - node: glass_cup
+    attr: espresso_ml
+    max: 0
+- id: long_black
+  words: 180 mL in the glass cup with crema
+  when: end
+  all:
+  - node: glass_cup
+    attr: total
+    min: 179.5
+  - node: glass_cup
+    attr: total
+    max: 180.5
+  - node: glass_cup
+    attr: crema
+    is: true

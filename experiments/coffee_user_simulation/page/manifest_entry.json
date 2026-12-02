@@ -1,0 +1,21 @@
+{
+ "slug": "coffee_user_simulation",
+ "title": "Closed-loop user simulation on the coffee machine: a Gemini user and a Gemini assistant in a tick-by-tick rollout",
+ "date": "2026-11-17",
+ "status": "completed",
+ "summary": "A simulated user makes a latte on our coffee-machine simulator while an assistant watches two camera views and can only talk. Three runs, one per user persona. The novice user finished the latte, and the assistant's warning stopped it from skipping the tamp. The other two users poured 150 mL of milk where the recipe wants 120 and never finished. In all three runs the assistant mistook the portafilter in the grinder for one locked into the machine.",
+ "stats": [
+  "1 task",
+  "3 personas",
+  "3 episodes",
+  "1 completed",
+  "2 scheduled errors"
+ ],
+ "tags": [
+  "user simulation",
+  "closed loop",
+  "coffee machine",
+  "Gemini",
+  "device simulation"
+ ]
+}

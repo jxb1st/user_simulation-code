@@ -1,0 +1,18 @@
+# Task printer_use: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: printer_use
+scene: printer
+seed: 37
+goal: Load paper (open the tray, put the stack in, close it), confirm with OK and let the page print
+actions:
+- pull out the paper tray
+- move the paper stack into the paper tray
+- push the paper tray back in
+- press the OK key
+- wait 4 seconds
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: tray_out, words: paper tray pulled out, when: once, all: [{node: paper_tray, attr: open, min: 0.5}]}
+- {id: paper_in, words: paper stack in the tray, when: once, all: [{edge: at, from: paper_stack_desk, to: paper_stack_place}]}
+- {id: ready, words: tray closed with paper loaded, all: [{node: paper_tray, attr: open, max: 0.05}, {node: device, attr: paper, is: true}]}
+- {id: printed, words: a page printed, all: [{node: device, attr: pages_printed, min: 1}, {node: device, attr: busy, is: false}]}

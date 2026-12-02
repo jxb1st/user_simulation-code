@@ -1,0 +1,31 @@
+# Coffee corpus v2 row 15 (drink, C = CPU only): `hot_water_tea` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_hot_water_tea
+scene: coffee_machine
+seed: 37
+goal: Fill the cup with 200 mL of hot water for tea
+corpus:
+  row: 15
+  tier: drink
+  rendered: false
+actions:
+- proc: hot_water
+  args:
+    cup: the cup
+    qty: 200 mL
+- move the cup back where it was
+subgoals:
+- id: tea_water
+  words: 200 mL of hot water in the cup, cup home
+  when: end
+  all:
+  - node: cup
+    attr: water_ml
+    min: 199.5
+  - node: cup
+    attr: water_ml
+    max: 200.5
+  - edge: at
+    from: cup
+    to: home

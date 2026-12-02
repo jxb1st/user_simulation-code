@@ -1,0 +1,55 @@
+# Coffee corpus v2 row 10 (drink, R = rendered): `cappuccino` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_cappuccino
+scene: coffee_machine
+seed: 37
+goal: 'Make a cappuccino in the glass cup: thick foam on a double shot'
+corpus:
+  row: 10
+  tier: drink
+  rendered: true
+actions:
+- pour 120 mL of milk from the milk carton into the jug
+- bring the portafilter into the grinder cradle
+- run the grinder
+- wait until the grinder stops
+- bring the portafilter back where it was
+- stir the grounds with the WDT tool
+- press the grounds down firmly
+- lock the portafilter in
+- carry the glass cup under the group head
+- push the 2 CUP key
+- proc: steam_until
+  args:
+    texture: thick foam
+- wait until the shot stops
+- proc: purge_wand
+  args:
+    dur: 2 seconds
+- proc: wipe_wand
+- give the jug a swirl
+- knock the jug on the counter
+- pour 100 mL of milk from the jug into the glass cup slowly
+- move the glass cup back where it was
+subgoals:
+- id: foamed
+  words: thick foam in the jug
+  when: once
+  all:
+  - node: jug
+    attr: foamed
+    is: true
+  - node: jug
+    attr: foam_ml
+    min: 100
+- id: cappuccino
+  words: 100 mL of milk in the glass cup
+  when: end
+  all:
+  - node: glass_cup
+    attr: milk_ml
+    min: 99.5
+  - node: glass_cup
+    attr: milk_ml
+    max: 100.5

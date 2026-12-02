@@ -1,0 +1,40 @@
+# Coffee corpus v2 row 5 (drink, C = CPU only): `lungo` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_lungo
+scene: coffee_machine
+seed: 37
+goal: Pull a lungo into the glass cup
+corpus:
+  row: 5
+  tier: drink
+  rendered: false
+actions:
+- proc: program_shot
+  args:
+    key: 2 CUP
+    qty: 90 mL
+- set the grind size to medium
+- move the portafilter in the grinder cradle
+- grind
+- wait until the grinder stops
+- move the portafilter back where it was
+- break up the grounds
+- tamp firmly
+- lock the portafilter in the group head
+- move the glass cup under the group head
+- proc: pull_shot
+  args:
+    key: 2 CUP
+- move the glass cup back where it was
+subgoals:
+- id: espresso
+  words: 90 mL espresso in the glass cup
+  when: end
+  all:
+  - node: glass_cup
+    attr: espresso_ml
+    min: 89.5
+  - node: glass_cup
+    attr: espresso_ml
+    max: 90.5

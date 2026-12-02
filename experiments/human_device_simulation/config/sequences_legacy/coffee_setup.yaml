@@ -1,0 +1,35 @@
+# Task D — set up the grinder and empty the drip tray: turn the GRIND SIZE dial on the left face (left hand), turn the GRIND AMOUNT
+# dial on the panel (right hand), pull the drip tray out and push it back (left hand). All assisted grasps on hinged/sliding parts.
+sequence_id: coffee_setup
+seed: 37
+scene: coffee_machine
+device: coffee_machine
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,          action: idle,       duration_s: 1.0}
+  - {id: look_gs,         action: look_at,    target: grind_size_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_gs,        action: reach,      hand: left, target: grind_size_grip, grip: pinch_side, duration_s: 1.8, standoff_m: 0.05}
+  - {id: pinch_gs,        action: pregrasp,   hand: left, target: grind_size_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_gs,         action: rotate,     hand: left, part: grind_size, anchor: grind_size_grip, grip: pinch_side, to: 0.8, duration_s: 1.2,
+     mechanism: assisted_grasp}
+  - {id: release_gs,      action: release,    hand: left, target: grind_size_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: left_back_1,     action: retreat,    hand: left, duration_s: 1.2}
+  - {id: look_ga,         action: look_at,    target: grind_amount_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_ga,        action: reach,      hand: right, target: grind_amount_grip, grip: pinch, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_ga,        action: pregrasp,   hand: right, target: grind_amount_grip, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_ga,         action: rotate,     hand: right, part: grind_amount, anchor: grind_amount_grip, grip: pinch, to: -0.9, duration_s: 1.0,
+     mechanism: assisted_grasp}
+  - {id: release_ga,      action: release,    hand: right, target: grind_amount_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,    action: retreat,    hand: right, duration_s: 1.2}
+  - {id: look_tray,       action: look_at,    target: tray_lip, duration_s: 0.5, overlap: true}
+  - {id: reach_tray,      action: reach,      hand: left, target: tray_lip, grip: bar_hook, duration_s: 1.6, standoff_m: 0.06}
+  - {id: grasp_tray,      action: pregrasp,   hand: left, target: tray_lip, grip: bar_hook, duration_s: 0.5, standoff_m: 0.0}
+  - {id: pull_tray,       action: pull,       hand: left, part: drip_tray, anchor: tray_lip, grip: bar_hook, to: 0.10, duration_s: 1.6,
+     mechanism: assisted_grasp}
+  - {id: hold_tray,       action: idle,       duration_s: 1.0, look: tray_lip}
+  - {id: push_tray,       action: push,       hand: left, part: drip_tray, anchor: tray_lip, grip: bar_hook, to: 0.0, duration_s: 1.4,
+     mechanism: assisted_grasp}
+  - {id: release_tray,    action: release,    hand: left, target: tray_lip, standoff_m: 0.06, duration_s: 0.5}
+  - {id: left_back_2,     action: retreat,    hand: left, duration_s: 1.4}
+  - {id: end,             action: idle,       duration_s: 1.5}

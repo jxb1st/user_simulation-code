@@ -1,0 +1,9 @@
+# Preview profile: enough to review motion continuously; not a beauty render.
+profile: preview
+engine: CYCLES          # production engine decision 2026-10-05 (Cycles OptiX honours the SLURM GPU allocation)
+width: 960
+height: 540
+samples: 32
+denoise: true
+max_bounces: 6
+fps: 30

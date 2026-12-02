@@ -1,0 +1,45 @@
+# Task D — the stockpot already stands on the front-right zone: the front-right knob turned clockwise to level 7 in three pinch turns
+# (re-grip between them; the zone display counts the level), the zone glows, then three turns back to Off (display "H" = hot surface).
+# Right hand throughout; knob turns are assisted_grasp, display texts are authored display states.
+sequence_id: range_stockpot
+seed: 37
+scene: induction_range
+device: induction_range
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,       duration_s: 1.0}
+  # front-right knob: Off -> level 7 (210 deg) in three turns
+  - {id: look_knob,      action: look_at,    target: knob_fr_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_knob,     action: reach,      hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 1.6, standoff_m: 0.05}
+  - {id: pinch_knob,     action: pregrasp,   hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_1,         action: rotate,     hand: right, part: knob_fr, anchor: knob_fr_grip, grip: pinch_side, to: 1.22, duration_s: 1.1,
+     mechanism: assisted_grasp, display: {zone_fr: ["1", "2"]}}
+  - {id: regrip_1,       action: release,    hand: right, target: knob_fr_grip, standoff_m: 0.03, duration_s: 0.5}
+  - {id: pinch_knob_2,   action: pregrasp,   hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_2,         action: rotate,     hand: right, part: knob_fr, anchor: knob_fr_grip, grip: pinch_side, to: 2.44, duration_s: 1.1,
+     mechanism: assisted_grasp, display: {zone_fr: ["3", "4"]}}
+  - {id: regrip_2,       action: release,    hand: right, target: knob_fr_grip, standoff_m: 0.03, duration_s: 0.5}
+  - {id: pinch_knob_3,   action: pregrasp,   hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_3,         action: rotate,     hand: right, part: knob_fr, anchor: knob_fr_grip, grip: pinch_side, to: 3.67, duration_s: 1.1,
+     mechanism: assisted_grasp, display: {zone_fr: ["5", "6", "7"]}}
+  - {id: release_knob,   action: release,    hand: right, target: knob_fr_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,   action: retreat,    hand: right, duration_s: 1.4}
+  - {id: heat,           action: idle,       duration_s: 7.0, effects: [fx_zone_fr, display], look: zone_fr}
+  # back to Off in three turns
+  - {id: look_knob_2,    action: look_at,    target: knob_fr_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_knob_2,   action: reach,      hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_knob_4,   action: pregrasp,   hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_4,         action: rotate,     hand: right, part: knob_fr, anchor: knob_fr_grip, grip: pinch_side, to: 2.44, duration_s: 1.1,
+     mechanism: assisted_grasp, display: {zone_fr: ["6", "5"]}}
+  - {id: regrip_3,       action: release,    hand: right, target: knob_fr_grip, standoff_m: 0.03, duration_s: 0.5}
+  - {id: pinch_knob_5,   action: pregrasp,   hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_5,         action: rotate,     hand: right, part: knob_fr, anchor: knob_fr_grip, grip: pinch_side, to: 1.22, duration_s: 1.1,
+     mechanism: assisted_grasp, display: {zone_fr: ["4", "3"]}}
+  - {id: regrip_4,       action: release,    hand: right, target: knob_fr_grip, standoff_m: 0.03, duration_s: 0.5}
+  - {id: pinch_knob_6,   action: pregrasp,   hand: right, target: knob_fr_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_6,         action: rotate,     hand: right, part: knob_fr, anchor: knob_fr_grip, grip: pinch_side, to: 0.0, duration_s: 1.1,
+     mechanism: assisted_grasp, display: {zone_fr: ["2", "1", "H"]}}
+  - {id: release_knob_2, action: release,    hand: right, target: knob_fr_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_2,   action: retreat,    hand: right, duration_s: 1.4}
+  - {id: end,            action: idle,       duration_s: 1.5}

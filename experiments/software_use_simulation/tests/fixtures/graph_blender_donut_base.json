@@ -1,0 +1,76 @@
+{
+ "edges": [],
+ "nodes": {
+  "Camera": {
+   "attrs": {
+    "active": false,
+    "base_color": null,
+    "faces": 0,
+    "has_geometry_nodes": false,
+    "instances": 0,
+    "keyframe_z_drop": 0.0,
+    "keyframes": [],
+    "location": {
+     "x": 7.3589,
+     "y": -6.9258,
+     "z": 4.9583
+    },
+    "material": null,
+    "materials": [],
+    "mode": "OBJECT",
+    "modifier_types": [],
+    "modifiers": {},
+    "n_keyframes": 0,
+    "n_materials": 0,
+    "n_modifiers": 0,
+    "nodes": {
+     "has_distribute": false,
+     "has_instance": false,
+     "has_join": false,
+     "has_object_info": false,
+     "has_realize": false,
+     "has_set_material": false,
+     "n_links": 0,
+     "n_nodes": 0,
+     "node_types": []
+    },
+    "rotation": {
+     "x": 63.5593,
+     "y": 0.0,
+     "z": 46.6919
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    },
+    "selected": false,
+    "smooth": false,
+    "type": "CAMERA",
+    "verts": 0
+   },
+   "kind": "object"
+  },
+  "blender": {
+   "attrs": {
+    "active": null,
+    "file": "donut_base_start.blend",
+    "frame": 1,
+    "frame_end": 250,
+    "frame_start": 1,
+    "menu": null,
+    "mode": "OBJECT",
+    "n_materials": 0,
+    "n_objects": 1,
+    "playing": false,
+    "proportional": false,
+    "sculpt_strokes": 0,
+    "selected": [],
+    "shading": "SOLID",
+    "workspace": "Layout"
+   },
+   "kind": "device"
+  }
+ },
+ "t": 0.0
+}

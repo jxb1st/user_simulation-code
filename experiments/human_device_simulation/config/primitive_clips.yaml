@@ -1,0 +1,170 @@
+# One short clip per primitive of the coffee machine's family set (minimal-actions re-cut, 2026-10-21), shown on the Action space page
+# under "One clip per primitive". `python -m device_video semantic clips` writes config/programs/prim_<primitive>.yaml, one program per
+# entry; bake and render them like any run (submit_jobs/human_device_simulation_bake.slurm, tools/submit_renders.sh, tools/encode_runs.sh).
+# Fields: id (a primitive family id of config/families/<scene>.yaml, each exactly once), view (the clip shown first: external | ego |
+# detail), start_state (as in a corpus program), before (sentences issued before the primitive's own; muted on the page), sentences (the
+# primitive's own sentences, one or two, every one parsed by that primitive), after (sentences issued after), note (one line).
+scene: coffee_machine
+clips:
+- id: look_at
+  view: ego
+  sentences:
+  - look at the hopper
+  - look at the glass cup
+  note: The gaze and the head turn to the thing named; nothing else moves.
+- id: read
+  view: detail
+  start_state:
+    at:
+      cup: scale_place
+  sentences:
+  - read the scale
+  - check the water tank
+  note: Reading grounds the thing read (the scale's display, the tank's level) and reports its words.
+- id: wait
+  view: detail
+  start_state:
+    device:
+      tamped_kpa: 15
+      distributed: true
+    ledger:
+      portafilter:
+        contents:
+          grounds: 18
+        flags:
+          tamped: true
+    at:
+      portafilter: group_locked
+      cup: cup_place
+  before:
+  - press the 1 CUP key
+  sentences:
+  - wait until the shot stops
+  note: Device time passes only in waits; the shot started by the press runs to its programmed volume and stops.
+- id: press
+  view: detail
+  start_state:
+    device:
+      power: false
+  sentences:
+  - press the POWER key
+  - press the FILTER SIZE key
+  note: A short press on a key; the display answers each one.
+- id: turn
+  view: ego
+  sentences:
+  - turn the grind size dial to coarse
+  - turn the grind amount dial to 12 g
+  note: A dial turned to a setting; the angle follows the setting. The hand covers the dial in the close-up, so the first-person view opens the clip.
+- id: open
+  view: external
+  sentences:
+  - open the steam wand
+  - open the water tank
+  note: A part moved along its travel (the wand swings, the tank slides).
+- id: close
+  view: external
+  before:
+  - open the drip tray
+  sentences:
+  - close the drip tray
+  note: The part moved back along its travel.
+- id: move
+  view: external
+  sentences:
+  - move the cup under the group head
+  - move the portafilter in the grinder cradle
+  note: An object carried to a named place and set down.
+- id: pour
+  view: detail
+  start_state:
+    ledger:
+      jug:
+        contents:
+          milk: 200
+  sentences:
+  - pour 150 mL of milk from the jug into the glass cup
+  note: An amount poured from one container into another; both levels move.
+- id: add
+  view: detail
+  sentences:
+  - add 3 scoops of ice into the glass
+  note: Counted units added with the scoop.
+- id: grind
+  view: detail
+  start_state:
+    at:
+      portafilter: cradle_rest
+  sentences:
+  - grind 14 g
+  note: The grinder runs 2 g/s into the portafilter in the cradle.
+- id: distribute
+  view: external
+  start_state:
+    ledger:
+      portafilter:
+        contents:
+          grounds: 18
+  sentences:
+  - distribute the grounds with the WDT tool
+  note: The WDT tool stirs the heap in the basket. The close-up camera sits inside the tool here and the gaze stays ahead, so the external view opens the clip.
+- id: tamp
+  view: detail
+  start_state:
+    device:
+      distributed: true
+    ledger:
+      portafilter:
+        contents:
+          grounds: 18
+  sentences:
+  - tamp the grounds firmly
+  note: The tamper presses the heap into a puck.
+- id: knock
+  view: detail
+  start_state:
+    ledger:
+      portafilter:
+        contents:
+          grounds: 18
+        flags:
+          puck: true
+    at:
+      portafilter: knock_rest
+  sentences:
+  - knock out the puck
+  note: The portafilter tapped on the knock box bar; the spent puck drops.
+- id: swirl
+  view: external
+  start_state:
+    device:
+      foam_ml: 50
+      milk_temp_c: 60
+    ledger:
+      jug:
+        contents:
+          milk: 150
+  sentences:
+  - swirl the jug
+  note: Two circles where the jug stands. The sleeve covers the close-up and the gaze stays ahead, so the external view opens the clip.
+- id: tap
+  view: external
+  start_state:
+    device:
+      foam_ml: 50
+      milk_temp_c: 60
+    ledger:
+      jug:
+        contents:
+          milk: 150
+  sentences:
+  - tap the jug on the counter
+  note: Two taps on the counter. The sleeve covers the close-up and the gaze stays ahead, so the external view opens the clip.
+- id: wipe
+  view: detail
+  start_state:
+    device:
+      wand_dirty: true
+  sentences:
+  - wipe the steam wand with the cloth
+  note: Three strokes of the cloth; the milk film goes.

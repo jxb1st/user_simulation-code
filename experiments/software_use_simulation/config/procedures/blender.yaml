@@ -1,0 +1,36 @@
+# Blender procedures (design 2026-11-23, Part 2): named lists of primitive / alias sentences of config/families/blender.yaml with
+# {param} substitution. A program step `{proc: <id>, args: {...}}` expands to these when the program is loaded; the user model never
+# says a procedure. words = the sentence the page prints; example_args = one value per param, used to parse every step at load.
+procedures:
+  - id: make_icing
+    params: {object: object}
+    words: "cut the icing out of the top of {object}"
+    example_args: {object: "the donut"}
+    steps: ["select {object}", "enter edit mode", "select the top half of {object}", "duplicate the selection", "separate the selection", "leave edit mode"]
+  - id: thicken_icing
+    params: {object: object, thickness: value}
+    words: "give {object} a thickness of {thickness}"
+    example_args: {object: "the icing", thickness: "0.05"}
+    steps: ["select {object}", "add a solidify modifier to {object}", "set the thickness of the solidify modifier to {thickness}", "set the offset of the solidify modifier to 1"]
+  - id: color_object
+    params: {object: object, color: color}
+    words: "give {object} a {color} material"
+    example_args: {object: "the donut", color: "brown"}
+    steps: ["select {object}", "add a new material to {object}", "set the base color of {object} to {color}"]
+  - id: drop_object
+    params: {object: object, height: amount, frame: frame}
+    words: "animate {object} falling from {height} up by frame {frame}"
+    example_args: {object: "the donut", height: "2 m", frame: "24"}
+    steps: ["switch to the animation workspace", "select {object}", "go to frame 1", "move {object} {height} along z", "insert a location keyframe for {object}",
+            "go to frame {frame}", "move {object} -{height} along z", "insert a location keyframe for {object}", "go to frame 1"]
+  - id: scatter
+    params: {surface: object, sprinkle: object, density: value}
+    words: "scatter {sprinkle} over {surface} with density {density}"
+    example_args: {surface: "the icing", sprinkle: "the sprinkle", density: "50"}
+    steps: ["select {surface}", "add a geometry nodes modifier to {surface}", "switch to the geometry nodes workspace",
+            "add a distribute points on faces node", "add an instance on points node", "add an object info node",
+            "connect the group input node to the distribute points on faces node",
+            "connect the distribute points on faces node to the instance on points node", "connect the object info node to the instance on points node",
+            "set the instance object to {sprinkle}", "set the density of the distribute points on faces node to {density}",
+            "add a join geometry node", "connect the instance on points node to the join geometry node", "connect the group input node to the join geometry node",
+            "connect the join geometry node to the group output node", "switch to the layout workspace"]

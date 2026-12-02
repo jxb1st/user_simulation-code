@@ -1,0 +1,9 @@
+# Demo profile: the presentation cut of one user-loop episode (external + first-person), preview quality at 15 fps (played at 1.5×).
+profile: demo
+engine: CYCLES
+width: 960
+height: 540
+samples: 32
+denoise: true
+max_bounces: 6
+fps: 15

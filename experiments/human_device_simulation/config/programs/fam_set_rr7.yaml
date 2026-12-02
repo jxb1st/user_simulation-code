@@ -1,0 +1,7 @@
+program_id: fam_set_rr7
+scene: induction_range
+seed: 37
+actions:
+  - set the knob controlling the rear-right zone to level 7
+  - wait 2 seconds
+  - set it to off

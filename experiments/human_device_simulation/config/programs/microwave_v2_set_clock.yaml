@@ -1,0 +1,17 @@
+# Task microwave_v2_set_clock: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: microwave_v2_set_clock
+scene: microwave_v2
+seed: 37
+goal: Set the clock to 6:30 with the Clock key, the dial and Select
+actions:
+- press the Clock key
+- turn the dial to 6:00
+- press the Select key
+- turn the dial to 6:30
+- press the Select key
+- wait 2 seconds
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: hours, words: "hours set to 6:00 in clock mode", when: once, all: [{node: device, attr: mode, is: "clock"}, {node: device, attr: display, is: "6:00"}]}
+- {id: clock, words: "clock set to 6:30, not running", all: [{node: device, attr: clock, is: "6:30"}, {node: device, attr: mode, is: null}, {node: device, attr: running, is: false}]}

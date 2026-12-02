@@ -1,0 +1,45 @@
+# One clip per primitive family (design Part 8), like the device simulation's primitive_clips.yaml: the file to start from, the
+# sentences run before the clip (not shown), the sentence the clip shows, and the ticks held after it ends. names binds the roles.
+names: {donut: Torus.001, icing: Torus.002, sprinkle: sprinkle}
+defaults: {tail: 1}
+clips:
+  - {id: look_at, file: donut_materials_start.blend, sentence: "look at the icing"}
+  - {id: wait, file: donut_materials_start.blend, sentence: "wait 3 seconds", tail: 0}
+  - {id: read, file: donut_materials_start.blend, before: ["select the icing"], sentence: "read the thickness of the solidify modifier"}
+  - {id: switch_workspace, file: donut_materials_start.blend, sentence: "switch to the shading workspace", tail: 2}
+  - {id: set_shading, file: donut_fall_start.blend, sentence: "set the viewport shading to material preview", tail: 3}
+  - {id: orbit_view, file: donut_materials_start.blend, sentence: "orbit the view 30 degrees to the left"}
+  - {id: zoom_view, file: donut_materials_start.blend, sentence: "zoom in twice"}
+  - {id: frame_view, file: donut_materials_start.blend, sentence: "frame the donut"}
+  - {id: select, file: donut_materials_start.blend, sentence: "select the icing"}
+  - {id: deselect, file: donut_materials_start.blend, before: ["select everything"], sentence: "deselect everything"}
+  - {id: set_mode, file: donut_materials_start.blend, before: ["select the donut"], sentence: "enter edit mode"}
+  - {id: select_half, file: donut_materials_start.blend, before: ["select the donut", "enter edit mode", "deselect everything"], sentence: "select the top half of the donut"}
+  - {id: add_primitive, file: donut_base_start.blend, sentence: "add a torus with the minor radius set to 0.4"}
+  - {id: delete, file: donut_materials_start.blend, before: ["select the icing"], sentence: "delete the selection"}
+  - {id: move, file: donut_materials_start.blend, sentence: "move the donut 1 m along z"}
+  - {id: rotate, file: donut_materials_start.blend, sentence: "rotate the icing 45 degrees around z"}
+  - {id: scale, file: donut_materials_start.blend, sentence: "scale the donut by 1.5"}
+  - {id: extrude, file: donut_materials_start.blend, before: ["select the donut", "enter edit mode", "deselect everything", "select the top half of the donut"], sentence: "extrude 0.2 m along z"}
+  - {id: duplicate, file: donut_materials_start.blend, sentence: "duplicate the donut"}
+  - {id: separate, file: donut_materials_start.blend, before: ["select the donut", "enter edit mode", "deselect everything", "select the top half of the donut"], sentence: "separate the selection"}
+  - {id: shade, file: donut_materials_start.blend, sentence: "shade the donut smooth"}
+  - {id: proportional, file: donut_materials_start.blend, before: ["select the donut", "enter edit mode"], sentence: "turn proportional editing on with size 0.5 m"}
+  - {id: add_modifier, file: donut_materials_start.blend, sentence: "add a subdivision surface modifier to the donut"}
+  - {id: set_modifier, file: donut_materials_start.blend, before: ["select the icing"], sentence: "set the thickness of the solidify modifier to 0.1"}
+  - {id: apply_modifier, file: donut_materials_start.blend, before: ["select the icing"], sentence: "apply the solidify modifier"}
+  - {id: move_modifier, file: donut_materials_start.blend, before: ["select the icing", "add a subdivision surface modifier to the icing"], sentence: "move the subdivision surface modifier up"}
+  - {id: sculpt, file: donut_materials_start.blend, before: ["select the icing"], sentence: "sculpt the icing with the inflate brush twice"}
+  - {id: new_material, file: donut_materials_start.blend, sentence: "add a material named frosting to the icing"}
+  - {id: set_color, file: donut_fall_start.blend, before: ["set the viewport shading to material preview"], sentence: "set the base color of the icing to pink", tail: 2}
+  - {id: rename, file: donut_materials_start.blend, sentence: "rename torus.001 to donut"}
+  - {id: go_to_frame, file: donut_fall_start.blend, sentence: "go to frame 24"}
+  - {id: keyframe, file: donut_fall_start.blend, before: ["select the donut"], sentence: "insert a location keyframe for the donut"}
+  - {id: set_end_frame, file: donut_fall_start.blend, sentence: "set the end frame to 60"}
+  - {id: playback, file: donut_sprinkles_start.blend, sentence: "play the animation", tail: 4}
+  - {id: add_node, file: donut_sprinkles_start.blend, before: ["select the icing", "add a geometry nodes modifier to the icing", "switch to the geometry nodes workspace"], sentence: "add a distribute points on faces node"}
+  - {id: connect_nodes, file: donut_sprinkles_start.blend, before: ["select the icing", "add a geometry nodes modifier to the icing", "switch to the geometry nodes workspace", "add a distribute points on faces node", "add an instance on points node"], sentence: "connect the distribute points on faces node to the instance on points node"}
+  - {id: set_node, file: donut_sprinkles_start.blend, before: ["select the icing", "add a geometry nodes modifier to the icing", "switch to the geometry nodes workspace", "add a distribute points on faces node"], sentence: "set the density of the distribute points on faces node to 50"}
+  - {id: set_instance, file: donut_sprinkles_start.blend, before: ["add a sphere", "rename the sphere to sprinkle", "select the icing", "add a geometry nodes modifier to the icing", "switch to the geometry nodes workspace", "add an object info node"], sentence: "set the instance object to the sprinkle"}
+  - {id: set_property, file: donut_base_start.blend, before: ["add a torus"], sentence: "set the major segments of the torus to 48"}
+  - {id: undo, file: donut_materials_start.blend, before: ["select the donut", "shade the donut smooth"], sentence: "undo"}

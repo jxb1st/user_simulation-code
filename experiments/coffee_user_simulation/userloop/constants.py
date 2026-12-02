@@ -1,0 +1,33 @@
+"""The loop's numbers, verbatim from the design (IVG CookSim constants where they apply)."""
+TICK_S = 1.2                    # one simulation tick (IVG: TICK_SECONDS)
+POLL = 2                        # the assistant is polled, and an idle user turn runs, every POLL ticks
+WINDOW = 8                      # frames per assistant call (one per tick, oldest first)
+FBUF = 12                       # frames kept in the ring buffer
+LATENCY_TICKS = 2               # a reply issued at tick t arrives at t + LATENCY_TICKS (the main-results setting)
+LATENCY_MAX_TICKS = 30          # cap for the `measured` latency mode
+IDLE_TURNS = 40                 # consecutive user turns without an action → abort cook_idle
+IDLE_TAIL = 30                  # idle ticks after the queue ran out → timeout
+TAKEOVER_GAP = 10               # ticks after a release before the next event may fire
+WALL_BUDGET_S = 6600            # 110 min: leaves the final bake room inside a 2 h job (2026-11-17: 7200 = the job limit, the expert's final bake was killed)
+HISTORY_CHARS = 2400            # the assistant sees the last 2400 characters of the public history
+TAIL_TICKS = 12                 # the prefix sequence's planned tail idle (ticks): idle ticks inside it need no re-bake
+FPS = 30
+FRAMES_PER_TICK = 36            # round(TICK_S * FPS)
+PANE_W, PANE_H, PAD, CAPTION_H = 520, 292, 2, 26
+COMPOSITE = (2 * PANE_W + PAD, PANE_H + CAPTION_H)      # (1042, 318)
+JPEG_QUALITY = 85
+ALLOWANCE_TICKS = 20
+USER_MODEL = "gemini-3.8-flash"
+USER_TEMPERATURE = 0.2
+USER_MAX_TOKENS = 1400
+USER_THINKING_BUDGET = 512
+ASSISTANT_MODEL = "gemini-3.8-flash"
+ASSISTANT_MAX_TOKENS = 6000
+ASSISTANT_THINKING_LEVEL = "low"
+PRESENT_TICK_S = 0.8
+PRESENT_FPS = 25
+PRESENT_SIZE = (1920, 790)
+PRESENT_PANE = (960, 640)
+MOVES = ("ask_why", "question_correctness", "ask_for_more_guidance", "ask_for_less_interruption", "accept", "reject", "answer")
+FLAGS = ("repeat_step", "forget_next_step", "omit_subgoal", "wrong_order", "mis_prep", "add_foreign", "serve_raw", "leave_unattended")
+ATTENTION_ERRORS = ("leave_unattended", "forget_next_step", "repeat_step")

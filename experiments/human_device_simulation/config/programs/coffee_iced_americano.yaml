@@ -1,0 +1,58 @@
+# Coffee corpus v2 row 8 (drink, R = rendered): `iced_americano` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_iced_americano
+scene: coffee_machine
+seed: 37
+goal: 'Make an iced americano in the glass: ice, a double shot, 100 mL of water'
+corpus:
+  row: 8
+  tier: drink
+  rendered: true
+actions:
+- move the portafilter in the grinder cradle
+- grind
+- wait until the grinder stops
+- move the portafilter back where it was
+- break up the grounds
+- tamp firmly
+- lock the portafilter in the group head
+- move the glass cup under the group head
+- press the 2 CUP key
+- move the glass on the top deck
+- add 3 scoops of ice into the glass
+- wait until the shot stops
+- pour the espresso from the glass cup into the glass
+- pour 100 mL of water from the water pitcher into the glass
+- move the glass back where it was
+subgoals:
+- id: ice
+  words: ice in the glass
+  when: once
+  all:
+  - node: glass
+    attr: ice_scoops
+    min: 2.5
+  - node: glass
+    attr: ice_scoops
+    max: 3.5
+- id: espresso
+  words: the espresso in the glass
+  when: once
+  all:
+  - node: glass
+    attr: espresso_ml
+    min: 59.5
+  - node: glass
+    attr: espresso_ml
+    max: 60.5
+- id: water
+  words: 100 mL of water in the glass
+  when: end
+  all:
+  - node: glass
+    attr: water_ml
+    min: 99.5
+  - node: glass
+    attr: water_ml
+    max: 100.5

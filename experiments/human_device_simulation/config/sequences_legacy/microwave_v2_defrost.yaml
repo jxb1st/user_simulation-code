@@ -1,0 +1,66 @@
+# Task C — power defrost with microwave_v2: open the door, put the bowl (frozen food) on the turntable, close, press
+# Power Defrost (top-left region of the key grid), set the weight with the dial, press +30s/Start, let the longer cycle run,
+# open and take the bowl out. Keys: Power Defrost + Start (contact_dynamics); dial and door assisted_grasp.
+# Hands: LEFT = door and bowl; RIGHT = panel.
+sequence_id: microwave_v2_defrost
+seed: 37
+scene: microwave_v2
+device: microwave_v2
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,      duration_s: 1.0}
+  - {id: look_door,      action: look_at,   target: door_handle, duration_s: 0.6, overlap: true}
+  - {id: reach_handle,   action: reach,     hand: left, target: door_handle, grip: handle_wrap, duration_s: 1.8, standoff_m: 0.06}
+  - {id: grasp_handle,   action: pregrasp,  hand: left, target: door_handle, grip: handle_wrap, duration_s: 0.6, standoff_m: 0.0}
+  - {id: open_door,      action: pull,      hand: left, part: door, anchor: door_handle, grip: handle_wrap, to: -1.25, duration_s: 2.2,
+     mechanism: assisted_grasp}
+  - {id: release_door,   action: release,   hand: left, target: door_handle, standoff_m: 0.06, duration_s: 0.6}
+  - {id: left_back_1,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: look_bowl,      action: look_at,   target: prop_home.bowl, duration_s: 0.6, overlap: true}
+  - {id: place_bowl,     action: pick_place, hand: left, prop: bowl, grasp: side_wrap_left, place: cavity_place_right, lift_m: 0.14,
+     duration_s: 6.0, mechanism: assisted_grasp}
+  - {id: left_back_2,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: look_door_2,    action: look_at,   target: door_handle, duration_s: 0.6, overlap: true}
+  - {id: reach_handle_2, action: reach,     hand: left, target: door_handle, grip: handle_wrap, duration_s: 1.8, standoff_m: 0.04}
+  - {id: grasp_handle_2, action: pregrasp,  hand: left, target: door_handle, grip: handle_wrap, duration_s: 0.6, standoff_m: 0.0}
+  - {id: close_door,     action: push,      hand: left, part: door, anchor: door_handle, grip: handle_wrap, to: 0.0, duration_s: 2.0,
+     mechanism: assisted_grasp}
+  - {id: release_door_2, action: release,   hand: left, target: door_handle, standoff_m: 0.06, duration_s: 0.5}
+  - {id: left_back_3,    action: retreat,   hand: left, duration_s: 1.2}
+  # Power Defrost
+  - {id: look_defrost,   action: look_at,   target: key_power_defrost_face, duration_s: 0.6, overlap: true}
+  - {id: reach_defrost,  action: reach,     hand: right, target: key_power_defrost_face, grip: index_point, duration_s: 1.4, standoff_m: 0.05}
+  - {id: align_defrost,  action: pregrasp,  hand: right, target: key_power_defrost_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_defrost,  action: press,     hand: right, target: key_power_defrost_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_power_defrost, display: "dEF"}
+  - {id: release_defrost, action: release,  hand: right, target: key_power_defrost_face, standoff_m: 0.05, duration_s: 0.5}
+  # weight: turn the dial
+  - {id: look_dial,      action: look_at,   target: dial_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_dial,     action: reach,     hand: right, target: dial_grip, grip: pinch, duration_s: 1.2, standoff_m: 0.05}
+  - {id: pinch_dial,     action: pregrasp,  hand: right, target: dial_grip, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: turn_dial,      action: rotate,    hand: right, part: dial, anchor: dial_grip, grip: pinch, to: 0.9, duration_s: 1.0,
+     mechanism: assisted_grasp, display: ["100", "200", "300", "400", "500"]}
+  - {id: release_dial,   action: release,   hand: right, target: dial_grip, standoff_m: 0.05, duration_s: 0.5}
+  # start
+  - {id: look_start,     action: look_at,   target: key_start_30s_face, duration_s: 0.5, overlap: true}
+  - {id: reach_start,    action: reach,     hand: right, target: key_start_30s_face, grip: index_point, duration_s: 1.2, standoff_m: 0.05}
+  - {id: align_start,    action: pregrasp,  hand: right, target: key_start_30s_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_start,    action: press,     hand: right, target: key_start_30s_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_start_30s, display: {"countdown": "12:30"}}
+  - {id: release_start,  action: release,   hand: right, target: key_start_30s_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,   action: retreat,   hand: right, duration_s: 1.4}
+  - {id: defrost,        action: idle,      duration_s: 8.0, effects: [display, interior_light, turntable], look: cavity_place}
+  # the cycle has ended: take the bowl out
+  - {id: look_door_3,    action: look_at,   target: door_handle, duration_s: 0.6, overlap: true, display: "End"}
+  - {id: reach_handle_3, action: reach,     hand: left, target: door_handle, grip: handle_wrap, duration_s: 1.8, standoff_m: 0.04}
+  - {id: grasp_handle_3, action: pregrasp,  hand: left, target: door_handle, grip: handle_wrap, duration_s: 0.6, standoff_m: 0.0}
+  - {id: reopen_door,    action: pull,      hand: left, part: door, anchor: door_handle, grip: handle_wrap, to: -1.25, duration_s: 2.2,
+     mechanism: assisted_grasp}
+  - {id: release_door_3, action: release,   hand: left, target: door_handle, standoff_m: 0.06, duration_s: 0.6}
+  - {id: left_back_4,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: look_cavity,    action: look_at,   target: cavity_place, duration_s: 0.6, overlap: true}
+  - {id: take_bowl,      action: pick_place, hand: left, prop: bowl, grasp: side_wrap_right, place: prop_home.bowl, lift_m: 0.14,
+     duration_s: 6.0, mechanism: assisted_grasp}
+  - {id: left_back_5,    action: retreat,   hand: left, duration_s: 1.4}
+  - {id: end,            action: idle,      duration_s: 1.5, display: "18:00"}

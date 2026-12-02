@@ -1,0 +1,9 @@
+# Plan 2 Task 4 check program: the hopper and its lift-off lid are props now (generic move family; the coffee fam_* arrive in Tasks 6–9).
+# Check frames: the hopper carried off the grinder (detail 0.5, external 1.0) and the whole re-spaced station at the settle step.
+program_id: check_hopper
+scene: coffee_machine
+seed: 37
+actions:
+  - move the hopper lid onto the scale
+  - move the hopper onto the top deck
+  - move the hopper back where it was

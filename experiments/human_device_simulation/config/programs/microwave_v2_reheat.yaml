@@ -1,0 +1,22 @@
+# Task microwave_v2_reheat: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: microwave_v2_reheat
+scene: microwave_v2
+seed: 37
+goal: Reheat a mug with two +30 s presses, then take it out
+actions:
+- open the microwave door
+- move the mug into the microwave
+- close the microwave door
+- press the Start key twice
+- wait 4 seconds
+- press the Stop key
+- open the microwave door
+- move the mug back where it was
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+# This demo stops the cycle after 4 s: the sub-goals say "running" and "stopped", never "cooked".
+subgoals:
+- {id: loaded, words: "mug inside, door closed", when: once, all: [{edge: at, from: mug, to: cavity_place}, {node: door, attr: open, max: 0.05}]}
+- {id: started, words: "cycle running with 1:00 from two +30 s presses", when: once, all: [{node: device, attr: running, is: true}, {node: device, attr: remaining_s, min: 55}]}
+- {id: stopped, words: cycle stopped and cleared, all: [{node: device, attr: running, is: false}, {node: device, attr: mode, is: null}]}
+- {id: unloaded, words: mug back on the counter, all: [{edge: at, from: mug, to: home}]}

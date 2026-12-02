@@ -1,0 +1,23 @@
+# Representative 12 s interaction (M2 gate): approach the START key, press it through MuJoCo contact dynamics,
+# release, retreat, and watch an illustrative cycle. One hand (right), sequential steps; look_at runs alongside.
+sequence_id: microwave_press
+seed: 37
+scene: microwave                       # config/scenes/microwave.yaml → outputs/.../scenes/kitchen_microwave/
+device: microwave
+control_hz: 100
+settle_s: 0.15                         # short settling interval appended inside reach/align before the next step
+steps:
+  - {id: settle,   action: idle,     duration_s: 1.2}
+  - {id: look,     action: look_at,  target: start_button_face, duration_s: 0.6, overlap: true}
+  - {id: reach,    action: reach,    hand: right, target: start_button_face, grip: index_point, duration_s: 2.0,
+     standoff_m: 0.06, mechanism: kinematic}
+  - {id: align,    action: pregrasp, hand: right, target: start_button_face, grip: index_point, duration_s: 0.6,
+     standoff_m: 0.012, mechanism: kinematic}
+  # depth stays below the key's 3 mm travel (measured 2026-10-05: a 4 mm depth drove the key 5 mm through its soft
+  # limit and the fingertip 6 mm into the key); the measured key motion, not this number, is what gets rendered
+  - {id: press,    action: press,    hand: right, target: start_button_face, depth_m: 0.0025, duration_s: 0.45,
+     hold_s: 0.35, mechanism: contact_dynamics, device_part: start_button}
+  - {id: release,  action: release,  hand: right, target: start_button_face, standoff_m: 0.05, duration_s: 0.5,
+     mechanism: kinematic}
+  - {id: retreat,  action: retreat,  hand: right, grip: relaxed, duration_s: 1.6, mechanism: kinematic}
+  - {id: watch,    action: idle,     duration_s: 4.0, effects: [interior_light, turntable], look: door_handle}

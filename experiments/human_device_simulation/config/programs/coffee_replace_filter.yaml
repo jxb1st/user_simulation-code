@@ -1,0 +1,39 @@
+# Coffee corpus v2 row 29 (maintenance, C = CPU only): `replace_filter` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_replace_filter
+scene: coffee_machine
+seed: 37
+goal: Replace the old water filter cartridge
+corpus:
+  row: 29
+  tier: maintenance
+  rendered: false
+start_state:
+  device:
+    filter_age: 60
+actions:
+- proc: empty_tank
+- look at the old filter cartridge
+- look at the new filter cartridge
+- proc: replace_filter
+- proc: refill_tank
+  args:
+    qty: up to 1500 mL
+subgoals:
+- id: replaced
+  words: filter age 0, the new cartridge in, tank in, the old cartridge in the sink
+  when: end
+  all:
+  - node: device
+    attr: filter_age
+    is: 0
+  - node: water_tank
+    attr: cartridge
+    is: new
+  - node: water_tank
+    attr: open
+    max: 0
+  - edge: at
+    from: filter_cartridge
+    to: sink_in

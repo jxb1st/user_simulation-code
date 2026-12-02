@@ -1,0 +1,40 @@
+# Coffee corpus v2 row 32 (maintenance, R = rendered): `descale` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_descale
+scene: coffee_machine
+seed: 37
+goal: Descale the machine
+corpus:
+  row: 32
+  tier: maintenance
+  rendered: true
+start_state:
+  device:
+    descale_light: true
+  ledger:
+    water_tank:
+      contents:
+        water: 500
+actions:
+- check the descaler
+- proc: descale
+subgoals:
+- id: descaler
+  words: descaler in the tank
+  when: once
+  all:
+  - edge: contains
+    from: water_tank
+    to: descaler
+    min: 1
+- id: descaled
+  words: DESCALE light off, tank in
+  when: end
+  all:
+  - node: device
+    attr: descale_light
+    is: false
+  - node: water_tank
+    attr: open
+    max: 0

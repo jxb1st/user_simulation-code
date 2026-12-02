@@ -1,0 +1,12 @@
+# Requests the environment must refuse with a reason rather than execute: ambiguity, unsupported values, missing capabilities.
+program_id: fam_rejections
+scene: induction_range
+seed: 37
+actions:
+  - set the left knob to level 5
+  - set the front-left zone to level 5.3
+  - open the oven door to 60%
+  - pour 2/5 cup of water from the kettle in my hand into the pot on the front-right zone
+  - move the stockpot onto the front-right zone
+  - go to the drawer
+  - set the oven to 400 °F

@@ -1,0 +1,39 @@
+# Coffee corpus v2 row 16 (preparation, C = CPU only): `grind_dial_dose` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_grind_dial_dose
+scene: coffee_machine
+seed: 37
+goal: Set the dose to 16 g and the grind size to 6, then grind into the portafilter
+corpus:
+  row: 16
+  tier: preparation
+  rendered: false
+actions:
+- set the dose to 16 g
+- set the grind size to 6
+- move the portafilter in the grinder cradle
+- run the grinder
+- wait until the grinder stops
+- move the portafilter back where it was
+subgoals:
+- id: dialled
+  words: dose dial at 16 g, grind size 6
+  when: once
+  all:
+  - node: device
+    attr: dose_g
+    is: 16
+  - node: device
+    attr: grind_size
+    is: 6
+- id: ground
+  words: 16 g of grounds in the portafilter
+  when: end
+  all:
+  - node: portafilter
+    attr: grounds_g
+    min: 15.5
+  - node: portafilter
+    attr: grounds_g
+    max: 16.5

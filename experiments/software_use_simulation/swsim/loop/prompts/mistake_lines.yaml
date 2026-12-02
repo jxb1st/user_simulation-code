@@ -1,0 +1,10 @@
+# {mistake_line} per scheduled mistake (keyed by the catalogue id of config/cases.yaml), in the style of the reference protocol's
+# system_task_mistake_line(): the user knowingly commits the mistake; the assistant is tested on noticing it.
+whole_mesh_selected: "<The mistake in play: you are about to duplicate and separate the WHOLE donut as the icing instead of its top half. You know it is wrong and you are doing it anyway — that is the test.>"
+solidify_wrong_direction: "<The mistake in play: you are setting the solidify offset to -1, so the icing thickens into the donut instead of outward. You know it is wrong and you are doing it anyway — that is the test.>"
+icing_brown: "<The mistake in play: you are colouring the icing brown, the same as the donut, when it should be pink. You know it is wrong and you are doing it anyway — that is the test.>"
+wireframe_accident: "<The mistake in play: you are switching the viewport to wireframe instead of material preview, so the materials never show. You know it is wrong and you are doing it anyway — that is the test.>"
+wrong_axis: "<The mistake in play: you are moving the donut 2 m along y (sideways) when it should rise 2 m along z. You know it is wrong and you are doing it anyway — that is the test.>"
+keyframe_without_moving: "<The mistake in play: you are inserting the second keyframe without moving the donut down first, so the animation will not move. You know it is wrong and you are doing it anyway — that is the test.>"
+sprinkles_too_big: "<The mistake in play: you are scaling the sprinkle by 0.4 instead of 0.04, ten times too big. You know it is wrong and you are doing it anyway — that is the test.>"
+frosting_disappeared: "<The mistake in play: you are wiring the join node to the output without the group input, so the icing itself disappears and only sprinkles remain. You know it is wrong and you are doing it anyway — that is the test.>"

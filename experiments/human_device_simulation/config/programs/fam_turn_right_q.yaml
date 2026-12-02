@@ -1,0 +1,7 @@
+program_id: fam_turn_right_q
+scene: induction_range
+seed: 37
+actions:
+  - turn the rightmost knob a quarter turn clockwise
+  - wait 2 seconds
+  - turn the rightmost knob to off

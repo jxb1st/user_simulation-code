@@ -1,0 +1,164 @@
+# The human asset's action space (user, 2026-11-03): the actions the executor can perform with the body, independent of any device —
+# the step actions device_video/motion.py compiles (one `act_<id>` each) into 100 Hz IK targets. A device's sentence-level primitives
+# (config/families/*.yaml, the generic families of semantic/families.py) expand into these. Shown as the Human section of the
+# Action space page (device_video/human_space.py): the facts, one row per primitive, one clip per primitive cut from a published run.
+# meaning = precondition → effect. mechanism: kinematic (the body follows its own track) · assisted_grasp (the part or prop follows the
+# hand) · contact_dynamics (MuJoCo drives the device part under the fingertip). view = the camera that shows the primitive best.
+asset:
+  hands: 2
+  bones: 163
+  height_m: 1.77
+  grips: 11
+  grasps: 12
+  facts:
+    - "2 hands, 163 bones, 1.77 m (MakeHuman CC0 + MPFB; blender/build_human.py)"
+    - "each arm a 4-bone IK chain with an elbow pole; the head tracks a look target"
+    - "11 grips (hand shapes: pinch, pinch_side, index_point, handle_wrap, bar_hook, knob_grip, open_palm, …) and 12 prop grasps (handle, rim, body, side, top, collar, …)"
+    - "reach: a target at most 0.93 × arm length from the shoulder after the torso lean (pitch ≤ 0.45 rad, knee drop ≤ 0.13 m, shift ≤ 0.12 m); beyond that the step is refused (OutOfReach)"
+    - "feet fixed: no locomotion"
+    - "the executor picks the hand (the nearest free one unless the sentence names it), the stand-offs, the press depth and the re-grips"
+primitives:
+  - id: look_at
+    group: gaze
+    mechanism: kinematic
+    view: external
+    args:
+      - target: "an anchor in the scene: a key face, a handle, a prop's place"
+      - duration_s: "0.6 s by default"
+      - overlap: "true: runs under the next step"
+    meaning: "— → the head and gaze turn to the target; nothing else moves"
+  - id: reach
+    group: arm
+    mechanism: kinematic
+    view: external
+    args:
+      - hand: "left | right"
+      - target: "an anchor: a key face, a handle, a knob grip, a prop's grasp pose"
+      - grip: "the hand shape on arrival (index_point for a key, handle_wrap for a door, pinch_side for a dial, …)"
+      - standoff_m: "how far in front of the target the hand stops, 0.05 m by default"
+    meaning: "the target within reach after the torso lean → the hand travels to standoff_m in front of the target, already shaped by the grip; the torso leans and the knees give as needed"
+  - id: pregrasp
+    group: arm
+    mechanism: kinematic
+    view: detail
+    args:
+      - hand: "left | right"
+      - target: "the anchor the hand is raised at"
+      - grip: "the hand shape"
+      - standoff_m: "the contact stand-off: 0.012 m for a key, 0.02–0.05 m for a handle"
+    meaning: "the hand raised near the target → the hand aligns at the contact stand-off with the fingers in the grip"
+  - id: press
+    group: key
+    mechanism: contact_dynamics
+    view: detail
+    args:
+      - hand: "left | right"
+      - target: "a key face"
+      - depth_m: "how far the fingertip goes into the key face (a membrane key: its travel, 1.1 mm; a touch key: 0)"
+      - hold_s: "how long it stays down, 0.3 s by default"
+    meaning: "the fingertip aligned at the key face → pushes depth_m into it and holds hold_s; a membrane key runs in MuJoCo and the device consumes the measured activation; a touch key is a kinematic touch on the glass"
+  - id: release
+    group: arm
+    mechanism: kinematic
+    view: detail
+    args:
+      - hand: "left | right"
+      - target: "the anchor the hand is on"
+      - standoff_m: "how far the hand backs off, 0.05 m by default"
+    meaning: "the hand on the target → the fingers open and the hand backs off standoff_m"
+  - id: retreat
+    group: arm
+    mechanism: kinematic
+    view: external
+    args:
+      - hand: "left | right"
+      - duration_s: "about 1.4 s"
+    meaning: "— → the hand returns to its rest pose beside the body and the torso straightens"
+  - id: pull
+    group: part
+    mechanism: assisted_grasp
+    view: external
+    args:
+      - hand: "left | right"
+      - part: "a hinged or sliding part: a door, a drawer, a tray, a rack"
+      - anchor: "where the hand holds it: the handle"
+      - grip: "handle_wrap | bar_hook | bar_grip"
+      - to: "the joint value to reach: rad for a hinge, m for a slide"
+    meaning: "the hand holding the part's anchor → the part's joint follows a smooth track to `to` while the hand stays on the anchor: the door swings open, the drawer slides out"
+  - id: push
+    group: part
+    mechanism: assisted_grasp
+    view: external
+    args:
+      - hand: "left | right"
+      - part: "a hinged or sliding part"
+      - anchor: "where the hand holds it"
+      - grip: "handle_wrap | bar_hook | open_palm"
+      - to: "the joint value to reach, usually 0 (closed)"
+    meaning: "the hand holding the part's anchor → the part's joint follows a smooth track to `to`: the door swings shut, the tray slides in"
+  - id: rotate
+    group: part
+    mechanism: assisted_grasp
+    view: detail
+    args:
+      - hand: "left | right"
+      - part: "a knob or dial"
+      - anchor: "its grip point"
+      - grip: "pinch_side | knob_grip"
+      - to: "the angle to reach, rad"
+    meaning: "the hand pinching the knob → the knob turns to `to`; a turn of more than 75° is split into rotate steps with a re-grip between them"
+  - id: pick_place
+    group: prop
+    mechanism: assisted_grasp
+    view: external
+    args:
+      - hand: "left | right"
+      - prop: "an object: a bowl, a jug, the portafilter, the kettle"
+      - grasp: "one of the prop's grasps: handle, rim, body, side, top, collar, …"
+      - place: "where it goes: a place on the device, the counter, its own home"
+      - lift_m: "how high it is carried, 0.10–0.14 m"
+      - twist_rad: "a turn as it seats (0.8 rad locks the portafilter in; −0.8 unlocks it)"
+    meaning: "the prop within reach and the hand free → the hand grasps it, lifts it lift_m, carries it (sideways in front of the device when the place is inside it) and sets it down at the place; the prop follows the hand"
+  - id: pour
+    group: prop
+    mechanism: assisted_grasp
+    view: detail
+    args:
+      - hand: "left | right"
+      - prop: "the container in the hand: a jug, a cup, a scoop, the water pitcher"
+      - grasp: "its grasp: handle, rim, body"
+      - over: "the destination's anchor"
+      - amount: "what leaves the container, with its unit (g, mL, scoops) and substance"
+      - pour_s: "how long the stream runs"
+    meaning: "a container the hand can grasp and a destination with a rim → the hand lifts it, holds its lip over the destination, tilts it 70° for pour_s while the stream shows, tilts it back and sets it down where it was; the contents ledger moves the amount"
+  - id: use_tool
+    group: prop
+    mechanism: assisted_grasp
+    view: detail
+    args:
+      - hand: "left | right"
+      - prop: "the tool: the tamper, the WDT tool, the brush, the cloth"
+      - grasp: "its grasp"
+      - anchor: "where the tool works: the basket, the group head, the steam wand"
+      - motion: "stir (radius_m, turns) · press_down (depth_m, hold_s) · stroke (axis, length_m, strokes)"
+      - motion_s: "how long the motion runs"
+    meaning: "the tool and the anchor within reach → the hand picks the tool, carries its working point over the anchor, runs the motion for motion_s, carries it back and sets it down where it was"
+  - id: handle_prop
+    group: prop
+    mechanism: assisted_grasp
+    view: detail
+    args:
+      - hand: "left | right"
+      - prop: "the prop: the portafilter, the milk jug"
+      - grasp: "its grasp"
+      - motion: "tap (lift_m, taps) · swirl (radius_m, turns)"
+      - motion_s: "how long the motion runs"
+    meaning: "the prop within reach → the hand picks it where it stands, runs the motion in place for motion_s and sets it down in the same pose: knocks the puck out, swirls the milk"
+  - id: idle
+    group: time
+    mechanism: kinematic
+    view: external
+    args:
+      - duration_s: "how long"
+      - look: "an anchor the gaze holds on, optional"
+    meaning: "— → time passes; running effects, timers and displays advance; the body holds its pose"

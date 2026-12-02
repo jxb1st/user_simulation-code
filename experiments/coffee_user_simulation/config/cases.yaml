@@ -1,0 +1,22 @@
+# One case = a task program, a start state (the program's) and a hidden schedule of execution errors (design §Scheduled events, R1–R2).
+# `after`: the command that must have completed; `drop`: the next queued command the block replaces; `block`: the sentences the harness
+# forces (precursor(s) + the committing sentence `commit`); `guard`: a scene-graph atom (semantic/subgoals.py syntax) that must hold;
+# `text`: belief | attention (which [SYSTEM TASK] block the user receives).
+latte_v1:
+  program: config/programs/coffee_latte.yaml        # relative to experiments/human_device_simulation
+  allowance_ticks: 20
+  events:
+    - err: omit_subgoal
+      after: "distribute the grounds"
+      drop: "tamp the grounds firmly"
+      block: ["wait 8 seconds", "lock the portafilter into the group head"]
+      commit: "lock the portafilter into the group head"
+      guard: {node: portafilter, attr: grounds_g, min: 1}
+      text: belief
+    - err: mis_prep
+      after: "turn the steam dial to steam"
+      drop: "wait until the milk is velvety"
+      block: ["wait until the milk is velvety", "wait until the milk is thick foam"]
+      commit: "wait until the milk is thick foam"
+      guard: {edge: contains, from: jug, to: milk, min: 100}
+      text: belief

@@ -1,0 +1,45 @@
+# DigitalCoach task 0201 "Make a Base Donut Mesh with Icing in Blender" (4 coached sessions). Every step is a sentence of
+# config/families/blender.yaml or a `proc:` of config/procedures/blender.yaml. Sub-goals are conditions on the scene graph
+# (blender/state.py): node = a Blender object name (roles via `names`), attr = a dotted path, is / not / min / max.
+program_id: blender_donut_base
+software: blender
+goal: "Build a donut with icing from an empty file: a torus, subdivided and shaded smooth, its top half cut out as a separate icing with thickness, and the icing sculpted into drips."
+task_source: {dataset: DigitalCoach, task: "0201", sessions: 4}
+initial_file: donut_base_start.blend
+names: {donut: donut, icing: icing}
+actions:
+- add a torus with the minor radius set to 0.4
+- set the major segments of the torus to 48
+- set the minor segments of the torus to 24
+- rename the torus to donut
+- add a subdivision surface modifier to the donut
+- shade the donut smooth
+- proc: make_icing
+  args: {object: the donut}
+- rename donut.001 to icing
+- proc: thicken_icing
+  args: {object: the icing, thickness: "0.05"}
+- enter sculpt mode
+- sculpt the icing with the inflate brush
+- sculpt the icing with the grab brush twice
+- leave sculpt mode
+subgoals:
+- id: torus
+  words: "a torus named donut with 48 × 24 segments"
+  when: once
+  all: [{node: donut, attr: verts, min: 1100}]
+- id: subdivided
+  words: "a subdivision surface modifier on the donut"
+  all: [{node: donut, attr: modifiers.subsurf.levels, min: 1}]
+- id: smooth
+  words: "the donut shaded smooth"
+  all: [{node: donut, attr: smooth, is: true}]
+- id: icing
+  words: "an icing object cut from the top of the donut"
+  all: [{node: icing, attr: type, is: MESH}, {node: icing, attr: verts, min: 200}]
+- id: thick
+  words: "the icing has thickness (solidify ≥ 0.02)"
+  all: [{node: icing, attr: modifiers.solidify.thickness, min: 0.02}]
+- id: sculpted
+  words: "at least one sculpt stroke on the icing"
+  all: [{node: blender, attr: sculpt_strokes, min: 1}]

@@ -1,0 +1,29 @@
+# Coffee corpus v2 row 27 (maintenance, C = CPU only): `empty_knock_box` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_empty_knock_box
+scene: coffee_machine
+seed: 37
+goal: Empty the knock box into the sink
+corpus:
+  row: 27
+  tier: maintenance
+  rendered: false
+start_state:
+  ledger:
+    knock_box:
+      contents:
+        puck: 3
+actions:
+- empty the knock box into the sink
+subgoals:
+- id: empty
+  words: knock box empty, home
+  when: end
+  all:
+  - node: device
+    attr: knock_box_pucks
+    max: 0
+  - edge: at
+    from: knock_box
+    to: home

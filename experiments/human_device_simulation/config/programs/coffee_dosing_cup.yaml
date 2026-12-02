@@ -1,0 +1,49 @@
+# Coffee corpus v2 row 17 (preparation, C = CPU only): `dosing_cup` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_dosing_cup
+scene: coffee_machine
+seed: 37
+goal: Grind 15 g into the dosing cup, weigh it and dose the portafilter from it
+corpus:
+  row: 17
+  tier: preparation
+  rendered: false
+actions:
+- move the dosing cup in the grinder cradle
+- grind 15 g
+- move the dosing cup on the scale
+- read the scale
+- dose the portafilter from the dosing cup
+- move the dosing cup back where it was
+subgoals:
+- id: ground
+  words: 15 g of grounds in the dosing cup
+  when: once
+  all:
+  - node: dosing_cup
+    attr: grounds_g
+    min: 14.5
+  - node: dosing_cup
+    attr: grounds_g
+    max: 15.5
+- id: weighed
+  words: 'scale reads 135 g: the 120 g dosing cup with its 15 g of grounds'
+  when: once
+  all:
+  - node: display:scale
+    attr: text
+    is: '135.0'
+- id: dosed
+  words: 15 g in the portafilter, the dosing cup empty
+  when: end
+  all:
+  - node: portafilter
+    attr: grounds_g
+    min: 14.5
+  - node: portafilter
+    attr: grounds_g
+    max: 15.5
+  - node: dosing_cup
+    attr: grounds_g
+    max: 0

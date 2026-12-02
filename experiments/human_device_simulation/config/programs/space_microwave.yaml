@@ -1,0 +1,15 @@
+# Action-space coverage for the mechanical microwave (ACTION_SPACE.md Sec. 9): one command per available family, each in the model-facing form the scene's action space prints.
+program_id: space_microwave
+scene: microwave
+seed: 37
+goal: Every command family of the mechanical-microwave action space once, in the printed form
+actions:
+- open the microwave door to 85%
+- move the bowl inside the microwave
+- close the microwave door
+- turn the timer knob to 1:30
+- press the start key
+- wait 3 seconds
+- open the microwave door to 85%
+- set the timer knob to off
+- move the bowl back where it was

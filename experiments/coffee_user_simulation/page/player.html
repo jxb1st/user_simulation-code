@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode player</title>
+<link rel="stylesheet" href="player.css">
+<body>
+<section class="eplayer" data-video="demo.mp4" data-timeline="player_data.json">
+  <div class="pl-video"><video controls playsinline preload="metadata"></video>
+    <div class="pl-tickbar"><div class="pl-progress"></div></div>
+    <div class="pl-now"><span class="pl-tick">tick 0</span><span class="pl-outcome"></span></div></div>
+  <div class="pl-panels">
+    <div class="pl-panel"><h4>Conversation</h4><ol class="pl-transcript"></ol></div>
+    <div class="pl-panel"><h4>Action queue</h4><ol class="pl-actions"></ol></div>
+    <div class="pl-panel"><h4>Sub-goals</h4><ul class="pl-subgoals"></ul></div>
+  </div>
+</section>
+<script src="player.js"></script>

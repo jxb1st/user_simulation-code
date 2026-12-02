@@ -1,0 +1,15 @@
+# Task range_stockpot: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: range_stockpot
+scene: induction_range
+seed: 37
+goal: Heat the stockpot on the front-right zone at level 7, then switch the zone off
+actions:
+- set the front-right zone to level 7
+- wait 4 seconds
+- set the knob I just turned to off
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+# This demo heats for 4 s only: the sub-goals say "hot" / "heating", never "cooked".
+subgoals:
+- {id: heating, words: front-right zone at level 7 and hot, when: once, all: [{node: device, attr: levels.fr, is: 7}, {node: device, attr: hot.fr, is: true}]}
+- {id: "off", words: every zone off, all: [{node: device, attr: levels.fl, is: 0}, {node: device, attr: levels.fr, is: 0}, {node: device, attr: levels.rl, is: 0}, {node: device, attr: levels.rr, is: 0}]}

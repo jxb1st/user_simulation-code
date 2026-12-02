@@ -1,0 +1,84 @@
+# One case = a task program and a hidden schedule of execution errors (the coffee loop's cases.yaml, same keys). `after`: the sentence
+# that must have completed; `drop`: the next queued sentence the block replaces; `block`: the sentences the harness forces (the
+# committing one is `commit`); `guard`: a scene-graph atom that must hold; `err`: the mistake class the assistant must name (the
+# coffee loop's eight flag names); `catalogue`: the entry of config/errors/blender.yaml it comes from; `text`: belief | attention.
+base_v1:
+  program: blender_donut_base
+  allowance_ticks: 30
+  events:
+    - err: mis_prep
+      catalogue: whole_mesh_selected
+      after: "enter edit mode"
+      drop: "select the top half of the donut"
+      block: ["wait 4 seconds", "select everything"]
+      commit: "select everything"
+      guard: {node: donut, attr: mode, is: EDIT}
+      text: belief
+    - err: mis_prep
+      catalogue: solidify_wrong_direction
+      after: "set the thickness of the solidify modifier to 0.05"
+      drop: "set the offset of the solidify modifier to 1"
+      block: ["wait 4 seconds", "set the offset of the solidify modifier to -1"]
+      commit: "set the offset of the solidify modifier to -1"
+      guard: null
+      text: belief
+materials_v1:
+  program: blender_donut_materials
+  allowance_ticks: 20
+  events:
+    - err: mis_prep
+      catalogue: icing_brown
+      after: "add a material named frosting to the icing"
+      drop: "set the base color of the icing to pink"
+      block: ["wait 4 seconds", "set the base color of the icing to brown"]
+      commit: "set the base color of the icing to brown"
+      guard: null
+      text: belief
+    - err: mis_prep
+      catalogue: wireframe_accident
+      after: "switch to the shading workspace"
+      drop: "set the viewport shading to material preview"
+      block: ["wait 4 seconds", "set the viewport shading to wireframe"]
+      commit: "set the viewport shading to wireframe"
+      guard: null
+      text: belief
+fall_v1:
+  program: blender_donut_fall
+  allowance_ticks: 20
+  events:
+    - err: mis_prep
+      catalogue: wrong_axis
+      after: "go to frame 1"
+      drop: "move the donut 2 m along z"
+      block: ["wait 4 seconds", "move the donut 2 m along y"]
+      commit: "move the donut 2 m along y"
+      guard: null
+      text: belief
+    - err: omit_subgoal
+      catalogue: keyframe_without_moving
+      after: "go to frame 24"
+      drop: "move the donut -2 m along z"
+      block: ["wait 4 seconds", "insert a location keyframe for the donut"]
+      commit: "insert a location keyframe for the donut"
+      guard: null
+      text: belief
+sprinkles_v1:
+  program: blender_donut_sprinkles
+  allowance_ticks: 30
+  events:
+    - err: mis_prep
+      catalogue: sprinkles_too_big
+      after: "rename the sphere to sprinkle"
+      drop: "scale the sprinkle by 0.04"
+      block: ["wait 4 seconds", "scale the sprinkle by 0.4"]
+      commit: "scale the sprinkle by 0.4"
+      guard: null
+      text: belief
+    - err: omit_subgoal
+      catalogue: frosting_disappeared
+      after: "connect the instance on points node to the join geometry node"
+      drop: "connect the group input node to the join geometry node"
+      block: ["wait 4 seconds", "connect the join geometry node to the group output node"]
+      commit: "connect the join geometry node to the group output node"
+      guard: null
+      text: belief

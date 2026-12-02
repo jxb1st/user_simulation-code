@@ -1,0 +1,32 @@
+# Task B — set the oven to bake: the Bake key (left hand, left key block) shows 350, "+" twice (right hand) raises it to 400, the oven
+# preheats: the display climbs, Oven/Preheat light, the lamp is seen through the door window. Three measured contact_dynamics presses
+# on 1.5 mm membrane keys; the display texts are authored display states.
+sequence_id: range_bake
+seed: 37
+scene: induction_range
+device: induction_range
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,         action: idle,       duration_s: 1.0}
+  - {id: look_bake,      action: look_at,    target: key_bake_face, duration_s: 0.6, overlap: true}
+  - {id: reach_bake,     action: reach,      hand: left, target: key_bake_face, grip: index_point, duration_s: 1.6, standoff_m: 0.05}
+  - {id: align_bake,     action: pregrasp,   hand: left, target: key_bake_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_bake,     action: press,      hand: left, target: key_bake_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_bake, display: {oven: "350"}}
+  - {id: lift_bake,      action: release,    hand: left, target: key_bake_face, standoff_m: 0.03, duration_s: 0.4}
+  - {id: look_up,        action: look_at,    target: key_up_face, duration_s: 0.5, overlap: true}
+  - {id: reach_up,       action: reach,      hand: right, target: key_up_face, grip: index_point, duration_s: 1.4, standoff_m: 0.05}
+  - {id: align_up,       action: pregrasp,   hand: right, target: key_up_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_up_1,     action: press,      hand: right, target: key_up_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_up, display: {oven: "375"}}
+  - {id: lift_up_1,      action: release,    hand: right, target: key_up_face, standoff_m: 0.02, duration_s: 0.3}
+  - {id: align_up_2,     action: pregrasp,   hand: right, target: key_up_face, grip: index_point, duration_s: 0.4, standoff_m: 0.012}
+  - {id: press_up_2,     action: press,      hand: right, target: key_up_face, depth_m: 0.0008, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: key_up, display: {oven: "400"}}
+  - {id: release_up,     action: release,    hand: right, target: key_up_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,   action: retreat,    hand: right, duration_s: 1.4}
+  - {id: left_back_1,    action: retreat,    hand: left, duration_s: 1.0, overlap: true}
+  - {id: preheat,        action: idle,       duration_s: 5.0, effects: [display, interior_light], look: key_bake_face,
+     display: {oven: ["PrE", "150", "250", "350"]}}
+  - {id: end,            action: idle,       duration_s: 1.5, display: {oven: "400"}}

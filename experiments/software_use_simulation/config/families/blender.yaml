@@ -1,0 +1,481 @@
+# The Blender action-family set (software_use_simulation design 2026-11-23, Part 2). Same three layers and template syntax as the
+# coffee machine's config/families/coffee_machine.yaml: `families` = the primitives (one verb, one target, at most one quantity),
+# `aliases` = another way to say exactly one primitive sentence (static `args` with {slot} substitution), procedures (named lists of
+# primitive sentences) live in config/procedures/blender.yaml and never reach the parser. Parsed by swsim/actions.py with the device
+# simulation's family_set: literal words, <slot> (a named argument; patterns in swsim.actions.SLOTS), (…)? optional words.
+# meaning = precondition → effect; view = the window (there is one observation: the whole Blender window).
+slot_text:
+  object: "an object by name or role: the donut, the icing, the sprinkle, the torus, the camera, torus.002, the selection, the active object"
+  axis: "x | y | z"
+  amount: "a number with its unit: 2 m, 0.3 m, 90 degrees, 50 %, 1.5 (a bare factor); negative moves the other way"
+  primitive: "torus | uv sphere | ico sphere | sphere | cube | plane | cylinder | circle | cone | monkey | grid"
+  modifier: "subdivision surface | solidify | geometry nodes | mirror | array | displace | bevel | shrinkwrap"
+  property: "a control of the menu item, modifier or node: major radius, minor radius, major segments, minor segments, thickness, offset, levels viewport, levels render, density, scale, seed, size"
+  value: "a number (with unit), on | off | true | false, or a word the control accepts"
+  color: "red | orange | yellow | green | blue | purple | pink | brown | white | black | gray | beige | chocolate | cream | #rrggbb"
+  workspace: "layout | modeling | sculpting | uv editing | texture paint | shading | animation | rendering | compositing | geometry nodes | scripting"
+  shading: "solid | wireframe | material preview | rendered"
+  mode: "object | edit | sculpt | weight paint | vertex paint"
+  frame: "a frame number: 1, 24, 120"
+  node: "distribute points on faces | instance on points | object info | realize instances | join geometry | random value | set material | collection info | group input | group output"
+  brush: "inflate | grab | draw | smooth | clay | clay strips | crease | flatten | snake hook | elastic deform"
+  name: "a new name: donut, icing, sprinkle"
+  half: "top | bottom | upper | lower"
+  smoothflat: "smooth | flat"
+  leftright: "left | right"
+  updown: "up | down"
+  inout: "in | out"
+  dur: "a duration: 3 seconds, 1.5 s, 2 min"
+  count: "a number of times: 3, once, twice, three times"
+  on_off: "on | off"
+families:
+  # ---- looking, waiting, reading
+  - id: look_at
+    generic: false
+    templates: ["look at <object>", "glance at <object>"]
+    slots: {object: object}
+    meaning: "— → the cursor travels to the object; nothing changes"
+    view: window
+    examples:
+      accept: [["look at the donut", {object: "the donut"}], ["glance at the properties panel", {object: "the properties panel"}]]
+      refuse: ["look around"]
+  - id: wait
+    generic: false
+    templates: ["wait <dur>", "wait for <dur>"]
+    slots: {dur: duration}
+    meaning: "time passes; a playing animation keeps playing, nothing else changes"
+    view: window
+    examples:
+      accept: [["wait 3 seconds", {dur: "3 seconds"}], ["wait for 2 s", {dur: "2 s"}]]
+      refuse: ["wait until it looks right"]
+  - id: read
+    generic: false
+    templates: ["read the <property> of <object>", "check the <property> of <object>", "what is the <property> of <object>"]
+    slots: {property: property, object: object}
+    meaning: "the panel that shows the control is opened → nothing changes; the feedback states the value"
+    view: window
+    examples:
+      accept: [["read the thickness of the solidify modifier", {property: "thickness", object: "the solidify modifier"}],
+               ["what is the location of the donut", {property: "location", object: "the donut"}]]
+      refuse: ["read the manual"]
+  # ---- the window
+  - id: switch_workspace
+    generic: false
+    templates: ["switch to the <workspace> workspace", "go to the <workspace> workspace", "open the <workspace> workspace"]
+    slots: {workspace: workspace}
+    meaning: "— → the cursor goes to the workspace tab at the top; the window's editors change to that workspace's"
+    view: window
+    examples:
+      accept: [["switch to the shading workspace", {workspace: "shading"}], ["open the geometry nodes workspace", {workspace: "geometry nodes"}]]
+      refuse: ["switch to blender"]
+  - id: set_shading
+    generic: false
+    templates: ["set the viewport shading to <shading>", "switch the viewport to <shading>", "set the viewport to <shading>"]
+    slots: {shading: shading}
+    meaning: "— → the shading buttons at the top right of the viewport; the viewport draws solid, wireframe, materials or a render"
+    view: window
+    examples:
+      accept: [["set the viewport shading to material preview", {shading: "material preview"}], ["switch the viewport to wireframe", {shading: "wireframe"}]]
+      refuse: ["make it look nicer"]
+  - id: orbit_view
+    generic: false
+    templates: ["orbit the view <amount> to the <leftright>", "orbit the view <amount> <updown>", "rotate the view <amount> to the <leftright>"]
+    slots: {amount: angle, leftright: leftright, updown: updown}
+    meaning: "— → the viewport turns around its pivot by the angle; the scene does not change"
+    view: window
+    examples:
+      accept: [["orbit the view 30 degrees to the left", {amount: "30 degrees", leftright: "left"}], ["orbit the view 15 degrees up", {amount: "15 degrees", updown: "up"}]]
+      refuse: ["orbit the view a lot"]
+  - id: zoom_view
+    generic: false
+    templates: ["zoom <inout>", "zoom <inout> <count>"]
+    slots: {inout: inout, count: count}
+    meaning: "— → the viewport zooms one step (or `count` steps) in or out"
+    view: window
+    examples:
+      accept: [["zoom in", {inout: "in"}], ["zoom out twice", {inout: "out", count: "twice"}]]
+      refuse: ["zoom to the donut"]
+  - id: frame_view
+    generic: false
+    templates: ["frame everything", "frame <object>", "center the view on <object>"]
+    slots: {object: object}
+    meaning: "— → the viewport centres and zooms on the object (everything: on all objects)"
+    view: window
+    examples:
+      accept: [["frame the donut", {object: "the donut"}], ["frame everything", {}]]
+      refuse: ["frame"]
+  # ---- selection and mode
+  - id: select_half
+    generic: false
+    templates: ["select the <half> half of <object>", "select the <half> vertices of <object>", "select the <half> half"]
+    slots: {half: half, object: object}
+    meaning: "edit mode on the object → a box selection of the vertices above (top / upper) or below (bottom / lower) the object's middle"
+    view: window
+    examples:
+      accept: [["select the top half of the donut", {half: "top", object: "the donut"}], ["select the upper half", {half: "upper"}]]
+      refuse: ["grab the top half of the donut"]
+  # ---- mesh
+  - id: select
+    generic: false
+    templates: ["select everything", "select all", "select <object>", "click on <object>"]
+    slots: {object: object}
+    meaning: "the object exists → the cursor goes to it (viewport or outliner row), it becomes active and selected (orange outline); everything: all objects (A)"
+    view: window
+    examples:
+      accept: [["select the donut", {object: "the donut"}], ["click on the icing", {object: "the icing"}], ["select everything", {}]]
+      refuse: ["pick the donut"]
+  - id: deselect
+    generic: false
+    templates: ["deselect everything", "deselect all", "deselect <object>"]
+    slots: {object: object}
+    meaning: "— → the selection is cleared (or the object leaves it)"
+    view: window
+    examples:
+      accept: [["deselect everything", {}], ["deselect the icing", {object: "the icing"}]]
+      refuse: ["unselect"]
+  - id: set_mode
+    generic: false
+    templates: ["enter <mode> mode", "switch to <mode> mode", "go into <mode> mode"]
+    slots: {mode: mode}
+    meaning: "an active object → the mode dropdown at the top left of the viewport changes (Tab for edit); edit / sculpt need a mesh"
+    view: window
+    examples:
+      accept: [["enter edit mode", {mode: "edit"}], ["switch to sculpt mode", {mode: "sculpt"}]]
+      refuse: ["enter the donut"]
+  - id: add_primitive
+    generic: false
+    templates: ["add a <primitive>", "add a <primitive> mesh", "add a <primitive> with the <property> set to <value>", "add a <primitive> with <property> <value>"]
+    slots: {primitive: primitive, property: property, value: value}
+    meaning: "object mode → the Add menu pops in the viewport (Shift+A), Mesh → the primitive appears at the 3D cursor and becomes active; the property goes into the operator panel at the bottom left"
+    view: window
+    examples:
+      accept: [["add a torus", {primitive: "torus"}], ["add a uv sphere", {primitive: "uv sphere"}],
+               ["add a torus with major segments 48", {primitive: "torus", property: "major segments", value: "48"}],
+               ["add a torus with the minor radius set to 0.3", {primitive: "torus", property: "minor radius", value: "0.3"}]]
+      refuse: ["add a donut"]
+  - id: delete
+    generic: false
+    templates: ["delete the selection", "delete <object>"]
+    slots: {object: object}
+    meaning: "a selection → it is deleted (X): in object mode the objects, in edit mode the selected vertices"
+    view: window
+    examples:
+      accept: [["delete the selection", {}], ["delete the cube", {object: "the cube"}]]
+      refuse: ["remove the cube"]
+  - id: move
+    generic: false
+    templates: ["move <object> <amount> along <axis>", "move <object> <amount> along the <axis> axis", "move <object> <amount> on the <axis> axis"]
+    slots: {object: object, amount: length, axis: axis}
+    meaning: "the object exists → G + axis + value: it translates by the amount along the axis (the selection: the selected vertices in edit mode)"
+    view: window
+    examples:
+      accept: [["move the donut 2 m along z", {object: "the donut", amount: "2 m", axis: "z"}],
+               ["move the selection -0.1 m along the z axis", {object: "the selection", amount: "-0.1 m", axis: "z"}]]
+      refuse: ["move the donut up a bit"]
+  - id: rotate
+    generic: false
+    templates: ["rotate <object> <amount> around <axis>", "rotate <object> <amount> around the <axis> axis"]
+    slots: {object: object, amount: angle, axis: axis}
+    meaning: "the object exists → R + axis + angle: it turns by the angle around the axis"
+    view: window
+    examples:
+      accept: [["rotate the sprinkle 90 degrees around x", {object: "the sprinkle", amount: "90 degrees", axis: "x"}]]
+      refuse: ["rotate the sprinkle"]
+  - id: scale
+    generic: false
+    templates: ["scale <object> by <amount>", "scale <object> by <amount> along <axis>", "scale <object> by <amount> along the <axis> axis"]
+    slots: {object: object, amount: factor, axis: axis}
+    meaning: "the object exists → S (+ axis) + factor: its size multiplies by the factor, on every axis or on one"
+    view: window
+    examples:
+      accept: [["scale the donut by 1.5", {object: "the donut", amount: "1.5"}], ["scale the sprinkle by 0.2 along z", {object: "the sprinkle", amount: "0.2", axis: "z"}]]
+      refuse: ["scale the donut to the right size"]
+  - id: extrude
+    generic: false
+    templates: ["extrude <amount> along <axis>", "extrude <amount> along the <axis> axis", "extrude the selection <amount> along <axis>", "extrude the selection <amount> along the <axis> axis"]
+    slots: {amount: length, axis: axis}
+    meaning: "edit mode with a selection → E + axis + value: the selection is extruded by the amount along the axis"
+    view: window
+    examples:
+      accept: [["extrude 0.2 m along z", {amount: "0.2 m", axis: "z"}], ["extrude the selection 0.1 m along the y axis", {amount: "0.1 m", axis: "y"}]]
+      refuse: ["extrude a little"]
+  - id: duplicate
+    generic: false
+    templates: ["duplicate the selection", "duplicate <object>"]
+    slots: {object: object}
+    meaning: "a selection → Shift+D: a copy of the object (or of the selected vertices in edit mode) in place"
+    view: window
+    examples:
+      accept: [["duplicate the donut", {object: "the donut"}], ["duplicate the selection", {}]]
+      refuse: ["make another one"]
+  - id: separate
+    generic: false
+    templates: ["separate the selection", "separate the selection into a new object"]
+    slots: {}
+    meaning: "edit mode with a selection → P → Selection: the selected vertices become a new object"
+    view: window
+    examples:
+      accept: [["separate the selection", {}], ["separate the selection into a new object", {}]]
+      refuse: ["separate the donut"]
+  - id: shade
+    generic: false
+    templates: ["shade <object> <smoothflat>", "set <object> to <smoothflat> shading"]
+    slots: {object: object, smoothflat: smoothflat}
+    meaning: "the object is a mesh → right-click menu → Shade Smooth / Flat: its faces draw smooth or flat"
+    view: window
+    examples:
+      accept: [["shade the donut smooth", {object: "the donut", smoothflat: "smooth"}], ["set the icing to flat shading", {object: "the icing", smoothflat: "flat"}]]
+      refuse: ["shade the donut"]
+  - id: proportional
+    generic: false
+    templates: ["turn proportional editing <on_off>", "turn proportional editing <on_off> with size <amount>"]
+    slots: {on_off: level, amount: length}
+    meaning: "edit mode → the proportional editing button in the viewport header (O); with a size, the falloff radius"
+    view: window
+    examples:
+      accept: [["turn proportional editing on", {on_off: "on"}], ["turn proportional editing on with size 0.5 m", {on_off: "on", amount: "0.5 m"}]]
+      refuse: ["turn proportional editing up"]
+  # ---- modifiers
+  - id: add_modifier
+    generic: false
+    templates: ["add a <modifier> modifier to <object>", "add a <modifier> modifier"]
+    slots: {modifier: modifier, object: object}
+    meaning: "the object is a mesh → the properties editor jumps to the wrench tab, the Add Modifier menu pops, the modifier panel appears at the bottom of the stack"
+    view: window
+    examples:
+      accept: [["add a subdivision surface modifier to the donut", {modifier: "subdivision surface", object: "the donut"}],
+               ["add a solidify modifier", {modifier: "solidify"}]]
+      refuse: ["add a modifier"]
+  - id: set_modifier
+    generic: false
+    templates: ["set the <property> of the <modifier> modifier to <value>", "set the <modifier> modifier's <property> to <value>"]
+    slots: {property: property, modifier: modifier, value: value}
+    meaning: "the active object has the modifier → its field in the panel is set to the value"
+    view: window
+    examples:
+      accept: [["set the thickness of the solidify modifier to 0.2", {property: "thickness", modifier: "solidify", value: "0.2"}],
+               ["set the subdivision surface modifier's levels viewport to 2", {modifier: "subdivision surface", property: "levels viewport", value: "2"}]]
+      refuse: ["set the solidify modifier"]
+  - id: apply_modifier
+    generic: false
+    templates: ["apply the <modifier> modifier"]
+    slots: {modifier: modifier}
+    meaning: "the active object has the modifier → its dropdown → Apply: the geometry is baked and the panel disappears"
+    view: window
+    examples:
+      accept: [["apply the solidify modifier", {modifier: "solidify"}]]
+      refuse: ["apply everything"]
+  - id: move_modifier
+    generic: false
+    templates: ["move the <modifier> modifier <updown>"]
+    slots: {modifier: modifier, updown: updown}
+    meaning: "the active object has the modifier and another above / below → the stack order changes by one"
+    view: window
+    examples:
+      accept: [["move the solidify modifier up", {modifier: "solidify", updown: "up"}]]
+      refuse: ["reorder the modifiers"]
+  # ---- sculpting
+  - id: sculpt
+    generic: false
+    templates: ["sculpt <object> with the <brush> brush <count>", "sculpt <object> with the <brush> brush", "sculpt with the <brush> brush <count>", "sculpt with the <brush> brush"]
+    slots: {object: object, brush: brush, count: count}
+    meaning: "sculpt mode on the object → the brush is picked in the toolbar and dragged across the surface once (or `count` strokes)"
+    view: window
+    examples:
+      accept: [["sculpt the icing with the inflate brush", {object: "the icing", brush: "inflate"}], ["sculpt with the grab brush twice", {brush: "grab", count: "twice"}]]
+      refuse: ["sculpt it"]
+  # ---- materials
+  - id: new_material
+    generic: false
+    templates: ["add a new material to <object>", "give <object> a new material", "add a material named <name> to <object>"]
+    slots: {object: object, name: name}
+    meaning: "the object is a mesh → the material tab, New: a material (named `name` when given) is created and assigned to the object"
+    view: window
+    examples:
+      accept: [["add a new material to the donut", {object: "the donut"}], ["add a material named frosting to the icing", {name: "frosting", object: "the icing"}]]
+      refuse: ["paint the donut"]
+  - id: set_color
+    generic: false
+    templates: ["set the base color of <object> to <color>", "color <object> <color>", "make <object> <color>"]
+    slots: {object: object, color: color}
+    meaning: "the object has a material → the Base Color field of its first material changes; visible in material preview"
+    view: window
+    examples:
+      accept: [["set the base color of the donut to brown", {object: "the donut", color: "brown"}], ["make the icing pink", {object: "the icing", color: "pink"}]]
+      refuse: ["make the donut tasty"]
+  - id: rename
+    generic: false
+    templates: ["rename the material of <object> to <name>", "rename <object> to <name>"]
+    slots: {object: object, name: name}
+    meaning: "the object exists → its name (or its first material's name) changes in the outliner / material tab"
+    view: window
+    examples:
+      accept: [["rename the torus to donut", {object: "the torus", name: "donut"}], ["rename the material of the icing to frosting", {object: "the icing", name: "frosting"}]]
+      refuse: ["call it something"]
+  # ---- animation
+  - id: go_to_frame
+    generic: false
+    templates: ["go to frame <frame>", "jump to frame <frame>", "set the current frame to <frame>"]
+    slots: {frame: frame}
+    meaning: "— → the timeline's play head moves to the frame"
+    view: window
+    examples:
+      accept: [["go to frame 24", {frame: "24"}], ["set the current frame to 1", {frame: "1"}]]
+      refuse: ["go to the end"]
+  - id: keyframe
+    generic: false
+    templates: ["insert a location keyframe for <object>", "insert a keyframe for <object>", "keyframe the location of <object>"]
+    slots: {object: object}
+    meaning: "the object exists → I over the viewport → Location: a keyframe diamond appears at the current frame"
+    view: window
+    examples:
+      accept: [["insert a location keyframe for the donut", {object: "the donut"}], ["keyframe the location of the icing", {object: "the icing"}]]
+      refuse: ["remember this"]
+  - id: set_end_frame
+    generic: false
+    templates: ["set the end frame to <frame>"]
+    slots: {frame: frame}
+    meaning: "— → the End field of the timeline changes"
+    view: window
+    examples:
+      accept: [["set the end frame to 60", {frame: "60"}]]
+      refuse: ["make it shorter"]
+  - id: playback
+    generic: false
+    templates: ["play the animation", "stop the animation"]
+    slots: {}
+    meaning: "— → the play button of the timeline (Space): the play head runs through the frames / stops"
+    view: window
+    examples:
+      accept: [["play the animation", {}], ["stop the animation", {}]]
+      refuse: ["play"]
+  # ---- geometry nodes
+  - id: add_node
+    generic: false
+    templates: ["add a <node> node", "add an <node> node"]
+    slots: {node: node}
+    meaning: "the geometry nodes workspace with the active object's node tree → the editor's Add menu pops (Shift+A) and the node is placed"
+    view: window
+    examples:
+      accept: [["add a distribute points on faces node", {node: "distribute points on faces"}], ["add an instance on points node", {node: "instance on points"}]]
+      refuse: ["add a node"]
+  - id: connect_nodes
+    generic: false
+    templates: ["connect the <node> node to the <node2> node", "connect <node> to <node2>"]
+    slots: {node: node, node2: node}
+    meaning: "both nodes exist → a wire from the first node's main output to the second's matching input"
+    view: window
+    examples:
+      accept: [["connect the distribute points on faces node to the instance on points node", {node: "distribute points on faces", node2: "instance on points"}]]
+      refuse: ["connect everything"]
+  - id: set_node
+    generic: false
+    templates: ["set the <property> of the <node> node to <value>"]
+    slots: {property: property, node: node, value: value}
+    meaning: "the node exists → its input field is set to the value"
+    view: window
+    examples:
+      accept: [["set the density of the distribute points on faces node to 50", {property: "density", node: "distribute points on faces", value: "50"}]]
+      refuse: ["tune the node"]
+  - id: set_instance
+    generic: false
+    templates: ["set the instance object to <object>", "use <object> as the instance"]
+    slots: {object: object}
+    meaning: "an object info node exists → its Object field points to the object; the instance on points node then copies it"
+    view: window
+    examples:
+      accept: [["set the instance object to the sprinkle", {object: "the sprinkle"}], ["use the sprinkle as the instance", {object: "the sprinkle"}]]
+      refuse: ["instance it"]
+  - id: set_property
+    generic: false
+    templates: ["set the <property> of <object> to <value>"]
+    slots: {property: property, object: object, value: value}
+    meaning: "the object exists → a field of its panel: location x / y / z, rotation, scale, radius; right after `add a …`, a field of that operator's redo panel (major segments, minor radius, …)"
+    view: window
+    examples:
+      accept: [["set the major segments of the torus to 48", {property: "major segments", object: "the torus", value: "48"}],
+               ["set the location z of the donut to 2 m", {property: "location z", object: "the donut", value: "2 m"}]]
+      refuse: ["set the donut"]
+  # ---- undo
+  - id: undo
+    generic: false
+    templates: ["undo", "undo that", "undo the last step"]
+    slots: {}
+    meaning: "— → Ctrl+Z: the previous step is undone"
+    view: window
+    examples:
+      accept: [["undo", {}], ["undo the last step", {}]]
+      refuse: ["go back to the beginning"]
+aliases:
+  - id: leave_mode
+    alias_of: set_mode
+    templates: ["leave <mode> mode", "exit <mode> mode", "go back to object mode"]
+    slots: {mode: mode}
+    args: {mode: "object"}
+    meaning: "back to object mode (Tab)"
+    examples:
+      accept: [["leave edit mode", {mode: "object"}], ["go back to object mode", {mode: "object"}]]
+      refuse: ["leave"]
+  - id: subdivide
+    alias_of: add_modifier
+    templates: ["subdivide <object>", "smooth out <object> with subdivision"]
+    slots: {object: object}
+    args: {modifier: "subdivision surface", object: "{object}"}
+    meaning: "a subdivision surface modifier on the object"
+    examples:
+      accept: [["subdivide the donut", {modifier: "subdivision surface", object: "the donut"}]]
+      refuse: ["subdivide"]
+  - id: solidify
+    alias_of: add_modifier
+    templates: ["solidify <object>", "give <object> thickness"]
+    slots: {object: object}
+    args: {modifier: "solidify", object: "{object}"}
+    meaning: "a solidify modifier on the object"
+    examples:
+      accept: [["give the icing thickness", {modifier: "solidify", object: "the icing"}]]
+      refuse: ["thicken it"]
+  - id: smooth
+    alias_of: shade
+    templates: ["smooth <object>", "make <object> smooth"]
+    slots: {object: object}
+    args: {object: "{object}", smoothflat: "smooth"}
+    meaning: "shade the object smooth"
+    examples:
+      accept: [["smooth the donut", {object: "the donut", smoothflat: "smooth"}]]
+      refuse: ["smooth"]
+  - id: material_preview
+    alias_of: set_shading
+    templates: ["show the materials", "turn on material preview", "preview the materials"]
+    slots: {}
+    args: {shading: "material preview"}
+    meaning: "the viewport in material preview"
+    examples:
+      accept: [["turn on material preview", {shading: "material preview"}]]
+      refuse: ["show me"]
+  - id: add_sphere
+    alias_of: add_primitive
+    templates: ["add a sphere"]
+    slots: {}
+    args: {primitive: "uv sphere"}
+    meaning: "a UV sphere"
+    examples:
+      accept: [["add a sphere", {primitive: "uv sphere"}]]
+      refuse: ["add a ball"]
+  - id: move_up
+    alias_of: move
+    templates: ["move <object> up <amount>", "lift <object> <amount>", "raise <object> by <amount>"]
+    slots: {object: object, amount: length}
+    args: {object: "{object}", amount: "{amount}", axis: "z"}
+    meaning: "move along z"
+    examples:
+      accept: [["lift the donut 2 m", {object: "the donut", amount: "2 m", axis: "z"}]]
+      refuse: ["lift the donut"]
+  - id: tab
+    alias_of: set_mode
+    templates: ["press tab", "toggle edit mode"]
+    slots: {}
+    args: {mode: "edit"}
+    meaning: "Tab into edit mode"
+    examples:
+      accept: [["press tab", {mode: "edit"}]]
+      refuse: ["press something"]

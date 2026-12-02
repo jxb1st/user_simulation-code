@@ -1,0 +1,31 @@
+# Coffee station workflow (design 2026-10-18-coffee-station-design.md): every step is an action-family sentence; the executor grounds, expands and runs it.
+# Iced americano in the glass: ice first, a single shot into the cup, the shot over the ice, hot water from the outlet on top.
+program_id: coffee_iced_americano
+scene: coffee_machine
+seed: 37
+goal: 'Make an iced americano in the glass: ice, a single shot, hot water'
+actions:
+- add 3 scoops of ice into the glass
+- move the portafilter into the grinder cradle
+- wait 9 seconds
+- move the portafilter back where it was
+- move the tamper onto the portafilter
+- move the tamper back where it was
+- move the portafilter into the group head
+- move the cup under the group head
+- press the 1 CUP key
+- wait 20 seconds
+- move the cup back where it was
+- pour the espresso from the cup into the glass
+- move the glass under the hot water outlet
+- turn the steam dial to hot water
+- wait 8 seconds
+- turn the steam dial to off
+- move the glass back where it was
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: ice, words: 3 scoops of ice in the glass, when: once, all: [{edge: contains, from: glass, to: ice, min: 75}]}
+- {id: shot, words: a single shot pulled into the cup, when: once, all: [{node: device, attr: last_shot.key, is: "1 cup"}, {node: device, attr: last_shot.stopped, is: false}]}
+- {id: americano, words: "espresso and hot water over the ice, glass back on the counter", all: [{edge: contains, from: glass, to: espresso, min: 25}, {edge: contains, from: glass, to: hot_water, min: 60}, {edge: at, from: glass, to: home}]}
+- {id: idle, words: "nothing running, steam dial off", all: [{node: device, attr: busy, is: false}, {node: device, attr: steam, is: "off"}]}

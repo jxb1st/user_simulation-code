@@ -1,0 +1,58 @@
+# Finger templates: curl per finger in [0, 1] (scaled by human_controls.json finger_curl_max_rad per phalanx) and the
+# thumb opposition (abduction) in radians applied to the thumb's proximal bone about its second axis (see
+# device_video.motion.thumb_abduction_axis). Hand orientation goals are expressed separately per anchor:
+#   forward = direction from the wrist along the fingers; palm = palm normal (points out of the palm).
+grips:
+  open:
+    curl: {thumb: 0.0, index: 0.0, middle: 0.0, ring: 0.0, pinky: 0.0}
+    thumb_abduction_rad: 0.0
+  relaxed:
+    curl: {thumb: 0.15, index: 0.15, middle: 0.2, ring: 0.25, pinky: 0.3}
+    thumb_abduction_rad: 0.1
+  index_point:                     # press a key with the index fingertip; other fingers folded, thumb tucked
+    # index stays straight (0.0): the fingertip offset used to place the IK target is measured on the straight finger,
+    # so any index curl here would move the real fingertip off the authored goal (measured: 0.05 curl → 9.7 mm)
+    curl: {thumb: 0.85, index: 0.0, middle: 0.85, ring: 0.95, pinky: 1.0}
+    thumb_abduction_rad: 0.25
+    contact_point: index_tip
+    orientation: {forward: "-normal", palm: "down"}      # fingers point into the key face; back of the hand up
+  handle_wrap:                     # wrap the fingers around a vertical bar handle
+    curl: {thumb: 0.6, index: 0.75, middle: 0.8, ring: 0.85, pinky: 0.85}
+    thumb_abduction_rad: 0.7
+    contact_point: palm
+    orientation: {forward: "handle_axis_down", palm: "-approach_dir"}   # fingers along the bar, palm toward the bar
+  bar_hook:                        # fingers hooked over a horizontal grip bar (printer tray); pulled toward the body
+    curl: {thumb: 0.5, index: 0.8, middle: 0.85, ring: 0.85, pinky: 0.85}
+    thumb_abduction_rad: 0.5
+    contact_point: palm
+    orientation: {forward: "handle_axis_down", palm: "-approach_dir"}   # fingers down over the bar, palm toward the tray
+  pinch:                           # knob / sheet pinch between thumb and index
+    curl: {thumb: 0.5, index: 0.55, middle: 0.8, ring: 0.9, pinky: 0.95}
+    thumb_abduction_rad: 0.8
+    contact_point: pinch_center
+    orientation: {forward: "-normal", palm: "left"}
+  open_palm:                       # push a tray/cover with the palm
+    curl: {thumb: 0.1, index: 0.05, middle: 0.05, ring: 0.05, pinky: 0.05}
+    thumb_abduction_rad: 0.2
+    contact_point: palm
+    orientation: {forward: "up", palm: "-normal"}          # fingers up, palm against the surface
+  bar_grip:                        # horizontal handle (portafilter) held from above like a hammer: fingers along the handle toward the tool
+    curl: {thumb: 0.6, index: 0.75, middle: 0.8, ring: 0.85, pinky: 0.85}
+    thumb_abduction_rad: 0.7
+    contact_point: palm
+    orientation: {forward: "handle_axis_up", palm: "-approach_dir"}   # handle_axis points from the handle end to the tool; approach from above
+  knob_grip:                       # vertical knob (tamper) held from above: fingers point down around it, palm sideways
+    curl: {thumb: 0.55, index: 0.7, middle: 0.75, ring: 0.8, pinky: 0.8}
+    thumb_abduction_rad: 0.7
+    contact_point: palm
+    orientation: {forward: "handle_axis_down", palm: "left"}
+  pinch_side:                      # knob on a side face: fingers point into the side, palm down (pinch with the palm facing left is degenerate there)
+    curl: {thumb: 0.5, index: 0.55, middle: 0.8, ring: 0.9, pinky: 0.95}
+    thumb_abduction_rad: 0.8
+    contact_point: pinch_center
+    orientation: {forward: "-normal", palm: "down"}
+  palm_wrap:                       # a folded cloth held flat under the palm (plan 2 Task 4): palm down on it, fingers loosely curled
+    curl: {thumb: 0.4, index: 0.5, middle: 0.5, ring: 0.5, pinky: 0.5}
+    thumb_abduction_rad: 0.5
+    contact_point: palm
+    orientation: {forward: "-normal", palm: "down"}

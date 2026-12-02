@@ -1,0 +1,37 @@
+# Task C — power up and program a shot on the panel only: POWER, FILTER SIZE (double), PROGRAM, 1 CUP: four measured contact
+# presses on the chrome buttons, then the rings brighten (display effect). RIGHT hand throughout; no props.
+sequence_id: coffee_program
+seed: 37
+scene: coffee_machine
+device: coffee_machine
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,          action: idle,       duration_s: 1.0}
+  - {id: look_power,      action: look_at,    target: btn_power_face, duration_s: 0.6, overlap: true}
+  - {id: reach_power,     action: reach,      hand: right, target: btn_power_face, grip: index_point, duration_s: 1.6, standoff_m: 0.05}
+  - {id: align_power,     action: pregrasp,   hand: right, target: btn_power_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_power,     action: press,      hand: right, target: btn_power_face, depth_m: 0.0010, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: btn_power}
+  - {id: release_power,   action: release,    hand: right, target: btn_power_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: warm_up,         action: idle,       duration_s: 2.0, effects: [display], look: btn_power_face}
+  - {id: look_filter,     action: look_at,    target: btn_filter_size_face, duration_s: 0.5, overlap: true}
+  - {id: reach_filter,    action: reach,      hand: right, target: btn_filter_size_face, grip: index_point, duration_s: 1.0, standoff_m: 0.05}
+  - {id: align_filter,    action: pregrasp,   hand: right, target: btn_filter_size_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_filter,    action: press,      hand: right, target: btn_filter_size_face, depth_m: 0.0010, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: btn_filter_size}
+  - {id: release_filter,  action: release,    hand: right, target: btn_filter_size_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: look_program,    action: look_at,    target: btn_program_face, duration_s: 0.5, overlap: true}
+  - {id: reach_program,   action: reach,      hand: right, target: btn_program_face, grip: index_point, duration_s: 1.0, standoff_m: 0.05}
+  - {id: align_program,   action: pregrasp,   hand: right, target: btn_program_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_program,   action: press,      hand: right, target: btn_program_face, depth_m: 0.0010, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: btn_program}
+  - {id: release_program, action: release,    hand: right, target: btn_program_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: look_1cup,       action: look_at,    target: btn_one_cup_face, duration_s: 0.5, overlap: true}
+  - {id: reach_1cup,      action: reach,      hand: right, target: btn_one_cup_face, grip: index_point, duration_s: 1.0, standoff_m: 0.05}
+  - {id: align_1cup,      action: pregrasp,   hand: right, target: btn_one_cup_face, grip: index_point, duration_s: 0.5, standoff_m: 0.012}
+  - {id: press_1cup,      action: press,      hand: right, target: btn_one_cup_face, depth_m: 0.0010, duration_s: 0.4, hold_s: 0.3,
+     mechanism: contact_dynamics, device_part: btn_one_cup}
+  - {id: release_1cup,    action: release,    hand: right, target: btn_one_cup_face, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back,      action: retreat,    hand: right, duration_s: 1.4}
+  - {id: programmed,      action: idle,       duration_s: 2.0, effects: [display, gauge_needle], look: btn_one_cup_face}

@@ -1,0 +1,14 @@
+# Task range_bake: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: range_bake
+scene: induction_range
+seed: 37
+goal: Set the oven to bake at 400 °F and let it preheat
+actions:
+- set the oven to 400 °F
+- wait 4 seconds
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+# This demo heats for 4 s only: the sub-goals say "hot" / "heating", never "cooked".
+subgoals:
+- {id: set, words: 400 °F set, when: once, all: [{node: device, attr: temp_f, is: 400}]}
+- {id: bake, words: "oven in bake mode at 400 °F, preheating", all: [{node: device, attr: mode, is: "bake"}, {node: device, attr: temp_f, is: 400}, {node: device, attr: oven_heat_s, min: 4}]}

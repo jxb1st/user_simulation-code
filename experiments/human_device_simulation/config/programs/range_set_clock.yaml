@@ -1,0 +1,14 @@
+# Task range_set_clock: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: range_set_clock
+scene: induction_range
+seed: 37
+goal: Set the oven clock to 2:00 with Set Clock and +, then one step back with −
+actions:
+- set the clock to 2:00
+- press the minus key
+- wait 2 seconds
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: two, words: "clock display at 2:00", when: once, all: [{node: device, attr: oven_display, is: "2:00"}]}
+- {id: one, words: "one step back to 1:00", all: [{node: device, attr: clock, is: "1:00"}]}

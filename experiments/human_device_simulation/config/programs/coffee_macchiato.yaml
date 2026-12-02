@@ -1,0 +1,53 @@
+# Coffee corpus v2 row 13 (drink, C = CPU only): `macchiato` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_macchiato
+scene: coffee_machine
+seed: 37
+goal: 'Make a macchiato in the glass cup: a single shot marked with 20 mL of foamed milk'
+corpus:
+  row: 13
+  tier: drink
+  rendered: false
+actions:
+- bring the portafilter into the grinder cradle
+- run the grinder
+- wait until the grinder stops
+- bring the portafilter back where it was
+- stir the grounds with the WDT tool
+- press the grounds down firmly
+- lock the portafilter in
+- carry the glass cup under the group head
+- proc: pull_shot
+  args:
+    key: 1 CUP
+- pour 60 mL of milk from the milk carton into the jug
+- swing out the steam wand to 55°
+- move the jug under the steam wand
+- turn the steam dial to steam
+- wait until the milk is microfoam
+- turn the steam dial to off
+- move the jug beside the machine
+- proc: purge_wand
+  args:
+    dur: 2 seconds
+- proc: wipe_wand
+- pour 20 mL of milk from the jug into the glass cup slowly
+- move the glass cup back where it was
+subgoals:
+- id: macchiato
+  words: 20 mL of milk on 30 mL of espresso
+  when: end
+  all:
+  - node: glass_cup
+    attr: milk_ml
+    min: 19.5
+  - node: glass_cup
+    attr: milk_ml
+    max: 20.5
+  - node: glass_cup
+    attr: espresso_ml
+    min: 29.5
+  - node: glass_cup
+    attr: espresso_ml
+    max: 30.5

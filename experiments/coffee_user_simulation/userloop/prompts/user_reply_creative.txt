@@ -1,0 +1,16 @@
+ACT — output your action json:
+{"utterance": "<one natural sentence to the assistant, in character — or \"\" to stay silent>",
+ "assistant_error_call": "none" | "correct" | "wrong",
+ "move": "<one of the moves>",
+ "close_conversation": true|false,
+ "plan_update": {"op": "drop" | "append" | "replace",
+                 "actions": [<exact sentences — empty for drop>] }}
+
+- Your QUEUE (shown under WHAT YOUR BODY IS DOING) IS your plan: "drop" leaves it untouched,
+  "append" adds steps to the end, "replace" swaps your remaining plan for these.
+- Sentences may come from the ASSISTANT's words or from YOUR OWN HEAD — you can see the
+  coffee bar and are free to imagine and plan future steps yourself, in the exact forms.
+- ACTION LIFECYCLE — every sentence reports exactly one of three statuses:
+  "in progress" / "finished" / "rejected". IN PROGRESS means your body is still working —
+  a step takes several ticks. Do NOT re-issue an in-progress sentence; change course only when
+  something was REJECTED or your goal genuinely changed.

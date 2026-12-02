@@ -1,0 +1,106 @@
+{
+ "armature_object": "Human.rig",
+ "controls_root": "Human.controls",
+ "facing_world": "-Y",
+ "arm": {
+  "L": {
+   "target": "IK_hand.L",
+   "pole": "POLE_elbow.L",
+   "ik_bone": "lowerarm02.L",
+   "chain_count": 4,
+   "pole_angle_deg": -90,
+   "pole_residual_m": 0.001808,
+   "wrist_copy_rotation": "wrist.L"
+  },
+  "R": {
+   "target": "IK_hand.R",
+   "pole": "POLE_elbow.R",
+   "ik_bone": "lowerarm02.R",
+   "chain_count": 4,
+   "pole_angle_deg": -90,
+   "pole_residual_m": 0.001808,
+   "wrist_copy_rotation": "wrist.R"
+  }
+ },
+ "leg": {
+  "L": {
+   "target": "FOOT_lock.L",
+   "pole": "POLE_knee.L",
+   "ik_bone": "lowerleg02.L",
+   "chain_count": 4,
+   "pole_angle_deg": -85,
+   "pole_residual_m": 0.001042
+  },
+  "R": {
+   "target": "FOOT_lock.R",
+   "pole": "POLE_knee.R",
+   "ik_bone": "lowerleg02.R",
+   "chain_count": 4,
+   "pole_angle_deg": -95,
+   "pole_residual_m": 0.001042
+  }
+ },
+ "head": {
+  "target": "LOOK_target",
+  "bone": "head",
+  "track_axis": "TRACK_Z",
+  "influence": 0.6
+ },
+ "finger_bend": {
+  "L": {
+   "index": {
+    "axis": "X",
+    "sign": 1,
+    "gain_m": 0.0308,
+    "metric": "tip \u2192 wrist"
+   },
+   "thumb": {
+    "axis": "X",
+    "sign": 1,
+    "gain_m": 0.0536,
+    "metric": "thumb tip \u2192 pinky MCP"
+   }
+  },
+  "R": {
+   "index": {
+    "axis": "X",
+    "sign": 1,
+    "gain_m": 0.0308,
+    "metric": "tip \u2192 wrist"
+   },
+   "thumb": {
+    "axis": "X",
+    "sign": 1,
+    "gain_m": 0.0536,
+    "metric": "thumb tip \u2192 pinky MCP"
+   }
+  }
+ },
+ "finger_curl_max_rad": {
+  "thumb": [
+   0.5,
+   0.6,
+   0.6
+  ],
+  "index": [
+   1.2,
+   1.3,
+   0.9
+  ],
+  "middle": [
+   1.25,
+   1.35,
+   0.9
+  ],
+  "ring": [
+   1.25,
+   1.35,
+   0.9
+  ],
+  "pinky": [
+   1.2,
+   1.3,
+   0.9
+  ]
+ }
+}

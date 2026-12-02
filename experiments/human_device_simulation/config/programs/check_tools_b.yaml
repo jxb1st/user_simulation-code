@@ -1,0 +1,8 @@
+# Plan 2 whole-plan review check program (2026-10-20): the grinder brush tilted 45° handle-up in the empty throat (Critical 1).
+# Check frames only: never published.
+program_id: check_tools_b
+scene: coffee_machine
+seed: 37
+start_state: {ledger: {hopper: {contents: {beans: 0}}}, device: {grinder_clean: false}}
+actions:
+  - clean the grinder

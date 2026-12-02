@@ -1,0 +1,12 @@
+# Reference generalization on a keypad: five referring expressions for keys of the microwave_v2 panel, plus a count argument.
+program_id: fam_press_refs
+scene: microwave_v2
+seed: 37
+actions:
+  - press the key labeled Popcorn
+  - press the top-left key
+  - press the key below Microwave
+  - press the key right of Grill
+  - press the Start key twice
+  - wait 2 seconds
+  - press the bottom-left key

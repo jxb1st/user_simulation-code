@@ -1,0 +1,51 @@
+# Coffee corpus v2 row 38 (maintenance, C = CPU only): `start_of_day` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_start_of_day
+scene: coffee_machine
+seed: 37
+goal: 'Start the day: switch on, warm up, purge group head and wand, preheat the glass cup'
+corpus:
+  row: 38
+  tier: maintenance
+  rendered: false
+start_state:
+  device:
+    power: false
+actions:
+- turn the machine on
+- wait for 30 seconds
+- proc: purge_group
+  args:
+    dur: 3 seconds
+- proc: purge_wand
+  args:
+    dur: 2 seconds
+- proc: preheat
+  args:
+    cup: the glass cup
+subgoals:
+- id: power_on
+  words: machine on
+  when: once
+  all:
+  - node: device
+    attr: power
+    is: true
+- id: purged
+  words: group head and steam wand purged (65 mL into the drip tray)
+  when: once
+  all:
+  - node: device
+    attr: tray_ml
+    min: 64.5
+  - node: device
+    attr: tray_ml
+    max: 65.5
+- id: warm
+  words: glass cup warm
+  when: end
+  all:
+  - node: glass_cup
+    attr: warm
+    is: true

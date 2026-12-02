@@ -1,0 +1,25 @@
+# Task microwave_v2_cook: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: microwave_v2_cook
+scene: microwave_v2
+seed: 37
+goal: Cook a bowl for 2:25 at full microwave power, then take it out
+actions:
+- open the microwave door
+- move the bowl into the microwave
+- close the microwave door
+- press the Microwave key
+- turn the dial to 2:25
+- press the Start key
+- wait 4 seconds
+- press the Stop key
+- open the microwave door
+- move the bowl back where it was
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+# This demo stops the cycle after 4 s: the sub-goals say "running" and "stopped", never "cooked".
+subgoals:
+- {id: loaded, words: "bowl inside, door closed", when: once, all: [{edge: at, from: bowl, to: cavity_place}, {node: door, attr: open, max: 0.05}]}
+- {id: time_set, words: "2:25 at full microwave power set", when: once, all: [{node: device, attr: mode, is: "microwave"}, {node: device, attr: set_time_s, is: 145}]}
+- {id: started, words: cycle running, when: once, all: [{node: device, attr: running, is: true}]}
+- {id: stopped, words: cycle stopped and cleared, all: [{node: device, attr: running, is: false}, {node: device, attr: mode, is: null}]}
+- {id: unloaded, words: bowl back on the counter, all: [{edge: at, from: bowl, to: home}]}

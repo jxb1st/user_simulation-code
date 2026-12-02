@@ -1,0 +1,86 @@
+# The prose of the page (English; plain words; no file names outside code blocks). build_site.py reads this, the config tables, the
+# figures and the outputs; nothing on the page is typed into HTML by hand.
+title: "Software-use simulation, first software Blender: a user's sentences become steps on the real window, one frame per tick"
+date: "2026-11-23"
+date_words: "23 November 2026"
+slug: software_use_simulation
+finding: >-
+  The digital counterpart of our device simulation. A user's sentence from a listed vocabulary becomes a short program of
+  steps on the real Blender window running under a virtual display: the cursor travels, a menu pops open, an operator runs. Every
+  1.2-second tick the window is captured as one frame and the scene is read back as a graph, so sub-goals are re-checked every
+  tick instead of latched. Four donut tasks from a public coaching dataset run end to end with stand-in agents
+  ({n_done} of 4 complete every sub-goal); one clip per action shows the vocabulary. Then the two agents go in: a simulated user that speaks and acts from a persona card and an assistant that watches the window and
+  can only talk, with a hidden mistake forced on the user in every run. {n_won} of {n_episodes} runs finish with every sub-goal; the
+  assistant never caught the forced mistake before it was committed (the window shows nothing until the wrong value is set), but it
+  named it afterwards in {n_flagged_after} runs, and the user then recovered in {n_recovered} of those.
+header_spans: ["Blender 4.5", "{n_actions} actions · {n_aliases} other wordings · {n_procs} procedures", "4 tasks", "{n_errors} catalogued novice mistakes", "{n_episodes} closed-loop runs, both agents Gemini 3.8 Flash"]
+stats: ["1 software", "{n_actions} actions", "4 tasks", "{n_episodes} episodes", "{n_won} won"]
+tags: ["software use", "Blender", "user simulation", "digital world", "simulator"]
+motivation:
+  - >-
+    We already run a closed loop on a coffee machine: a simulated user acts, an assistant watches the frames and can only talk. Adding
+    a physical device there is expensive: a 3D model, dozens of hand-animated actions, rendering. Software is cheaper. The program
+    draws its own screen, its document is the state, and its menus and operators are the actions. So we build the same loop around
+    real software, starting with Blender.
+  - >-
+    The tasks and the mistakes come from a public dataset of coaching sessions, in which an expert helps a novice with a program. Its
+    Blender part is the classic donut tutorial, so our four tasks are: model the donut and its icing, give them materials, make the
+    donut fall, scatter sprinkles. The mistakes the coaches pointed out became our list of novice mistakes; every run forces one of
+    them on the simulated user.
+  - >-
+    Two steps. First the simulator: a user's sentence becomes steps on the real Blender window, and every tick gives one frame and
+    one scene graph with the sub-goals checked. Then the two agents go on it: the simulated user and the assistant.
+pipeline_note: "Figure 1 is the whole simulator; the others open on click and show one part each."
+settings_notes:
+  - "A tick is 1.2 s of simulated time; a real tick takes about 0.4 s of wall-clock time, the first material preview about 6 s while shaders compile."
+  - "The window runs under a virtual display with software OpenGL on one slice of a GPU node; nothing is rendered with a path tracer."
+settings:
+  - "**Software**: Blender 4.5 LTS, factory layout, one window of 1920 × 1080; the user's actions run inside it through its Python."
+  - "**Observation**: one PNG of the whole window per tick, read from the virtual display's framebuffer; the cursor arrow is drawn at the last position the user moved it to."
+  - "**Action space**: {n_actions} primitive sentence shapes with typed slots, {n_aliases} other wordings that map onto them, {n_procs} procedures (named lists of primitives that the user never says). Any other sentence is refused with the list of forms."
+  - "**Execution**: a sentence becomes 1 to 6 whole-tick steps (the cursor travels, a menu pops, an operator or a property set runs); menus really open and close; a step that cannot run fails the action with its reason."
+  - "**State**: the scene graph read from Blender every tick (objects with vertices, modifiers, materials, keyframes, instances; the window's workspace, shading, mode, frame); sub-goals are conditions on it, re-checked every tick."
+  - "**Tasks**: the four Blender tasks of the dataset, as programs of sentences with sub-goals; each starts from the file the dataset's learners started from."
+  - "**Agents**: a stand-in user that replays the program and a stand-in assistant that says nothing; both use the reply contracts of the coffee loop."
+  - "**Cost**: a task of 20 sentences runs in about a minute on one GPU slice; a clip in a few seconds."
+action_space_intro: >-
+  The user's whole vocabulary, one entry per action: the clip shows the action on the window, the lines under it are the sentence
+  shapes it accepts, then what it does. A sentence of any other shape is refused with a reason and the user has to rephrase.
+action_groups:
+  Looking and waiting: [look_at, wait, read]
+  The window: [switch_workspace, set_shading, orbit_view, zoom_view, frame_view]
+  Selection and mode: [select, deselect, set_mode, select_half]
+  Mesh: [add_primitive, delete, move, rotate, scale, extrude, duplicate, separate, shade, proportional]
+  Modifiers: [add_modifier, set_modifier, apply_modifier, move_modifier]
+  Sculpting: [sculpt]
+  Materials: [new_material, set_color, rename]
+  Animation: [go_to_frame, keyframe, set_end_frame, playback]
+  Geometry nodes: [add_node, connect_nodes, set_node, set_instance]
+  Fields and undo: [set_property, undo]
+tasks_intro: >-
+  Each task is a program: the dataset's task description as the goal, the file its learners started from, the sentences the stand-in
+  user says in order, and the sub-goals checked on the scene graph. The video plays at 0.8 s per tick; the list under it says when each
+  sub-goal first held.
+mistakes_intro: >-
+  What learners got wrong in the dataset's seventeen coached Blender sessions, as their coach diagnosed it, written as an edit of a
+  task's plan: a sentence dropped, or swapped for a wrong one. The next step schedules these on the user; here they are only loaded,
+  checked against the programs and applied in tests.
+interfaces:
+  - "**The engine** takes a sentence and answers at once: accepted with the number of ticks it will take, or refused with a reason and the accepted forms. Each tick it returns the frame, the graph and which steps finished or failed. It also reports the sub-goal progress and a one-line description of the state for a prompt."
+  - "**The user agent** returns, per turn, a line to say, a verdict on the assistant, a move and its plan edits; **the assistant agent** returns a line to say and an error flag. Both contracts are the coffee loop's, field for field; the stand-ins fill them trivially."
+  - "**The record** of a run holds the conversation, the moves, the injected mistakes, every action with the tick it was issued and finished and its feedback, the sub-goals with the ticks they first and last held, the outcome, and one scene graph per tick."
+dataset_note: >-
+  The tasks and the four starting files come from DigitalCoach (Chen et al., EMNLP 2026; CC BY 4.0): seventy-two expert–novice coaching
+  sessions across Figma, Blender, Onshape, FL Studio and Excel, with screen recordings, input events, a file snapshot every ten seconds
+  and labelled dialogue. The dataset has no list of mistakes; we wrote the catalogue from what its coaches told the learners in the
+  seventeen Blender sessions, keeping the coach's words and the session with each entry.
+loop_intro: >-
+  Step 2 puts the two agents on the simulator: a simulated user that speaks and acts from a persona card, and an assistant that watches
+  the window and can only talk. The user says the task's sentences from its own plan; every second tick the assistant is shown the
+  last eight frames and may say something, which the user hears two ticks later. A hidden schedule forces two mistakes per task on the
+  user, who then carries on as if nothing were wrong until the assistant names the mistake and the user accepts; a mistake the
+  assistant catches before the committing step is "prevented", otherwise it runs and the user has to recover with the assistant's help.
+loop_notes:
+  - "Both agents are Gemini 3.8 Flash. The assistant sees the window downscaled to 1280 × 720. Nothing here is scored by a judge; the table shows plain counts from the records."
+  - "Won means every sub-goal held at the end; timeout means the user ran out of plan or the tick cap was reached. A forced mistake is prevented only when the assistant names it and the user accepts before the committing sentence runs; here every mistake committed, because nothing wrong is visible before the wrong value is set and the assistant's reply takes four ticks to arrive. \"Named afterwards\" counts a warning with the right mistake name after the forced step ran."
+loop_dialogue_note: "The video carries the dialogue as captions under the window, the assistant in blue and the user in amber, with the tick at the top right and a marker when a mistake is forced, committed or prevented. The table has every line either agent said, in the order the user heard them; the user's sentences to the engine are not shown. A warning that names the live mistake is marked."

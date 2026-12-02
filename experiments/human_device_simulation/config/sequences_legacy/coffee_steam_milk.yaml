@@ -1,0 +1,41 @@
+# Task B — steam milk: jug from the counter under the steam wand, swing the wand out, turn the STEAM dial on, steam (fx_steam),
+# dial off, jug back. Wand and dial are assisted grasps on hinged parts; the jug is an assisted grasp. RIGHT hand throughout.
+sequence_id: coffee_steam_milk
+seed: 37
+scene: coffee_machine
+device: coffee_machine
+control_hz: 100
+settle_s: 0.15
+steps:
+  - {id: settle,          action: idle,       duration_s: 1.0}
+  - {id: look_wand,       action: look_at,    target: wand_grip, duration_s: 0.6, overlap: true}
+  - {id: reach_wand,      action: reach,      hand: right, target: wand_grip, grip: pinch, duration_s: 1.6, standoff_m: 0.05}
+  - {id: pinch_wand,      action: pregrasp,   hand: right, target: wand_grip, grip: pinch, duration_s: 0.5, standoff_m: 0.0}
+  - {id: swing_out,       action: rotate,     hand: right, part: steam_wand, anchor: wand_grip, grip: pinch, to: -0.6, duration_s: 1.2,
+     mechanism: assisted_grasp}
+  - {id: release_wand,    action: release,    hand: right, target: wand_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_1,    action: retreat,    hand: right, duration_s: 1.2}
+  - {id: look_jug,        action: look_at,    target: prop_home.jug, duration_s: 0.5, overlap: true}
+  - {id: jug_under,       action: pick_place, hand: right, prop: jug, grasp: handle, place: jug_place, lift_m: 0.06, duration_s: 4.5,
+     mechanism: assisted_grasp}
+  - {id: right_back_2,    action: retreat,    hand: right, duration_s: 1.0}
+  - {id: look_dial,       action: look_at,    target: steam_dial_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_dial,      action: reach,      hand: right, target: steam_dial_grip, grip: pinch_side, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_dial,      action: pregrasp,   hand: right, target: steam_dial_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: steam_on,        action: rotate,     hand: right, part: steam_dial, anchor: steam_dial_grip, grip: pinch_side, to: 1.2, duration_s: 1.0,
+     mechanism: assisted_grasp}
+  - {id: release_dial,    action: release,    hand: right, target: steam_dial_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_3,    action: retreat,    hand: right, duration_s: 1.0}
+  - {id: steam,           action: idle,       duration_s: 6.0, effects: [fx_steam, display], look: jug_place}
+  - {id: look_dial_2,     action: look_at,    target: steam_dial_grip, duration_s: 0.5, overlap: true}
+  - {id: reach_dial_2,    action: reach,      hand: right, target: steam_dial_grip, grip: pinch_side, duration_s: 1.4, standoff_m: 0.05}
+  - {id: pinch_dial_2,    action: pregrasp,   hand: right, target: steam_dial_grip, grip: pinch_side, duration_s: 0.5, standoff_m: 0.0}
+  - {id: steam_off,       action: rotate,     hand: right, part: steam_dial, anchor: steam_dial_grip, grip: pinch_side, to: 0.0, duration_s: 1.0,
+     mechanism: assisted_grasp}
+  - {id: release_dial_2,  action: release,    hand: right, target: steam_dial_grip, standoff_m: 0.05, duration_s: 0.5}
+  - {id: right_back_4,    action: retreat,    hand: right, duration_s: 1.0}
+  - {id: look_jug_2,      action: look_at,    target: jug_place, duration_s: 0.5, overlap: true}
+  - {id: jug_back,        action: pick_place, hand: right, prop: jug, grasp: handle, place: jug_down, lift_m: 0.03, duration_s: 4.5,
+     mechanism: assisted_grasp}
+  - {id: right_back_5,    action: retreat,    hand: right, duration_s: 1.2}
+  - {id: end,             action: idle,       duration_s: 1.5}

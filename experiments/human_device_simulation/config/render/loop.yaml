@@ -1,0 +1,9 @@
+# Loop profile: the per-tick frames the assistant sees in the user loop (coffee_user_simulation): one pane of the 1042×318 composite.
+profile: loop
+engine: CYCLES
+width: 520
+height: 292
+samples: 16
+denoise: true
+max_bounces: 6
+fps: 30

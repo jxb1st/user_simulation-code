@@ -1,0 +1,44 @@
+# Where the cursor goes for each UI step (design Part 3): positions inside the live area / region rectangles of Blender's factory
+# Layout at 1920×1080 (measured on the spike screenshots of 2026-11-23). dx/dy = pixels from the region's top-left corner (a negative
+# dx counts from the right edge); fx/fy = fractions of the region. area WINDOW = the whole window (the top bar is not a screen area).
+# Dynamic anchors (resolved by the executor from the live scene): object:<name> (the object's projected position in the viewport),
+# outliner:<name> (its row), timeline:frame:<n> (the frame on the timeline), node:<bl_idname> (a node in the node editor),
+# brush:<tile> (a brush tile of the sculpt asset shelf at the bottom of the viewport; 60 px pitch).
+anchors:
+  viewport:center:        {area: VIEW_3D, region: WINDOW, fx: 0.5, fy: 0.5}
+  header:mode:            {area: VIEW_3D, region: HEADER, dx: 105, dy: 14}
+  header:view:            {area: VIEW_3D, region: HEADER, dx: 190, dy: 14}
+  header:select:          {area: VIEW_3D, region: HEADER, dx: 238, dy: 14}
+  header:add:             {area: VIEW_3D, region: HEADER, dx: 283, dy: 14}
+  header:object:          {area: VIEW_3D, region: HEADER, dx: 329, dy: 14}
+  header:proportional:    {area: VIEW_3D, region: HEADER, dx: 857, dy: 14}
+  shading:WIREFRAME:      {area: VIEW_3D, region: HEADER, dx: -99, dy: 14}
+  shading:SOLID:          {area: VIEW_3D, region: HEADER, dx: -80, dy: 14}
+  shading:MATERIAL:       {area: VIEW_3D, region: HEADER, dx: -60, dy: 14}
+  shading:RENDERED:       {area: VIEW_3D, region: HEADER, dx: -39, dy: 14}
+  tool:select_box:        {area: VIEW_3D, region: TOOLS, dx: 20, dy: 30}
+  workspace:Layout:       {area: WINDOW, dx: 303, dy: 15}
+  workspace:Modeling:     {area: WINDOW, dx: 368, dy: 15}
+  workspace:Sculpting:    {area: WINDOW, dx: 441, dy: 15}
+  workspace:UV Editing:   {area: WINDOW, dx: 516, dy: 15}
+  workspace:Texture Paint: {area: WINDOW, dx: 603, dy: 15}
+  workspace:Shading:      {area: WINDOW, dx: 680, dy: 15}
+  workspace:Animation:    {area: WINDOW, dx: 751, dy: 15}
+  workspace:Rendering:    {area: WINDOW, dx: 829, dy: 15}
+  workspace:Compositing:  {area: WINDOW, dx: 912, dy: 15}
+  workspace:Geometry Nodes: {area: WINDOW, dx: 1013, dy: 15}
+  workspace:Scripting:    {area: WINDOW, dx: 1106, dy: 15}
+  props:tab:OBJECT:       {area: PROPERTIES, region: NAVIGATION_BAR, dx: 16, dy: 277}
+  props:tab:MODIFIER:     {area: PROPERTIES, region: NAVIGATION_BAR, dx: 16, dy: 306}
+  props:tab:MATERIAL:     {area: PROPERTIES, region: NAVIGATION_BAR, dx: 16, dy: 451}
+  props:tab:DATA:         {area: PROPERTIES, region: NAVIGATION_BAR, dx: 16, dy: 422}
+  props:add_modifier:     {area: PROPERTIES, region: WINDOW, dx: 100, dy: 40}
+  props:field:            {area: PROPERTIES, region: WINDOW, dx: 200, dy: 160}
+  props:new_material:     {area: PROPERTIES, region: WINDOW, dx: 150, dy: 120}
+  props:base_color:       {area: PROPERTIES, region: WINDOW, dx: 190, dy: 300}
+  outliner:top:           {area: OUTLINER, region: WINDOW, dx: 90, dy: 54}
+  timeline:play:          {area: DOPESHEET_EDITOR, region: HEADER, dx: 815, dy: 14}
+  timeline:end:           {area: DOPESHEET_EDITOR, region: HEADER, dx: -55, dy: 14}
+  node_editor:add:        {area: NODE_EDITOR, region: HEADER, dx: 283, dy: 14}
+  node_editor:center:     {area: NODE_EDITOR, region: WINDOW, fx: 0.5, fy: 0.5}
+dynamic: ["object:", "outliner:", "timeline:frame:", "node:", "brush:"]

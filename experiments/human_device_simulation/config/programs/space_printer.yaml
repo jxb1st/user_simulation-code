@@ -1,0 +1,13 @@
+# Action-space coverage for the printer (ACTION_SPACE.md Sec. 9): one command per available family, each in the model-facing form the scene's action space prints.
+program_id: space_printer
+scene: printer
+seed: 37
+goal: Every command family of the printer action space once, in the printed form
+actions:
+- open the paper tray
+- move the paper stack in the tray
+- close the paper tray
+- press the ok key
+- wait 4 seconds
+- open the paper tray to 50%
+- close the paper tray

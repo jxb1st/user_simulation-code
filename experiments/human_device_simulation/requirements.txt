@@ -1,0 +1,6 @@
+mujoco==3.5.0
+numpy
+scipy
+pyyaml
+pillow
+pytest

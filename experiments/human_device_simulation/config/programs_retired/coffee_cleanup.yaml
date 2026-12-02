@@ -1,0 +1,35 @@
+# Coffee station workflow (design 2026-10-18-coffee-station-design.md): every step is an action-family sentence; the executor grounds, expands and runs it.
+# Clean-up after a shot: knock the puck out (the portafilter rests on the knock box meanwhile), purge the wand, empty and refit the drip tray, refill the tank, lock the portafilter back in.
+program_id: coffee_cleanup
+scene: coffee_machine
+seed: 37
+goal: Clean up after a shot and get the station ready again
+initial_state:
+  portafilter:
+    contents:
+      grounds: 18
+    flags:
+      puck: true
+      locked: true
+  water_tank:
+    contents:
+      water: 300
+  at:
+    portafilter: group_locked
+actions:
+- move the portafilter onto the knock box
+- turn the steam dial to steam
+- wait 2 seconds
+- turn the steam dial to off
+- pull out the drip tray
+- push the drip tray back in
+- pour 500 mL of water from the water pitcher into the water tank
+- move the portafilter into the group head
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: knocked, words: the spent puck knocked into the knock box, when: once, all: [{edge: contains, from: knock_box, to: puck, min: 1}]}
+- {id: purged, words: the steam wand purged into the drip tray, when: once, all: [{edge: contains, from: drip_tray, to: water, min: 10}]}
+- {id: tray_out, words: drip tray pulled out, when: once, all: [{node: drip_tray, attr: open, min: 0.5}]}
+- {id: ready, words: "clean portafilter locked in, tray in, tank refilled", all: [{node: portafilter, attr: puck, is: false}, {edge: locked_in, from: portafilter, to: group_locked}, {node: drip_tray, attr: open, max: 0.05}, {edge: contains, from: water_tank, to: water, min: 750}]}
+- {id: idle, words: "steam dial off, nothing running", all: [{node: device, attr: steam, is: "off"}, {node: device, attr: busy, is: false}]}

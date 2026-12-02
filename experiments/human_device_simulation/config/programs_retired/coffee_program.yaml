@@ -1,0 +1,18 @@
+# Task coffee_program: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: coffee_program
+scene: coffee_machine
+seed: 37
+goal: Switch the machine on and program the single-shot dose with FILTER SIZE, PROGRAM and 1 CUP
+actions:
+- press the POWER key
+- wait 2 seconds
+- press the FILTER SIZE key
+- press the PROGRAM key
+- press the 1 CUP key
+- wait 3 seconds
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+subgoals:
+- {id: "on", words: machine switched on, all: [{node: device, attr: power, is: true}]}
+- {id: programmed, words: single-shot dose programmed, all: [{node: device, attr: programmed, is: "1 cup"}]}
+- {id: idle, words: nothing running, all: [{node: device, attr: busy, is: false}]}

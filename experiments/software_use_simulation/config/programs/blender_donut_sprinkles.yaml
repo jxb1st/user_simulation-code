@@ -1,0 +1,30 @@
+# DigitalCoach task 0204 "Add Sprinkles to Donut Icing in Blender" (4 coached sessions). Initial file: donut + icing (materials, the
+# falling action on the icing). A small sphere becomes the sprinkle; geometry nodes scatter instances of it over the icing.
+program_id: blender_donut_sprinkles
+software: blender
+goal: "Scatter sprinkles over the icing with geometry nodes: make a small sprinkle mesh, distribute points on the icing and instance the sprinkle on them, then set the density."
+task_source: {dataset: DigitalCoach, task: "0204", sessions: 4}
+initial_file: donut_sprinkles_start.blend
+names: {donut: Torus.001, icing: Torus.002, sprinkle: sprinkle}
+actions:
+- add a sphere
+- rename the sphere to sprinkle
+- scale the sprinkle by 0.04
+- scale the sprinkle by 2.5 along z
+- move the sprinkle 3 m along x
+- proc: scatter
+  args: {surface: the icing, sprinkle: the sprinkle, density: "60"}
+- set the viewport shading to material preview
+subgoals:
+- id: sprinkle_mesh
+  words: "a small sprinkle mesh"
+  all: [{node: sprinkle, attr: type, is: MESH}, {node: sprinkle, attr: scale.x, max: 0.1}]
+- id: geometry_nodes
+  words: "a geometry nodes modifier on the icing"
+  all: [{node: Torus.002, attr: has_geometry_nodes, is: true}]
+- id: scatter_nodes
+  words: "distribute points on faces → instance on points in the node tree"
+  all: [{node: Torus.002, attr: nodes.has_distribute, is: true}, {node: Torus.002, attr: nodes.has_instance, is: true}]
+- id: instances
+  words: "sprinkle instances on the icing"
+  all: [{node: Torus.002, attr: instances, min: 20}]

@@ -1,0 +1,55 @@
+# Coffee corpus v2 row 1 (drink, C = CPU only): `espresso_single` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_espresso_single
+scene: coffee_machine
+seed: 37
+goal: Pull a single espresso into the glass cup
+corpus:
+  row: 1
+  tier: drink
+  rendered: false
+actions:
+- move the portafilter in the grinder cradle
+- grind
+- wait until the grinder stops
+- move the portafilter back where it was
+- distribute the grounds
+- tamp the grounds firmly
+- lock the portafilter into the group head
+- move the glass cup under the group head
+- press the 1 CUP key
+- look at the glass cup
+- wait until the shot stops
+- move the glass cup back where it was
+subgoals:
+- id: tamped
+  words: grounds tamped
+  when: once
+  all:
+  - node: portafilter
+    attr: tamped_kpa
+    min: 15
+- id: locked
+  words: portafilter locked in
+  when: once
+  all:
+  - node: device
+    attr: locked
+    is: true
+- id: espresso
+  words: 30 mL espresso in the glass cup with crema, cup home
+  when: end
+  all:
+  - node: glass_cup
+    attr: espresso_ml
+    min: 29.5
+  - node: glass_cup
+    attr: espresso_ml
+    max: 30.5
+  - node: glass_cup
+    attr: crema
+    is: true
+  - edge: at
+    from: glass_cup
+    to: home

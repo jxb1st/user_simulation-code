@@ -1,0 +1,18 @@
+# Task coffee_setup: every step is an action-family sentence (ACTION_SPACE.md); the executor grounds, expands and runs it.
+program_id: coffee_setup
+scene: coffee_machine
+seed: 37
+goal: Adjust grind size and grind amount, then pull the drip tray out and push it back
+actions:
+- turn the grind size dial 45 degrees clockwise
+- turn the grind amount dial 50 degrees counter-clockwise
+- pull out the drip tray
+- wait 1 second
+- push the drip tray back in
+
+# Sub-goals (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7): conditions over the scene graph; once = milestone, end = must hold at the end.
+# 45 deg clockwise on the grind size dial reads 11.3 (from 8.5); 50 deg counter-clockwise on the grind amount dial reads 14.4 g (from 18 g).
+subgoals:
+- {id: tray_out, words: drip tray pulled out, when: once, all: [{node: drip_tray, attr: open, min: 0.5}]}
+- {id: dialled, words: grind size and dose changed, all: [{node: device, attr: grind_size, min: 11}, {node: device, attr: dose_g, max: 15}]}
+- {id: tray_in, words: drip tray pushed back in, all: [{node: drip_tray, attr: open, max: 0.05}]}

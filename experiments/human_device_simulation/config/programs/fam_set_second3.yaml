@@ -1,0 +1,7 @@
+program_id: fam_set_second3
+scene: induction_range
+seed: 37
+actions:
+  - turn the second knob from the left to level 3
+  - wait 2 seconds
+  - turn it to off

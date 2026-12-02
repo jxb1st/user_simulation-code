@@ -1,0 +1,127 @@
+# Kitchen counter scene for the coffee_machine sequences. World frame: metres, +Z up, device front faces -Y, the human stands at
+# negative Y and faces +Y. The machine's steam side is +X (the user's right).
+scene_id: kitchen_coffee_machine
+device: coffee_machine                             # config/devices/coffee_machine.yaml (procedural Barista Express-style unit)
+support:
+  kind: counter
+  top_z_m: 0.90
+  size_m: [1.80, 0.62, 0.90]
+  center_xy_m: [0.0, 0.36]
+  color: [0.72, 0.70, 0.66]
+  splashback_color: [0.80, 0.82, 0.80]
+device_pose:
+  position_xy_m: [0.0, 0.30]                       # front face at y = 0.13, panel at 1.20 m, group head at 1.12 m
+  yaw_rad: 0.0
+human:
+  # Stance (2026-10-11 reach scan): RIGHT hand = portafilter, tamper, panel buttons, steam dial, wand, jug; LEFT hand = cup, drip tray,
+  # grind-size dial on the left face. The machine is only 0.31 m wide, so the user stands nearly centred.
+  stand_position_m: [0.06, -0.24]
+  yaw_rad: 3.141592653589793
+props:                                            # config/props.yaml entries on the counter top (z = top_z_m); station layout 2026-10-18 (A3 reach probe)
+  # plan 2 Task 4 (2026-10-20): 25 props. The sink takes the left back, so the ice bucket moved to the front-left, the scoop into the gap
+  # between the sink and the machine, the knock box and the bean bag to the right; every grasp's pregrasp probed with the executor's lean
+  # solver; prop AABBs ≥ 2 cm apart (moved / new props). `at_anchor: <device anchor>` homes: the hopper on its seat, the lid on the hopper's
+  # rim, the upper burr in the throat, the old filter cartridge in the tank, the cloth on the machine top, the cleaning disc on the deck's end.
+  - {id: portafilter, position_xy_m: [0.30, 0.12], yaw_rad: 0.0}      # handle toward the user (-Y)
+  - {id: tamper, position_xy_m: [0.42, 0.10], yaw_rad: 0.0}
+  - {id: dosing_cup, position_xy_m: [0.22, 0.26], yaw_rad: 0.0}       # right of the machine, behind the wand's arc, left of the scale (a left-side home put its right-hand pick out of reach)
+  - {id: cup, position_xy_m: [-0.25, 0.10], yaw_rad: 0.0}             # handle at +X
+  - {id: glass, position_xy_m: [-0.34, 0.10], yaw_rad: 0.0}
+  - {id: jug, position_xy_m: [0.46, 0.22], yaw_rad: 0.0}              # handle at +X (2026-10-18: 0.50 -> 0.46, the handle grasp was 0.93 of the right arm)
+  - {id: milk_carton, position_xy_m: [0.60, 0.17], yaw_rad: 3.141592653589793}   # front right, grasp side toward the machine: clear of the detail camera's line to the scale (C2 frames)
+  - {id: water_pitcher, position_xy_m: [0.72, 0.10], yaw_rad: 3.141592653589793}   # front right, handle toward the machine (-X) so the grasp stays within reach
+  - {id: sink, position_xy_m: [-0.40, 0.32], yaw_rad: 0.0}            # basin 0.30 x 0.24, not graspable; 2 cm behind the brief's y 0.30 so the ice bucket fits in front of it
+  - {id: ice_bucket, position_xy_m: [-0.495, 0.115], yaw_rad: 0.0}    # front-left, handle toward the glass (2 cm from the glass and from the sink)
+  - {id: scoop, position_xy_m: [-0.2025, 0.2975], yaw_rad: -1.5707963267948966}   # in the gap between the sink and the machine, handle toward the user
+  - {id: grinder_brush, position_xy_m: [-0.343, 0.169], yaw_rad: 0.0} # behind the glass / cup row, bristles to -X
+  - {id: wdt_tool, position_xy_m: [-0.170, 0.085], yaw_rad: 0.0}      # in front of the machine's left corner, clear of the drip tray's pull-out
+  - {id: tablet_tub, position_xy_m: [-0.2025, 0.366], yaw_rad: -1.5707963267948966}   # behind the scoop; grasp side toward the user (+X faced the machine wall)
+  - {id: filter_cartridge_new, position_xy_m: [-0.2025, 0.4285], yaw_rad: 0.0}
+  - {id: knock_box, position_xy_m: [0.46, 0.360], yaw_rad: 3.141592653589793}     # right back (was -0.28, 0.31): the right hand knocks the portafilter
+  - {id: bean_bag, position_xy_m: [0.506, 0.103], yaw_rad: -1.5707963267948966}   # right front between the tamper, jug and carton; grasp side toward the user
+  - {id: descaler, position_xy_m: [0.5805, 0.0825], yaw_rad: -1.5707963267948966}     # slim bottle, front right; grasp side toward the user (+X faced the pitcher)
+  - {id: glass_cup, position_xy_m: [0.305, 0.225], yaw_rad: 0.0}      # behind the portafilter, left of jug_down (9.3 cm from it: a jug set down there clears it)
+  - {id: hopper, at_anchor: hopper_seat}                               # seated on the grinder
+  - {id: hopper_lid, at_anchor: hopper_fill}                           # on the hopper's rim (lift-off lid)
+  - {id: burr, at_anchor: burr_seat}                                   # in the grinder throat under the hopper
+  - {id: filter_cartridge, at_anchor: tank_filter_seat}                # the old cartridge in the water tank
+  - {id: cloth, at_anchor: top_shelf}                                  # on the machine top, front-right
+  - {id: cleaning_disc, at_anchor: deck_end_left}                      # on the cup-warming deck's left end (deck_place stays free)
+anchors:                                          # scene-level place anchors (world metres)
+  tamp_on_basket: {position_m: [0.30, 0.12, 0.945], on_object: portafilter}   # tamper base on the basket of the portafilter resting at its home spot (basket top 0.045 above the counter)
+  jug_down: {position_m: [0.38, 0.17, 0.90]}         # (2026-10-14: moved from 0.40/0.12, which overlapped the tamper at 0.42/0.10) where the jug is set down after steaming: nearer than its home (the IK wrist missed by 13 mm at 0.44/0.15 and 29 mm at the home spot)
+  knock_rest: {position_m: [0.46, 0.360, 1.00], on_object: knock_box}        # portafilter origin resting on the knock box bar (bar top at 0.112 above the counter; ring bottom 14 mm above the origin)
+  bucket_dip: {position_m: [-0.495, 0.115, 0.96], on_object: ice_bucket, hidden: true}   # scoop dip point inside the bucket (not a place a move can end)
+  sink_in: {position_m: [-0.40, 0.32, 0.91], on_object: sink}                  # "in the sink": on the basin floor (10 mm above the counter)
+  sink_edge: {position_m: [-0.27, 0.22, 1.02], on_object: sink, hidden: true}  # plan 2 Task 9: over the basin's near-right corner at rim height, the pour
+                                                                                # target when the basin centre is out of reach for the pouring hand
+  wand_wipe: {position_m: [0.2568, 0.100, 0.9945], hidden: true}               # the cloth's underside at the centre of its stroke beside the steam wand at rest
+                                                                                # (whole-plan review, Critical 2): the wand's tip (device measured wand_tip_rest
+                                                                                # 0.2643, 0.170, 0.9760) + 2 cm up the wand's axis (22° from vertical: −0.3746, 0,
+                                                                                # 0.9272), 7 cm toward the person: the flat 12 cm cloth's +Y edge 3 mm off the milk
+                                                                                # film (r 6.8 mm), never through the wand; the stroke runs ± 4 cm along the axis
+  counter_wipe: {position_m: [-0.05, 0.07, 0.90], hidden: true}                # centre of the cloth's ± 4 cm stroke (+X) on the counter in front of the machine
+                                                                                # (was -0.08: the cloth's left edge reached the WDT tool's home at x -0.16)
+room:
+  floor_size_m: 6.0
+  wall_distance_m: 0.70
+  floor_color: [0.40, 0.38, 0.35]
+  wall_color: [0.70, 0.69, 0.66]
+lights:
+  key:  {type: AREA, energy_w: 420, size_m: 2.2, position_m: [-1.5, -2.2, 2.6], look_at_m: [0.0, 0.0, 1.2]}
+  fill: {type: AREA, energy_w: 160, size_m: 3.0, position_m: [2.0, -1.6, 2.2], look_at_m: [0.0, 0.0, 1.0]}
+  rim:  {type: AREA, energy_w: 140, size_m: 1.5, position_m: [0.8, 0.9, 2.5], look_at_m: [0.0, -0.3, 1.3]}
+  world: {color: [0.45, 0.47, 0.50], strength: 0.25}
+cameras:
+  # front-right three-quarter view: the steam wand side, the portafilter handle, the cup under the group and the panel stay visible
+  external: {position_m: [2.0, -2.3, 1.7], look_at_m: [-0.05, 0.05, 1.05], lens_mm: 30}
+  # first-person camera (2026-10-21): tracks the gaze stream (device_video.motion.ego_look_track); 28 mm after check frames at 22 / 28 / 35
+  # (results/human_device_simulation/figures/ego_lens_sheet.png): the hand and the key / glass / cup ≈ 1.3× the 22 mm size, the panel and
+  # the counter still in frame; rest_look_m = the machine's front between the hopper seat and the panel (−50° from the eyes: the grinder, the
+  # panel and the group in the opening frame; the machine's centre at z 1.05 was a −79° look that put the own chest over half the frame)
+  # offset 0.16 forward / 0.08 up (was 0.12 / 0.06): with the lens at the nose the own cheek filled the right edge when the gaze
+  # yawed ≈ 90° right of the body (swirl / tap at the jug's home; check frames job 378551)
+  ego: {bone: head, offset_local_m: [0.0, 0.16, 0.08], lens_mm: 28, rest_look_m: [-0.05, 0.22, 1.26],
+        hide_objects: [Human.eyebrow001, Human.eyelashes01, Human.high-poly]}   # ego-only visibility (spec 12.1)
+  # detail: both hands from the front, above and to the hand's own side (2026-10-18: the right-hand camera was side-on at
+  # [0.35, 0.05, 0.14], which the water pitcher and milk carton at the front right now occupy: scale actions and the idle pose
+  # rendered as a grey blur; from the front-right-above the scale display, the TARE key and the props read; pours at the group
+  # head are partly covered by the forearm, see the ledger)
+  detail:                          # effect close-up (2026-10-19): frames the subject of each step from the side opposite the acting hand
+    mode: subject
+    lens_mm: 50
+    avoid: {x: [-0.22, 0.34], y_max: -0.02, margin_m: 0.05}      # the person's box (stance x 0.06, chest at y -0.12..-0.36): a lens inside it flips side / moves out
+    default:                       # offset_m / look_offset_m from the subject's position: the lens on the acting hand's side, outside the forearm's line (x mirrored for the left hand)
+      container: {offset_m: [0.12, -0.40, 0.30], look_offset_m: [0.0, 0.0, 0.02]}       # front, a little to the free side, 37° above the rim
+      control: {offset_m: [0.24, -0.26, 0.12], look_offset_m: [0.0, 0.0, 0.0]}
+      part: {offset_m: [0.35, -0.30, 0.18], look_offset_m: [0.0, 0.0, 0.0]}
+      place: {offset_m: [0.42, -0.24, 0.26], look_offset_m: [0.0, 0.0, 0.02]}            # device places sit in front of the person: from the side
+      object: {offset_m: [0.12, -0.40, 0.24], look_offset_m: [0.0, 0.0, 0.02]}
+    poses:                         # per anchor (world layout: props right of the machine at x 0.22–0.72, left at -0.25..-0.47; tuned on check frames)
+      prop_home.jug: {offset_m: [0.15, -0.20, 0.45], look_offset_m: [0.0, 0.0, 0.05]}       # steel jug: 61° above the rim, 25 cm out: a 150 mL fill = 14.4 k px (pose_explorer 372683; 60°/32 cm gave 8.6 k)
+      prop_home.glass: {offset_m: [-0.12, -0.40, 0.30], look_offset_m: [0.0, 0.0, 0.03]}
+      prop_home.cup: {offset_m: [-0.12, -0.40, 0.28], look_offset_m: [0.0, 0.0, 0.02]}
+      prop_home.water_pitcher: {offset_m: [0.10, -0.42, 0.34], look_offset_m: [0.0, 0.0, 0.06]}
+      jug_place: {offset_m: [0.10, -0.12, 0.50], look_offset_m: [0.0, 0.0, 0.06]}          # plan 3 Task 3: 70° above the jug: the steamed milk's foam cap (jug fill + foam) 21 k px; the old 26° pose saw 0 px past the rim (pose_explorer 374799 k9; foam-box diff 0.25 / 0.25 between the steam_time ends)
+      cup_place: {offset_m: [-0.25, -0.21, 0.10], look_offset_m: [0.0, 0.0, 0.065]}        # plan 3 polish: front-left, 2 cm higher, looking at the glass centre: the whole
+                                                                                # glass incl. the rim (34 px below the frame top) and the ristretto's 20 mL layer (1,383 px
+                                                                                # alone; + crema 18.9 k; a double 30.4 k); from x 0.10 the 23° frame cut the rim, from the
+                                                                                # right the locked portafilter's handle knob covers the glass top (pose_explorer 375108/375116/375124)
+      hot_water_place: {offset_m: [0.30, -0.30, 0.20], look_offset_m: [0.0, 0.0, 0.03]}      # glass in the recess: 25° from the right front shows the fill's side (30 mL = 7.7 k px; the cup_place offset showed a 0.7 k px sliver past the right pillar)
+      steam_dial_grip: {offset_m: [0.40, -0.12, 0.30], look_offset_m: [0.0, 0.0, 0.0]}
+      cradle_rest: {offset_m: [-0.10, -0.20, 0.30], look_offset_m: [0.0, 0.0, 0.025]}      # plan 3 Task 3: front-left, 34° above, into the basket under the grinder spout: 10 / 14 / 18 g of grounds 4.5–4.6 k px (the old side pose 0 px; steeper than 35 cm the spout covers it); diffs 0.25 / 0.31 (374799 k5)
+                                                                                # plan 3 polish: the dosing cup's grounds at the cradle (bean_to_cup a22–a23) read 0 px from all 33
+                                                                                # measured poses: the 60 mm cup's rim sits under the grinder housing (375108 / 375116)
+      scale_place: {offset_m: [0.40, -0.22, 0.30], look_offset_m: [0.0, 0.0, 0.02]}
+      deck_place: {offset_m: [-0.40, -0.25, 0.25], look_offset_m: [0.0, 0.0, 0.0]}
+      tray_lip: {offset_m: [-0.335, -0.16, 0.495], look_offset_m: [0.0, 0.07, 0.0]}        # plan 3 Task 3: 50 cm above-left (the old pose sat in the resting left arm: 0.01 after lift-off); |x| ≤ 0.34 and y ≤ -0.02 keep left-hand steps flipped to the same side (no jump); nearest measured pose [-0.36, -0.144, 0.495]: pull 149 k px, ratio 1.00 (374799 k5)
+      gauge_face: {offset_m: [0.08, -0.14, 0.10], look_offset_m: [0.0, 0.0, 0.0]}           # plan 3 Task 1, backflush: 19 cm from the gauge, 42° off its face, in front of the person's box (y > -0.02)
+      tank_handle: {offset_m: [0.15, 0.18, 0.25], look_offset_m: [0.0, 0.023, -0.14]}      # plan 3 Task 3: from behind-right-above (the tank pushed in is visible only through the slot's open back): push 87 k px, pull 145 k (374799 k10; the front pose saw 0 px pushed in)
+      tank_fill: {offset_m: [0.25, 0.18, 0.12], look_offset_m: [0.0, -0.02, -0.08]}        # plan 3 Task 3: behind-right: a 55 % fill under the shell top 106 k px (the front pose 0 px), 100 % 109 k (374799 k8)
+      wand_grip: {offset_m: [0.45, -0.05, 0.45], look_offset_m: [0.0, 0.0, -0.04]}          # above the extended right arm, from the right
+      hopper_fill: {offset_m: [-0.35, -0.25, 0.28], look_offset_m: [0.0, 0.0, 0.0]}
+      tamp_on_basket: {offset_m: [-0.10, -0.10, 0.30], look_offset_m: [0.0, 0.0, -0.01]}   # plan 3 Task 3: above-left of the basket at home, clear of the resting right arm (the place default sat behind it: 0.00): puck 28 k px; tamp diffs 0.151 / 0.071 (374799 k10)
+      grind_size_grip: {offset_m: [0.15, -0.10, 0.12], look_offset_m: [0.0, 0.0, 0.0]}      # plan 3 Task 3: 21 cm from the left-face dial (x mirrored for the left hand): 30 k px at the release (374799 k4)
+      grind_amount_grip: {offset_m: [0.05, -0.14, 0.0], look_offset_m: [0.0, 0.0, 0.0]}     # plan 3 Task 3: 15 cm in front of the dial: 49 k px (was 7.6 k); the pointer's sweep still changes only 0.05 of the dial's box (374799 k3)
+render:
+  fps: 30

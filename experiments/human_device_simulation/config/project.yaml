@@ -1,0 +1,41 @@
+project: human_device_simulation
+spec: human-device-simulation.md
+units: {length: m, time: s, angle: rad}
+world_frame:
+  handedness: right
+  up: "+Z"
+  device_front: "-Y"      # device fronts face -Y; the human stands at negative Y looking toward +Y
+  human_right: "+X"
+quaternion_order: wxyz
+rates: {physics_hz: 600, control_hz: 100, video_fps: 30}
+paths:
+  outputs: ../../outputs/human_device_simulation
+  results: ../../results/human_device_simulation
+  assets_raw: /gpfs/scrubbed/jxb1st/human_device/assets/raw
+  assets_processed: /gpfs/scrubbed/jxb1st/human_device/assets/processed
+  tools: /gpfs/scrubbed/jxb1st/human_device/tools
+tools:
+  blender: /gpfs/scrubbed/jxb1st/human_device/tools/blender-4.5.14-linux-x64/blender
+  blender_version: "4.5.14"
+  # Required on GPU nodes for EEVEE to use the H200 headless (measured 2026-10-05: 0.19 s/frame at 960x540 vs 3.2 s
+  # on Mesa llvmpipe when GLVND picks the Mesa EGL vendor). Export before every Blender render call.
+  blender_env:
+    __EGL_VENDOR_LIBRARY_FILENAMES: /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+  # Production engine (revised 2026-10-05 after probe job 346071): Cycles OptiX honours CUDA_VISIBLE_DEVICES and rendered
+  # on every node (1.2–1.4 s/frame at 960x540, 64 spp); EEVEE hangs when the allocated GPU is not /dev/nvidia0 because
+  # NVIDIA EGL ignores the SLURM allocation. EEVEE stays an opportunistic optimisation guarded by the software-GL check
+  # and a per-job timeout.
+  render_engine: CYCLES
+  render_engine_optional: BLENDER_EEVEE_NEXT
+  ffmpeg: /gpfs/projects/embodied3d/jianxu/conda/bin/ffmpeg
+  ffprobe: /gpfs/projects/embodied3d/jianxu/conda/bin/ffprobe
+  python: /gpfs/projects/embodied3d/jianxu/conda/envs/human_device/bin/python
+assets:
+  human_rig_ik_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/human/human_rig_ik.blend
+  human_rig_json: config/human_rig.json
+  human_controls_json: config/human_controls.json
+slurm:
+  account: embodied3d
+  partition: gpu-h200
+  qos_short: debug
+  qos_long: normal

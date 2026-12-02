@@ -1,0 +1,8 @@
+# Family generalization over a continuous argument: the same open/close family, a different opening fraction per program.
+program_id: fam_open_025
+scene: microwave_v2
+seed: 37
+actions:
+  - open the microwave door to 25%
+  - wait 1.5 seconds
+  - close the door I just opened

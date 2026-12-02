@@ -1,0 +1,54 @@
+# Coffee corpus v2 row 11 (drink, R = rendered): `flat_white` in claude_tasks/human_device_simulation/plans/2026-10-21-coffee-corpus-v2.md.
+# Every step is a primitive or alias sentence of config/families/coffee_machine.yaml, or a `proc:` step of config/procedures/coffee_machine.yaml
+# (expanded to primitive sentences when the program is loaded); sub-goals are scene-graph conditions (design 2026-10-18-scene-graph-subgoals-design.md Sec. 7).
+program_id: coffee_flat_white
+scene: coffee_machine
+seed: 37
+goal: 'Make a flat white in the glass cup: thin microfoam on a double shot'
+corpus:
+  row: 11
+  tier: drink
+  rendered: true
+actions:
+- pour 100 mL of milk from the milk carton into the jug
+- move the portafilter in the grinder cradle
+- grind
+- wait until the grinder stops
+- move the portafilter back where it was
+- break up the grounds
+- tamp firmly
+- lock the portafilter in the group head
+- move the glass cup under the group head
+- press the 2 CUP key
+- proc: steam_to
+  args:
+    celsius: 34 °C
+- wait until the shot stops
+- proc: purge_wand
+  args:
+    dur: 2 seconds
+- proc: wipe_wand
+- swirl the milk
+- pour 80 mL of milk from the jug into the glass cup slowly
+- move the glass cup back where it was
+subgoals:
+- id: microfoam
+  words: steamed, thin foam (60 mL or less)
+  when: once
+  all:
+  - node: jug
+    attr: foamed
+    is: true
+  - node: jug
+    attr: foam_ml
+    max: 60
+- id: flat_white
+  words: 80 mL of milk in the glass cup
+  when: end
+  all:
+  - node: glass_cup
+    attr: milk_ml
+    min: 79.5
+  - node: glass_cup
+    attr: milk_ml
+    max: 80.5
