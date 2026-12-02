@@ -52,7 +52,8 @@ props:                                            # config/props.yaml entries on
   - {id: hopper, at_anchor: hopper_seat}                               # seated on the grinder
   - {id: hopper_lid, at_anchor: hopper_fill}                           # on the hopper's rim (lift-off lid)
   - {id: burr, at_anchor: burr_seat}                                   # in the grinder throat under the hopper
-  - {id: filter_cartridge, at_anchor: tank_filter_seat}                # the old cartridge in the water tank
+  - {id: filter_holder, at_anchor: tank_holder_seat}                  # batch 3: the filter holder on the tank floor; the old cartridge sits in it
+  - {id: filter_cartridge, at_anchor: tank_filter_seat}                # the old cartridge in the holder in the water tank
   - {id: cloth, at_anchor: top_shelf}                                  # on the machine top, front-right
   - {id: cleaning_disc, at_anchor: deck_end_left}                      # on the cup-warming deck's left end (deck_place stays free)
 anchors:                                          # scene-level place anchors (world metres)

@@ -20,6 +20,7 @@ actions:
 - lock the portafilter into the group head
 - move the glass cup under the group head
 - press the 2 CUP key
+- read the steam light
 - proc: steam_until
   args:
     texture: velvety

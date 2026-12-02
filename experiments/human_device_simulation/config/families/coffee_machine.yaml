@@ -17,6 +17,10 @@ slot_text:
   size: "a grind size: a number 1–16, or fine | medium | coarse"
   on_off: "on | off"
   filter: "single | double (wall)"
+  n: "a count of months ahead for the filter holder's date ring: 1 to 12"
+  k1: "a panel key: 1 CUP, 2 CUP, POWER, PROGRAM or FILTER SIZE"
+  k2: "a second panel key"
+  k3: "a third panel key"
   seconds: "a hold time from 0.05 to 10 s: a 1 CUP / 2 CUP key held 1 s or longer runs for the hold; 10 s (3 s with a tablet) with the cleaning disc locked in starts a cleaning cycle, 5 s on 2 CUP with descaler in the tank descales"
 families:
   - id: look_at
@@ -220,6 +224,28 @@ families:
       accept: [["soak the new filter cartridge in the cup for 5 minutes", {ref: "the new filter cartridge", dst: "the cup", dur: "5 minutes"}],
                ["soak the 1 cup basket in the glass for 20 minutes", {ref: "the 1 cup basket", dst: "the glass", dur: "20 minutes"}]]
       refuse: ["soak the milk"]
+
+  - id: date_dial
+    generic: false
+    templates: ["set the date dial <n> months ahead", "set the date dial to <n> months ahead", "turn the date dial <n> months ahead", "set the filter date <n> months ahead"]
+    slots: {n: count}
+    meaning: "the filter holder in the slid-out tank → its date ring turned <n> months ahead (the replacement reminder; the manual says two): filter_date_months set (coffee_manual_coverage batch 3)"
+    view: detail
+    examples:
+      accept: [["set the date dial 2 months ahead", {n: "2"}], ["turn the date dial 3 months ahead", {n: "3"}]]
+      refuse: ["set the date dial"]
+
+  - id: press_together
+    generic: false
+    templates: ["press <k1> and <k2> and <k3> together( for <dur>)?", "press <k1> and <k2> together( for <dur>)?",
+                "hold <k1> and <k2> and <k3> together for <dur>", "hold <k1> and <k2> together for <dur>", "press <k1> and <k2> at the same time( for <dur>)?"]
+    slots: {k1: control, k2: control, k3: control, dur: duration}
+    meaning: "two or three panel keys pressed at once (held <dur>): with the machine off, 1 CUP + 2 CUP + POWER held 10 s starts the cleaning cycle (the cleaning disc with a tablet locked in) and PROGRAM + POWER opens the temperature mode for 5 s (then PROGRAM = default, 1 CUP +2 °F, 2 CUP +4 °F, FILTER SIZE −2 °F, POWER −4 °F); 2 CUP + POWER with descaler in the tank runs the descaling cycle; anything else does nothing (coffee_manual_coverage batch 4)"
+    view: detail
+    examples:
+      accept: [["press the 1 CUP and 2 CUP and POWER keys together for 10 seconds", {k1: "the 1 CUP", k2: "2 CUP", k3: "POWER keys", dur: "10 seconds"}],
+               ["press the PROGRAM and POWER keys together", {k1: "the PROGRAM", k2: "POWER keys"}], ["hold the 2 CUP and POWER keys together for 5 seconds", {k1: "the 2 CUP", k2: "POWER keys", dur: "5 seconds"}]]
+      refuse: ["press the 1 CUP key and the jug"]
 
 # Aliases: one primitive sentence under another name. `args` = the primitive's arguments as text with {slot} substitution;
 # `computed: true` = CoffeeExpander.ALIASES[id] builds the primitive request from the state (and may refuse, or accept as a no-op).

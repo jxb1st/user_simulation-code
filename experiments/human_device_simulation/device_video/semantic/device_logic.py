@@ -466,7 +466,7 @@ class Condition:
 
 CONDITION_FORMS = ("<container> holds <qty> of <substance>", "the shot stops", "the grinder stops", "the cycle ends (the backflush / cleaning / descaling cycle ends)",
                    "the scale reads <qty>", "the milk is microfoam | velvety | thick foam", "the milk reaches <°C>", "the CLEAN | DESCALE light goes off",
-                   "the <key> key has run <qty>")
+                   "the <key> key has run <qty>", "the machine is ready (the POWER light stops flashing)", "the STEAM light stops flashing")
 _COND_QTY = r"(?P<qty>\d+(?:\.\d+)?)\s*(?P<unit>mL|ml|g)"
 _CONDITIONS = [
     ("holds", re.compile(rf"^(?P<container>.+?) holds {_COND_QTY}(?: of (?P<substance>[a-z ]+))?$", re.I)),
@@ -476,6 +476,8 @@ _CONDITIONS = [
     ("scale_reads", re.compile(rf"^the scale reads {_COND_QTY}$", re.I)),
     ("milk_texture", re.compile(r"^the milk is (?P<texture>.+)$", re.I)),
     ("milk_temp", re.compile(r"^the milk reaches (?P<celsius>\d+(?:\.\d+)?)\s*°\s*C$", re.I)),
+    ("ready", re.compile(r"^the machine is ready$|^the machine has heated up$|^the machine has warmed up$|^the POWER light stops flashing$", re.I)),   # batch 4
+    ("steam_ready", re.compile(r"^the (?:STEAM|STEAM/HOT WATER|steam|hot water|STEAM/HOT WATER) light (?:stops flashing|is solid|stays on|is ready|comes on)$|^the steam is ready$|^the hot water is ready$", re.I)),
     ("light_off", re.compile(r"^the (?P<light>CLEAN|DESCALE|POWER) light (?:goes off|is off|turns off|has gone off)$", re.I)),
     ("key_ran", re.compile(rf"^the (?P<key>1 CUP|2 CUP) key has run {_COND_QTY}$", re.I)),
 ]
@@ -601,13 +603,22 @@ class CoffeeMachineLogic(DeviceLogic):
     # coffee_manual_coverage batch 2 (2026-12-01): washing and soaking
     WASH_PARTS = ("drip_tray", "water_tank")                              # device parts scrubbed where they stand once slid out and emptied
     WASH_PROPS = ("portafilter", "jug", "dosing_cup", "cup", "glass", "glass_cup", "cleaning_disc", "wdt_tool", "razor", "dosing_funnel", "hopper_lid",
-                  "burr", "scoop", "filter_cartridge", "filter_cartridge_new", "basket_single_1", "basket_single_2", "basket_dual_1", "basket_dual_2")
+                  "burr", "scoop", "filter_cartridge", "filter_cartridge_new", "filter_holder", "basket_single_1", "basket_single_2", "basket_dual_1", "basket_dual_2")
     SOAKABLE = ("cleaning_disc", "filter_cartridge", "filter_cartridge_new", "basket_single_1", "basket_single_2", "basket_dual_1", "basket_dual_2")
     SOAK_IN = {"cup": "cup_in", "glass": "glass_in", "glass_cup": "glass_cup_in", "sink": "sink_in"}   # vessel → the place inside it
     SOAK_WATER_ML = {"cup": 60.0, "glass": 60.0, "glass_cup": 60.0, "sink": 200.0}   # the sink: an emptied drip tray's water is enough
     SOAK_NEED_S = {"filter_cartridge_new": 300.0, "filter_cartridge": 300.0}   # the manual: a new cartridge 5 minutes; everything else 20 minutes
     SOAK_DEFAULT_S = 1200.0
     SKIP_MIN_S = 60.0                                                     # a wait this long with the machine idle is a time skip (one short idle step)
+    HOLDER_SEAT = "tank_holder_seat"                                      # batch 3: the filter holder's home on the tank floor; the cartridges seat in it
+    # coffee_manual_coverage batch 4: the machine's own interface — heating, the STEAM light, key combinations, the temperature mode, beeps, Empty Me!
+    HEAT_S = 25.0                                                         # after POWER on the machine heats (the POWER light flashes); the panel keys wait
+    STEAM_HEAT_S = 0.8                                                    # the STEAM light flashes this long after the dial turns to steam, then stays on
+    EMPTY_ME_ML = 150.0                                                   # the drip tray's float shows Empty Me! from here
+    TEMP_KEYS = {"program": 0, "1 cup": 2, "2 cup": 4, "filter size": -2, "power": -4}   # the temperature mode's keys (°F from the default)
+    TEMP_MODE_S = 5.0                                                     # the window after PROGRAM + POWER
+    RESET_HOLD_S = 3.0                                                    # PROGRAM held this long restores the default volumes and temperature
+    COMBO_CLEAN_HOLD_S = 10.0
     PANEL_KEYS = ("1 cup", "2 cup", "program", "filter size")             # keys that do nothing while the power is off
     STATE_FX_OWNERS = ("device", "steam_wand", "burr")                    # state effects that belong to no ledger row (lights, the wand's milk film,
                                                                           # the grounds dust on the upper burr while the grinder needs cleaning)
@@ -634,6 +645,7 @@ class CoffeeMachineLogic(DeviceLogic):
     START_FIELDS = {"power": "bool", "filter": "filter", "programmed_ml": "programmed", "group_dirty": "bool", "wand_dirty": "bool",
                     "filter_age": "count", "clean_light": "bool", "descale_light": "bool", "grinder_clean": "bool", "backflush_cycles": "count",
                     "tamped_kpa": "number", "distributed": "bool", "trimmed": "bool", "milk_temp_c": "number", "foam_ml": "number", "swirled": "bool", "tapped": "bool",
+                    "heating_left_s": "number", "temp_offset_f": "number",
                     "warm": "cups", "rosetta": "cups", "clean": "clean"}  # `start_state.device` keys → value kind
     START_DERIVED = {"tray_ml": "ledger.drip_tray", "knock_box_pucks": "ledger.knock_box", "tank_ml": "ledger.water_tank", "beans_g": "ledger.hopper",
                      "grounds_g": "ledger.portafilter or ledger.dosing_cup", "puck": "ledger.portafilter.flags", "locked": "at: {portafilter: group_locked}",
@@ -694,7 +706,12 @@ class CoffeeMachineLogic(DeviceLogic):
         self.washed = set()                       # props scrubbed with the brush or lifted clean out of a soak (batch 2)
         self.soaking = {}                         # prop → {"in": vessel, "t0": clock_s, "need_s": s} while it lies in the water
         self.clock_s = 0.0                        # the logic's clock (ticks and time skips)
-        self.skipped_s = 0.0                      # time skipped so far (idle minutes the video does not show)                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
+        self.skipped_s = 0.0                      # time skipped so far (idle minutes the video does not show)
+        self.filter_date_months = 0               # the holder's date ring, months ahead (batch 3; 0 = never set)
+        self.heating_left_s = 0.0                 # batch 4: seconds of heating left after POWER on (the machine starts ready)
+        self.steam_heat_left_s = 0.0              # seconds before steam flows after the dial turns to steam
+        self.temp_offset_f = 0                    # the water temperature offset set in the temperature mode (°F)
+        self.temp_mode_left_s = 0.0               # the temperature mode's window                        # WIPED surfaces wiped with the cloth (graph attr `wiped`, a sorted list)
         self.cycle = None                         # a cleaning cycle (CYCLES) from begin_cycle: {kind, …, t_s, ml_done, running}; running from its key press
         self.last_cycle = None                    # the finished cycle: {"kind", "ml"}
         self.emptying = None                      # empty / rinse: the ledger row the family's next pour empties the source into (on_pour)
@@ -743,7 +760,9 @@ class CoffeeMachineLogic(DeviceLogic):
                 "wiped": sorted(self.wiped), "overflow_ml": round(self.overflow_ml, 3), "displays": {"scale": self.scale_text()},
                 "basket": self.basket(), "funnel_on": self.funnel_on(), "trimmed": self.trimmed,
                 "washed": sorted(self.washed), "soaking": {k: {"in": v["in"], "min": round((self.clock_s - v["t0"]) / 60, 2)} for k, v in self.soaking.items()},
-                "clock_s": round(self.clock_s, 2), "skipped_s": round(self.skipped_s, 1)}
+                "clock_s": round(self.clock_s, 2), "skipped_s": round(self.skipped_s, 1), "filter_date_months": self.filter_date_months,
+                "heating_left_s": round(self.heating_left_s, 1), "steam_ready": self.steam_position() != "off" and self.steam_heat_left_s <= 1e-9,
+                "temp_offset_f": self.temp_offset_f, "empty_me": self.tray_ml() >= self.EMPTY_ME_ML - 1e-9}
 
     # ---- plan 2 Task 5: derived state (one helper per number; the ledger and `at` are the only sources)
     @property
@@ -947,6 +966,13 @@ class CoffeeMachineLogic(DeviceLogic):
             self.wand_dirty = True                                        # the dial leaves steam after foaming milk: the film on the wand tip
             self.steamed_since_on = False
             self._knob_fx += self.state_fx_delta(["steam_wand"])
+        if e.part == "steam_dial":                                        # batch 4: steam heats first (the light flashes, then solid); hot water is at once
+            now = self.steam_position()
+            if now == "steam" and was != "steam":
+                self.steam_heat_left_s = self.STEAM_HEAT_S
+            elif now != "steam":
+                self.steam_heat_left_s = 0.0
+            self._knob_fx += self.state_fx_delta(["device"])
         return {}
 
     def knob_state_fx(self):
@@ -983,6 +1009,13 @@ class CoffeeMachineLogic(DeviceLogic):
             return "slide water_tank out first"                             # the cartridges seat on the tank floor inside the machine
         if obj.id == "filter_cartridge_new" and place_anchor == "tank_filter_seat" and self.cartridge() == "old":
             return "take filter_cartridge off the filter seat first"
+        if obj.id in ("filter_cartridge", "filter_cartridge_new") and place_anchor == "tank_filter_seat" and "filter_holder" in self.at:
+            return "put filter_holder back in the tank first"              # batch 3: the cartridges seat in the holder
+        if obj.id == "filter_holder":
+            if self.parts_open.get("water_tank", 0.0) < 0.5 and (place_anchor == f"prop_home.{obj.id}" or "filter_holder" not in self.at):
+                return "slide water_tank out first"
+            if "filter_holder" not in self.at and self.cartridge() is not None:
+                return f"take the {self.cartridge()} cartridge out of filter_holder first"
         if obj.id == "tamper" and place_anchor == "tamp_on_basket" and self.ledger.amount("portafilter", "grounds") <= 0:
             return "portafilter is empty: nothing to tamp"
         if place_anchor == "cradle_rest" and obj.id not in ("portafilter", "dosing_cup"):
@@ -1077,6 +1110,33 @@ class CoffeeMachineLogic(DeviceLogic):
             return "espresso"                                             # a dual-wall basket regulates the pressure whatever the grind, dose or tamp (manual p. 18)
         return "espresso" if self.ledger.flag("portafilter", "tamped") else "untamped"
 
+    def on_press_combo(self, labels, hold_s):
+        """Two or three panel keys held together (batch 4): the real machine's modes; the note says what happened."""
+        combo = tuple(sorted(labels))
+        disc = self.at.get("cleaning_disc") == "tamp_on_basket"
+        tablet = self.ledger.amount("portafilter", "tablet") >= 1.0 - 1e-9
+        if combo == ("1 cup", "2 cup", "power"):
+            if self.power:
+                return "nothing happens: the cleaning cycle is started with the machine off"
+            if hold_s < self.COMBO_CLEAN_HOLD_S - 1e-9:
+                return f"held {hold_s:g} s: the cleaning cycle needs the three keys held {self.COMBO_CLEAN_HOLD_S:g} s"
+            if not (disc and self.locked and tablet):
+                return "no cleaning cycle: the cleaning disc with a tablet must be locked in the group head"
+            self.cycle = {"kind": "clean", **self.CYCLES["clean"], "t_s": 0.0, "ml_done": 0.0, "running": True}
+            return "the cleaning cycle started"
+        if combo == ("2 cup", "power"):
+            descaler = self.ledger.amount("water_tank", "descaler") >= self.DESCALER_ML - 1e-9 and self.parts_open.get("water_tank", 0.0) < 0.5
+            if not descaler:
+                return f"no descale mode: the tank needs {self.DESCALER_ML:g} mL of descaler and must be in"
+            self.cycle = {"kind": "descale", **self.CYCLES["descale"], "t_s": 0.0, "ml_done": 0.0, "running": True}
+            return "descale mode: the descaling cycle runs (the coffee, steam and hot water components as one cycle here)"
+        if combo == ("power", "program"):
+            if self.power:
+                return "nothing happens: the temperature mode is entered with the machine off"
+            self.mode, self.temp_mode_left_s = "temperature", self.TEMP_MODE_S
+            return "beep: temperature mode for 5 s — PROGRAM the default, 1 CUP +2 °F, 2 CUP +4 °F, FILTER SIZE −2 °F, POWER −4 °F"
+        return "nothing happens for that combination of keys"
+
     def _cycle_for(self, label, hold_s):
         """The cleaning cycle a hold of `hold_s` on `label` starts now (its hold reached and its state in place), or None; a hold long
         enough for one of the key's cycles that misses its state leaves the reason in last_cycle_miss."""
@@ -1124,10 +1184,22 @@ class CoffeeMachineLogic(DeviceLogic):
         label = (e.label or "").lower()
         self.note = None
         self.last_cycle_miss = None
-        if label == "power":
+        if self.mode == "temperature" and label in self.TEMP_KEYS:         # batch 4: one key within the window sets the water temperature
+            self.temp_offset_f = self.TEMP_KEYS[label]
+            self.mode, self.temp_mode_left_s = None, 0.0
+            self.power, self.heating_left_s = True, self.HEAT_S            # then the machine returns to standby (heating)
+            self.note = "beep beep: the water temperature is " + ("the default" if not self.temp_offset_f else f"{self.temp_offset_f:+d} °F from the default")
+        elif label == "power":
             self.power = not self.power
+            self.heating_left_s = self.HEAT_S if self.power else 0.0      # batch 4: the POWER light flashes while the machine heats
         elif label in self.PANEL_KEYS and not self.power:                 # the panel is dead while the machine is off (Task 7 ruling, Task 8):
             self.note = "the machine is off"                              # no shot, no program mode, no filter toggle — only the press
+        elif label == "program" and hold_s >= self.RESET_HOLD_S - 1e-9:   # batch 4: PROGRAM held: the defaults are back
+            self.programmed = {"1 cup": 30.0, "2 cup": 60.0}
+            self.temp_offset_f, self.mode, self.recording, self.programming = 0, None, None, False
+            self.note = "beep beep beep: the default volumes (30 / 60 mL) and the default temperature are back"
+        elif label in self.PANEL_KEYS and self.heating_left_s > 1e-9:
+            self.note = f"the machine is heating: {self.heating_left_s:.0f} s to go"
         elif label == "program":
             self.mode = "program" if self.mode != "program" else None
             self.recording = None
@@ -1290,6 +1362,11 @@ class CoffeeMachineLogic(DeviceLogic):
                     ids.add("fx_led_clean_on")
                 if self.descale_light:
                     ids.add("fx_led_descale_on")
+                if self.steam_position() != "off" and self.steam_heat_left_s <= 1e-9:
+                    ids.add("fx_led_steam_on")                            # batch 4: the STEAM / HOT WATER light, solid once ready
+        elif cid == "drip_tray":                                          # batch 4: the Empty Me! float
+            if self.tray_ml() >= self.EMPTY_ME_ML - 1e-9:
+                ids.add("fx_tray_full")
         elif cid == "steam_wand":
             if self.wand_dirty:
                 ids.add("fx_wand_milk")
@@ -1357,6 +1434,9 @@ class CoffeeMachineLogic(DeviceLogic):
                 dt = min(dt, max(0.05, self.cycle["s"] - self.cycle["t_s"]))
             left -= dt
             effects, look, touched = [], None, []
+            if self.heating_left_s > 1e-9:                                # batch 4: the machine heats after POWER on
+                self.heating_left_s = max(0.0, self.heating_left_s - dt)
+                touched.append("device")
             lv0 = self.level_snapshot()                                   # fills before this chunk → level entries after it
             if self.grinding:
                 g = self.grinding
@@ -1453,6 +1533,8 @@ class CoffeeMachineLogic(DeviceLogic):
                 look = "hot_water_place"
                 self._hot_dest = dest
             elif pos == "steam":
+                self.steam_heat_left_s = max(0.0, self.steam_heat_left_s - dt)   # batch 4: the STEAM light flashes briefly, then stays on (the
+                touched.append("device")                                           # flow itself is not delayed: a mechanism difference, noted on the page)
                 self.steam_s_total += dt
                 jug_under = self.at.get("jug") == "jug_place"
                 if jug_under and self.ledger.amount("jug", "milk") >= self.STEAM_MIN_MILK_ML:
@@ -1560,6 +1642,10 @@ class CoffeeMachineLogic(DeviceLogic):
     def tick(self, dt):
         self.programming = False                                          # the recording's clock runs in wait_plan's chunks
         self.clock_s += float(dt)
+        if self.mode == "temperature":                                    # batch 4: the 5 s window of the temperature mode
+            self.temp_mode_left_s -= float(dt)
+            if self.temp_mode_left_s <= 1e-9:
+                self.mode, self.temp_mode_left_s = None, 0.0
 
     # ---- coffee_manual_coverage batch 2: washing, soaking, time skips
     def check_wash(self, pid):
@@ -1634,6 +1720,17 @@ class CoffeeMachineLogic(DeviceLogic):
             return f"{pid} soaked {t / 60:g} min in {so['in']}: clean"
         return f"{pid} soaked only {t / 60:g} min of the {so['need_s'] / 60:g} asked: not clean yet"
 
+    def check_date_dial(self):
+        """The date ring is turned on the holder in the slid-out tank."""
+        if "filter_holder" in self.at:
+            return "put filter_holder back in the tank first"
+        if self.parts_open.get("water_tank", 0.0) < 0.5:
+            return "slide water_tank out first"
+        return None
+
+    def on_date_dial(self, months):
+        self.filter_date_months = int(months)
+
     def check_skip(self):
         """A time skip needs the machine idle: nothing grinding, running, steaming or cycling."""
         if self.grinding:
@@ -1651,6 +1748,9 @@ class CoffeeMachineLogic(DeviceLogic):
     def skip_time(self, s):
         self.clock_s += float(s)
         self.skipped_s += float(s)
+        self.heating_left_s = self.steam_heat_left_s = 0.0                 # batch 4: the machine is long ready after a skip
+        if self.mode == "temperature":
+            self.mode, self.temp_mode_left_s = None, 0.0
 
     # ---- the coffee families (coffee family set plan Task 6): preconditions and plans; the expander (coffee_families) sequences
     # the motion. check_* return the reason to refuse now (None = go); a value no setting can take raises ValueError.
@@ -2013,6 +2113,10 @@ class CoffeeMachineLogic(DeviceLogic):
             return not (self.power if c.light == "power" else getattr(self, f"{c.light}_light"))
         if c.kind == "key_ran":
             return self._ran_now(c) >= c.qty - 1e-6
+        if c.kind == "ready":
+            return self.power and self.heating_left_s <= 1e-9
+        if c.kind == "steam_ready":
+            return self.steam_position() != "off" and self.steam_heat_left_s <= 1e-9
         raise NotImplementedError(c.kind)
 
     def _fill_rate(self, cid):
@@ -2080,6 +2184,14 @@ class CoffeeMachineLogic(DeviceLogic):
                     return None, f"the {c.key.upper()} run stops at {self.shot['target_ml']:g} mL"
                 return max(0.0, self._run_preinfusion() - self.shot["t_s"]) + (c.qty - self.shot["mL"]) / self._run_rate(), None
             return None, f"the {c.key.upper()} key is not running"
+        if c.kind == "ready":
+            if not self.power:
+                return None, "the machine is off"
+            return self.heating_left_s, None
+        if c.kind == "steam_ready":
+            if self.steam_position() == "off":
+                return None, "the steam dial is off"
+            return self.steam_heat_left_s, None
         raise NotImplementedError(c.kind)
 
     def condition_id_text(self, text):
@@ -2120,7 +2232,13 @@ class CoffeeMachineLogic(DeviceLogic):
         if name in ("pressure gauge", "gauge"):
             bar = 9.0 if (self.shot and not self.shot["done"] and self.shot["kind"] in ("espresso", "untamped", "blind")) or self.cycle_running() else 0.0
             return f"the pressure gauge reads {bar:g} bar", {"bar": bar}, "gauge_face", None
-        lights = {"power": self.power, "filter": self.power and self.filter == "double", "clean": self.power and self.clean_light, "descale": self.power and self.descale_light}
+        lights = {"power": self.power, "filter": self.power and self.filter == "double", "clean": self.power and self.clean_light, "descale": self.power and self.descale_light,
+                  "steam": self.steam_position() != "off" and self.steam_heat_left_s <= 1e-9}
+        if self.power and self.heating_left_s > 1e-9 and name in ("power light", "lights", "display", "panel"):
+            return f"the POWER light flashes: the machine is heating, {self.heating_left_s:.0f} s to go", {"heating_left_s": self.heating_left_s}, "btn_power_face", None
+        if name in ("steam light", "steam/hot water light", "hot water light", "steam hot water light"):
+            on = lights["steam"]; flashing = self.steam_position() == "steam" and self.steam_heat_left_s > 1e-9
+            return f"the STEAM light is {'flashing (heating)' if flashing else ('on' if on else 'off')}", {"steam_light": on}, "steam_dial_grip", None
         m = re.fullmatch(r"(power|filter(?: size)?|clean|descale) light", name)
         if m:
             key = m.group(1).split()[0]
@@ -2137,6 +2255,8 @@ class CoffeeMachineLogic(DeviceLogic):
                 extra += [w for w, on in (("crema", L.flag(cid, "crema")), ("warm", cid in self.warm), ("a rosetta", cid in self.rosetta)) if on]
             if cid == "portafilter":
                 extra += [w for w, on in (("tamped", L.flag(cid, "tamped")), ("a spent puck", L.flag(cid, "puck")), ("locked in", self.locked)) if on]
+            if cid == "drip_tray" and self.tray_ml() >= self.EMPTY_ME_ML - 1e-9:
+                extra.append("the Empty Me! float is up")
             words = f"{cid} holds {L.words(cid)}" + (f" ({', '.join(extra)})" if extra else "")      # the id: the session says "the water tank"
             anchor = self.READABLE.get(name) or self.at.get(cid) or f"prop_home.{cid}"
             return words, {"amount": L.amount(cid), **{k: v for k, v in L.contents[cid].items()}}, anchor, cid
@@ -2164,6 +2284,13 @@ class CoffeeMachineLogic(DeviceLogic):
                 "milk film gone); the slid-out, emptied drip tray or water tank is scrubbed where it stands. A basket, the cleaning disc or a filter cartridge "
                 "soaks in a cup, the glass or the sink holding water and is clean once lifted out after 20 minutes (a new cartridge: 5); a wait of a minute "
                 "or more with the machine idle skips the time.",
+                "The water filter cartridge sits in a filter holder on the tank floor: with the tank slid out the old cartridge lifts out of the holder (a "
+                "twist), a new one seats in it, and the holder's date ring is set some months ahead as the replacement reminder.",
+                "After POWER on the machine heats for 25 s (the POWER light flashes; the panel keys wait): `wait until the machine is ready`. The steam "
+                "dial's steam flows after a short heat-up (the STEAM light flashes, then stays on). With the machine off, 1 CUP + 2 CUP + POWER held "
+                "10 s starts the cleaning cycle (disc and tablet locked in), PROGRAM + POWER opens a 5 s temperature mode in which PROGRAM, 1 CUP, 2 CUP, "
+                "FILTER SIZE or POWER sets the water temperature (default, +2, +4, −2, −4 °F); 2 CUP + POWER with descaler in the tank descales; PROGRAM "
+                "held 3 s restores the defaults. The drip tray's Empty Me! float rises at 150 mL.",
                 "The portafilter takes one filter basket (single or dual wall, 1 CUP or 2 CUP; it starts with the single wall 2 CUP basket): a basket "
                 "goes in and out only with the portafilter in its place, nothing on it and no grounds in it; without a basket the grinder refuses and a "
                 "key runs water. A dual-wall basket regulates the flow whatever the grind, dose or tamp. The dosing funnel sits on the rim (no tamping "

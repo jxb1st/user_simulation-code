@@ -30,6 +30,10 @@ actions:
 - move the portafilter on the knock box
 - bang the portafilter on the knock box
 - move the portafilter back where it was
+- turn the machine off
+- press the PROGRAM and POWER keys together
+- press the 1 CUP key
+- wait until the machine is ready
 subgoals:
 - id: programmed
   words: 2 CUP programmed to 45 mL

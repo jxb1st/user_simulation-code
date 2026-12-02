@@ -24,14 +24,16 @@ actions:
 - proc: backflush_cycle
   times: 3
 - proc: blind_basket_out
+- read the drip tray
 - proc: empty_tray
 - wipe the drip tray with the cloth
 - leave the cleaning disc to soak in the sink for 20 minutes
 - wait 20 minutes
 - move the cleaning disc back where it was
-- proc: refill_tank
-  args:
-    qty: up to 2000 mL
+- slide out the water tank
+- turn the date dial 2 months ahead
+- pour up to 2000 mL of water from the water pitcher into the water tank
+- slide in the water tank
 subgoals:
 - id: group_clean
   words: group head clean

@@ -114,7 +114,8 @@ procedures:
     params: {}
     words: "replace the water filter"
     example_args: {}
-    steps: ["slide out the water tank", "move the old filter cartridge in the sink", "move the new filter cartridge in the filter seat", "slide in the water tank"]
+    steps: ["slide out the water tank", "move the old filter cartridge in the sink", "move the new filter cartridge in the filter seat",
+            "set the date dial 2 months ahead", "slide in the water tank"]
   - id: backflush_cycle
     params: {}
     words: "one backflush cycle"
@@ -135,14 +136,15 @@ procedures:
     words: "run the cleaning cycle"
     example_args: {}
     steps: ["move the cleaning disc on the portafilter", "add 1 tablet of cleaning tablets into the portafilter", "lock the portafilter into the group head",
-            "hold the 1 CUP key for 3 seconds", "wait until the cleaning cycle ends", "unlock the portafilter", "move the cleaning disc back where it was"]
+            "turn the machine off", "press the 1 CUP and 2 CUP and POWER keys together for 10 seconds", "wait until the cleaning cycle ends",
+            "turn the machine on", "unlock the portafilter", "move the cleaning disc back where it was"]
   - id: descale
     params: {}
     words: "descale the machine"
     example_args: {}
     steps: ["slide out the water tank", "pour 100 mL of descaler from the descaler into the water tank",
             "pour up to 1000 mL of water from the water pitcher into the water tank", "slide in the water tank",
-            "hold the 2 CUP key for 5 seconds", "wait until the descaling cycle ends"]
+            "hold the 2 CUP and POWER keys together for 5 seconds", "wait until the descaling cycle ends"]
   - id: clean_grinder
     params: {}
     words: "clean the grinder"

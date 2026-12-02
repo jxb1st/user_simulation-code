@@ -57,6 +57,7 @@ parts:
     - dev.coffee_machine.object.led_filter_size_s
     - dev.coffee_machine.object.led_hotwater
     - dev.coffee_machine.object.led_power
+    - dev.coffee_machine.object.led_steam
     - dev.coffee_machine.object.panel_print
     - dev.coffee_machine.object.scale_body
     - dev.coffee_machine.object.scale_face
@@ -780,6 +781,18 @@ anchors:
     position_m:
     - 0.08
     - 0.113
+    - -0.0995
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    on_object: filter_holder
+  tank_holder_seat:
+    parent_part: water_tank
+    position_m:
+    - 0.08
+    - 0.113
     - -0.1035
     rotation_wxyz:
     - 1.0
@@ -855,6 +868,14 @@ illustrative_effects:
     blender_objects:
     - dev.coffee_machine.object.fx_led_filter_on
     note: the FILTER SIZE light lit while the double wall filter is selected (state effect)
+  fx_led_steam_on:
+    blender_objects:
+    - dev.coffee_machine.object.fx_led_steam_on
+    note: the STEAM / HOT WATER light lit once the steam or hot water is up to temperature (state effect; batch 4)
+  fx_tray_full:
+    blender_objects:
+    - dev.coffee_machine.drip_tray.fx_tray_full
+    note: the Empty Me! float risen while the drip tray holds 150 mL or more (state effect; batch 4)
   fx_tray_fill:
     blender_objects:
     - dev.coffee_machine.drip_tray.fx_tray_fill

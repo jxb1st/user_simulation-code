@@ -13,8 +13,12 @@ start_state:
   device:
     power: false
 actions:
-- turn the machine on
-- wait for 30 seconds
+- slide out the water tank
+- set the date dial 2 months ahead
+- slide in the water tank
+- press the PROGRAM and POWER keys together
+- press the PROGRAM key
+- wait until the machine is ready
 - proc: purge_group
   args:
     dur: 3 seconds

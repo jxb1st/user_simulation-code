@@ -206,3 +206,20 @@ clips:
   sentences:
   - soak the 1 cup basket in the cup for 20 minutes
   note: The spare basket is dropped into the cup's water; a wait of twenty minutes is a time skip, and the basket is clean when lifted out.
+- id: date_dial
+  view: detail
+  before:
+  - slide out the water tank
+  sentences:
+  - set the date dial 2 months ahead
+  note: The holder's black date ring is turned two months ahead where it sits on the tank floor, the replacement reminder of the manual.
+- id: press_together
+  view: detail
+  start_state:
+    device:
+      power: false
+  sentences:
+  - press the PROGRAM and POWER keys together
+  after:
+  - press the 2 CUP key
+  note: With the machine off, PROGRAM and POWER together open the temperature mode; the 2 CUP key then raises the water temperature by 4 °F.

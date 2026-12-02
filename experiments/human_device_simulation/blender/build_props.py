@@ -640,6 +640,17 @@ def dosing_funnel():
     return new_obj("prop.dosing_funnel", lathe(prof, 40), black)
 
 
+def filter_holder():
+    """The water filter holder (coffee_manual_coverage batch 3): a short white cup (r 24 mm, 30 mm tall, 4 mm floor) the cartridge seats
+    in, with a black date dial ring around its top and a pointer nub. Origin: bottom centre."""
+    white = _mat_cached("prop.holder", (0.92, 0.92, 0.93), 0.45)
+    black = bpy.data.materials.get("prop.black_plastic") or mat("prop.black_plastic", (0.03, 0.03, 0.03), 0.45)
+    o = new_obj("prop.filter_holder", lathe([(0.0, 0.0), (0.022, 0.0), (0.024, 0.002), (0.024, 0.030), (0.022, 0.030), (0.022, 0.004), (0.0, 0.004)], 36), white)
+    _child(o, "dial", lathe([(0.024, 0.020), (0.0275, 0.020), (0.0275, 0.027), (0.024, 0.027)], 36), black)
+    _child(o, "pointer", _box(0.004, 0.003, 0.004, 0.0, -0.0285, 0.0235), black, smooth=False)
+    return o
+
+
 def bbox(o):
     pts = [ob.matrix_world @ Vector(c) for ob in [o] + list(o.children) for c in ob.bound_box]
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
@@ -656,7 +667,8 @@ NEW_GRASPS = {"cloth": {"top": [0.0, 0.0, 0.012]}, "cleaning_disc": {"rim": [0.0
               "hopper": {"collar": [0.0, -0.061, 0.050]}, "hopper_lid": {"knob": [0.0, 0.0, 0.016]}, "burr": {"ring": [0.030, 0.0, 0.021]},
               "basket_single_1": {"rim": [BASKET_R, 0.0, 0.018]}, "basket_single_2": {"rim": [BASKET_R, 0.0, 0.022]},   # coffee_manual_coverage batch 1
               "basket_dual_1": {"rim": [BASKET_R, 0.0, 0.018]}, "basket_dual_2": {"rim": [BASKET_R, 0.0, 0.022]},
-              "razor": {"knob": [0.0, 0.0, 0.028]}, "dosing_funnel": {"rim": [0.040, 0.0, 0.028]}}
+              "razor": {"knob": [0.0, 0.0, 0.028]}, "dosing_funnel": {"rim": [0.040, 0.0, 0.028]},
+              "filter_holder": {"rim": [0.024, 0.0, 0.028]}}
 
 
 def main():
@@ -673,12 +685,12 @@ def main():
              "grinder_brush": grinder_brush(), "glass_cup": glass_cup(), "sink": sink(), "hopper": hopper(), "hopper_lid": hopper_lid(), "burr": burr(),
              "basket_single_1": basket("basket_single_1", 0.020, False), "basket_single_2": basket("basket_single_2", 0.024, False),
              "basket_dual_1": basket("basket_dual_1", 0.020, True), "basket_dual_2": basket("basket_dual_2", 0.024, True),
-             "razor": razor(), "dosing_funnel": dosing_funnel()}
+             "razor": razor(), "dosing_funnel": dosing_funnel(), "filter_holder": filter_holder()}
     for k, m in (("bowl", 0.35), ("mug", 0.3), ("paper_stack_desk", 0.5), ("portafilter", 0.45), ("tamper", 0.25), ("jug", 0.30), ("cup", 0.12), ("saucepan", 0.9), ("stockpot", 1.4),
                  ("bean_bag", 0.30), ("dosing_cup", 0.12), ("glass", 0.25), ("ice_bucket", 0.60), ("scoop", 0.08), ("milk_carton", 1.05), ("water_pitcher", 0.55), ("knock_box", 1.20),
                  ("cloth", 0.05), ("cleaning_disc", 0.04), ("tablet_tub", 0.12), ("descaler", 0.55), ("wdt_tool", 0.03), ("filter_cartridge", 0.06), ("filter_cartridge_new", 0.05),
                  ("grinder_brush", 0.03), ("glass_cup", 0.20), ("sink", 6.0), ("hopper", 0.25), ("hopper_lid", 0.05), ("burr", 0.08),
-                 ("basket_single_1", 0.03), ("basket_single_2", 0.035), ("basket_dual_1", 0.035), ("basket_dual_2", 0.04), ("razor", 0.05), ("dosing_funnel", 0.06)):
+                 ("basket_single_1", 0.03), ("basket_single_2", 0.035), ("basket_dual_1", 0.035), ("basket_dual_2", 0.04), ("razor", 0.05), ("dosing_funnel", 0.06), ("filter_holder", 0.04)):
         props[k]["mass_kg"] = m
     bpy.context.view_layer.update()
     measured = {}

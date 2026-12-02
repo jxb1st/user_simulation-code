@@ -20,6 +20,7 @@ actions:
 - lock the portafilter in the group head
 - move the glass cup under the group head
 - press the 2 CUP key
+- read the steam light
 - proc: steam_to
   args:
     celsius: 34 °C

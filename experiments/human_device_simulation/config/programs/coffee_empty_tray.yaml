@@ -15,6 +15,7 @@ start_state:
       contents:
         water: 400
 actions:
+- read the drip tray
 - proc: empty_tray
 subgoals:
 - id: empty

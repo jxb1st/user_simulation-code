@@ -173,6 +173,11 @@ def main():
     for fid, x in (("fx_led_clean_on", 0.0155), ("fx_led_descale_on", 0.0322)):
         lit = cylinder(P + f"object.{fid}", 0.0017, 0.001, (x, FRONT - 0.0012, PANEL_Z - 0.024), led_amber, axis="Y", parent=root, vertices=12)
         lit.hide_render = lit.hide_viewport = True
+    # coffee_manual_coverage batch 4: the STEAM / HOT WATER light (dark LED right of the legend lights; lit by a hidden cap, fx_led_steam_on,
+    # once the thermocoil is up to temperature)
+    cylinder(P + "object.led_steam", 0.0015, 0.001, (0.0489, FRONT - 0.0005, PANEL_Z - 0.024), led_dark, axis="Y", parent=root, vertices=12)
+    lit = cylinder(P + "object.fx_led_steam_on", 0.0017, 0.001, (0.0489, FRONT - 0.0012, PANEL_Z - 0.024), led, axis="Y", parent=root, vertices=12)
+    lit.hide_render = lit.hide_viewport = True
 
     # ---- pressure gauge: bezel, face, needle on a hinge (effect)
     gx = PANEL_X["gauge"]
@@ -247,6 +252,8 @@ def main():
         cut_box(grid, (W - 0.060, 0.005, 0.01), (0.0, FRONT + 0.014 + k * 0.014, GRID_Z - 0.0015))
     box(P + "drip_tray.lip", (0.080, 0.006, 0.014), (0.0, FRONT - 0.003, BOT + TRAY_H - 0.009), plastic, bevel=0.002, parent=tp)
     box(P + "drip_tray.float", (0.010, 0.004, 0.010), (0.120, FRONT + 0.012, GRID_Z + 0.002), red, bevel=0.0, parent=tp)
+    fxf = box(P + "drip_tray.fx_tray_full", (0.010, 0.004, 0.012), (0.120, FRONT + 0.012, GRID_Z + 0.014), red, bevel=0.0, parent=tp)   # batch 4: the Empty Me! float risen
+    fxf.hide_render = fxf.hide_viewport = True
     # plan 3 Task 1: the tray's water, one column scaled per frame (level effect) in the basin (the cut above: floor at BOT + 0.010, inner
     # x ± 0.137, y FRONT + 0.008 … + 0.132); full height 0.035 (the inner depth under the grid) ↔ the 500 mL ledger cap
     TRAY_FILL_H = 0.035
@@ -311,7 +318,8 @@ def main():
     bottom_origin(fxt)
     fxt.hide_render = fxt.hide_viewport = True
     tank_fill = (tk[0], tk[1] + 0.022, tk[2] + 0.112)
-    tank_filter_seat = (tk[0], tk[1] - 0.012, tk[2] - 0.110 + 0.004)            # the filter cartridge's origin on the tank floor, front half (tank closed)
+    tank_holder_seat = (tk[0], tk[1] - 0.012, tk[2] - 0.110 + 0.004)            # the filter holder's origin on the tank floor, front half (tank closed; batch 3)
+    tank_filter_seat = (tk[0], tk[1] - 0.012, tk[2] - 0.110 + 0.004 + 0.004)    # the filter cartridge's origin inside the holder (its floor is 4 mm thick)
 
     # ---- measure
     bpy.context.view_layer.update()
@@ -355,7 +363,8 @@ def main():
         "tank_handle": {"center": [tk[0], tk[1] - 0.023, tk[2] + 0.142], "axis": [0, 0, 1]},
         "hopper_seat": {"center": list(hopper_seat), "twist_rad": HOPPER_TWIST_RAD, "note": "hopper prop origin seated on the grinder; it seats / unseats with a twist"},
         "burr_seat": {"center": list(burr_seat), "note": "upper burr prop origin in the grinder throat (reachable only with the hopper off)"},
-        "tank_filter_seat": {"center": list(tank_filter_seat), "note": "filter cartridge origin on the tank floor (tank closed)"},
+        "tank_filter_seat": {"center": list(tank_filter_seat), "note": "filter cartridge origin inside the filter holder in the tank (tank closed)"},
+        "tank_holder_seat": {"center": list(tank_holder_seat), "note": "filter holder origin on the tank floor (tank closed; batch 3)"},
         "top_shelf": {"center": list(top_shelf), "note": "prop origin on the machine top, front-right (free of the hopper and the deck)"},
         "deck_end_left": {"center": list(deck_end_left), "note": "prop origin on the cup-warming deck's left end, outside the rail"},
         "hot_water_place": {"center": list(hot_water_place), "note": "cup / glass origin on the grid under the hot-water outlet"},

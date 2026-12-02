@@ -151,7 +151,7 @@ class CoffeeExpander(Expander):
         self.t = saved["t"]
 
     # ---- move: the twist a seat asks for (design Part A row 7); a prop already home is "back where it was" as a no-op
-    TWIST_RAD = {"prop_home.hopper": 0.5, "tank_filter_seat": 0.5, "prop_home.filter_cartridge": 0.5}   # + into the seat, − out of it; the group head keeps motion.LOCK_TWIST_RAD
+    TWIST_RAD = {"prop_home.hopper": 0.5, "tank_filter_seat": 0.5, "prop_home.filter_cartridge": 0.5, "prop_home.filter_holder": 0.5}   # + into the seat, − out of it; the group head keeps motion.LOCK_TWIST_RAD
 
     def fam_move(self, req, res):
         if req.args.get("back"):
@@ -641,15 +641,58 @@ class CoffeeExpander(Expander):
     def fam_wait(self, req, res):
         if "cond" not in req.args:
             dur = Q.parse_duration(req.args["dur"])
-            if dur >= self.logic.SKIP_MIN_S:                              # batch 2: a long idle wait is a time skip
-                self._check(self.logic.check_skip())
-                res.normalized.update({"duration_s": dur, "skip_s": dur})
+            if dur >= self.logic.SKIP_MIN_S and self.logic.check_skip() is None:   # batch 2: a long wait with the machine idle is a time skip;
+                res.normalized.update({"duration_s": dur, "skip_s": dur})               # with something running it is the timed wait as before
                 self._flush_retreat()
                 self._emit({"id": "skip", "action": "idle", "duration_s": self.SKIP_SHOWN_S, "skip_s": float(dur), "caption": f"{dur / 60:g} minutes later"})
                 self.logic.skip_time(dur)
                 res.feedback = f"{dur / 60:g} minutes pass (the machine idle; shown as {self.SKIP_SHOWN_S:g} s)"
                 return
         return self._fam_wait_timed(req, res)
+
+    def fam_press_together(self, req, res):
+        """press <k1> and <k2> (and <k3>) together (for <dur>): the keys pressed one per hand (a third key by the right hand after its
+        first), each held <dur>; the logic decides the mode (coffee_manual_coverage batch 4)."""
+        keys = [self.ground(re.sub(r"\s+keys?$", " key", req.args[k].strip()), ("control",), res, k) for k in ("k1", "k2", "k3") if req.args.get(k)]
+        labels = [(e.label or "").lower() for e in keys]
+        if len(set(labels)) != len(labels):
+            raise ValueError("name different keys to press together")
+        hold = Q.parse_duration(req.args["dur"]) if req.args.get("dur") else 0.3
+        if not 0.05 <= hold <= 10.0:
+            raise ValueError(f"keys are held together 0.05–10 s, not {hold:g} s")
+        self._check(self.logic.check_press(keys[0]))
+        note = self.logic.on_press_combo(labels, hold)
+        order = sorted(keys, key=lambda e: float(e.pos[0]))
+        hands = ["left"] + ["right"] * (len(order) - 1)
+        self._flush_retreat()
+        for e, hand in zip(order, hands):
+            name = e.id.replace("key_", "")
+            depth = max(0.0005, e.control["activation_m"] - 0.0001)
+            self._approach(hand, e, "index_point", 0.05, 0.012, name)
+            step = {"id": f"press_{name}", "action": "press", "hand": hand, "target": e.anchor, "depth_m": round(depth, 4), "duration_s": 0.4,
+                    "hold_s": round(hold, 2), "mechanism": "contact_dynamics", "device_part": e.part}
+            fx = self.logic.press_state_fx() if hasattr(self.logic, "press_state_fx") else []
+            if fx:
+                step["state_fx"] = fx
+            self._emit(self._display(step, {}))
+            self._release(hand, e, name)
+            self.state.remember("press", e)
+        res.hand = hands[-1]
+        res.normalized.update({"keys": labels, "hold_s": hold})
+        res.feedback = f"pressed {' + '.join(l.upper() for l in labels)} together for {hold:g} s: {note}"
+
+    def fam_date_dial(self, req, res):
+        """set the date dial <n> months ahead: the holder's ring twisted where it stands in the slid-out tank (batch 3)."""
+        self._check(self.logic.check_date_dial())
+        n = int(str(req.args["n"]).strip())
+        if not 1 <= n <= 12:
+            raise ValueError(f"the date ring is set 1 to 12 months ahead, not {n}")
+        holder = self.g.by_id["filter_holder"]
+        hand = self._hand_for(self.state.pos(holder), req.hand)
+        self._handle_prop(holder, "twist", {"angle_rad": round(0.52 * n, 3)}, 0.8, res, hand)
+        self.logic.on_date_dial(n)
+        res.normalized.update({"months": n})
+        res.feedback = f"set filter_holder's date ring {n} months ahead"
 
     def fam_trim(self, req, res):
         """trim the dose (with the Razor): the Razor's shoulders on the basket rim, one twist of the blade across the tamped puck, the excess

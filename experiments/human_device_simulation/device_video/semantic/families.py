@@ -605,7 +605,7 @@ class Expander:
         if place.extra.get("support"):
             home = self.g.by_id[obj.id].extra["home"]
             return f"prop_home.{obj.id}", home, None
-        return place.anchor, place.pos, None
+        return place.anchor, place.pos, place.extra.get("on_object")          # a region on a prop (the cartridge seat in the filter holder): that prop is the substrate
 
     def _grasp_for(self, obj, hand):
         """The grasp point of the prop for this hand: a handle first, then the side wrap / rim pinch of the same side, then the first listed."""

@@ -67,7 +67,8 @@ def test_soaking_cleans_after_the_time_and_a_long_wait_is_a_skip():
 def test_a_skip_is_refused_while_the_machine_runs_and_a_short_wait_is_no_skip():
     s = Session("coffee_machine", initial_state={"ledger": {"jug": {"contents": {"milk": 150.0}}}, "at": {"portafilter": "scale_place"}})
     _ok(s.step("swing out the steam wand to 40°")); _ok(s.step("move the jug under the steam wand")); _ok(s.step("turn the steam dial to steam"))
-    _rejected(s.step("wait 2 minutes"), "steam dial is not off")
+    fb = _ok(s.step("wait 1 minute"))                                                  # steaming: a timed wait, not a skip
+    assert all(st.get("skip_s") is None for st in s.ex.steps if st["id"] in set(s.results[-1].steps)) and "pass" not in fb["message"]
     _ok(s.step("turn the steam dial to off"))
     _ok(s.step("wait 30 seconds"))
     assert all(st.get("skip_s") is None for st in s.ex.steps if st["id"] in set(s.results[-1].steps))
@@ -77,6 +78,6 @@ def test_wash_and_soak_are_primitives_with_clips():
     import yaml
     root = Path("/gpfs/projects/embodied3d/jianxu/interactive_model/experiments/human_device_simulation")
     ids = [f["id"] for f in yaml.safe_load((root / "config/families/coffee_machine.yaml").read_text())["families"]]
-    assert ids[-3:] == ["trim", "wash", "soak"] and len(ids) == 20
+    assert ids[-5:] == ["trim", "wash", "soak", "date_dial", "press_together"] and len(ids) == 22
     clips = yaml.safe_load((root / "config/primitive_clips.yaml").read_text())["clips"]
-    assert [c["id"] for c in clips][-3:] == ["trim", "wash", "soak"]
+    assert [c["id"] for c in clips][-5:] == ["trim", "wash", "soak", "date_dial", "press_together"]

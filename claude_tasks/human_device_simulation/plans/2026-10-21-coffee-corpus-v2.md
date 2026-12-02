@@ -103,3 +103,7 @@ change (re-render pending, as before).
 Batch 2 (same day): `wash` and `soak` enter the corpus — knock_out_rinse, rinse_jug, rinse_cup and end_of_day wash the vessel they rinsed;
 replace_filter soaks the new cartridge in the cup (hot water from the outlet first) for 5 minutes with a time-skipped wait; weekly and
 end_of_day soak the cleaning disc in the sink's water (the emptied drip tray) for 20 minutes. 40/40, 521/521 sentences, 20/20 primitives.
+Batch 3: `date_dial` — replace_filter is written out (the tank slid out, the old cartridge into the sink, the new one into the holder's seat,
+the date ring two months ahead, the tank slid in), start_of_day and weekly set the ring with the tank out. 21 primitives.
+Batch 4: `press_together` — the clean_cycle procedure turns the machine off and holds 1 CUP + 2 CUP + POWER 10 s, the descale procedure
+holds 2 CUP + POWER 5 s, program_shot ends in the temperature mode (PROGRAM + POWER, then 1 CUP). 22 primitives.

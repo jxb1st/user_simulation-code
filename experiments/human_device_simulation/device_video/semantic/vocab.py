@@ -60,6 +60,7 @@ PROP_NAMES = {
     "basket_dual_2": ["dual wall 2 cup basket", "2 cup dual wall basket", "dual 2 cup basket", "double wall 2 cup basket", "dual wall basket", "double wall basket", "pressurized basket"],
     "razor": ["razor", "the razor", "razor tool", "dose trimmer", "dose trimming tool", "trimming tool"],
     "dosing_funnel": ["dosing funnel", "funnel", "dosing ring"],
+    "filter_holder": ["water filter holder", "filter cartridge holder", "cartridge holder", "filter cup", "holder"],   # batch 3 ("filter holder" and "handle" are the portafilter's words)
 }
 REGION_NAMES = {
     "zone_fl": ["front-left zone", "front left zone", "zone", "burner", "hob", "cooking zone", "ring", "element"],
@@ -75,7 +76,7 @@ REGION_NAMES = {
     "scale_place": ["on the scale", "scale", "scale pan", "scales"], "deck_place": ["on the top deck", "top deck", "cup warmer", "warming tray", "top of the machine", "cup-warming deck"],
     "hopper_fill": ["into the hopper", "on the hopper"], "tank_fill": ["into the water tank", "water tank", "tank", "reservoir", "water reservoir"],   # "the hopper" is the prop (plan 2 Task 4)
     "hopper_seat": ["hopper seat", "grinder top", "top of the grinder", "on the grinder top"], "burr_seat": ["burr seat", "grinder throat", "in the grinder throat"],
-    "tank_filter_seat": ["filter seat", "tank filter seat", "filter holder in the tank"], "sink_in": ["into the sink", "in the sink"],
+    "tank_filter_seat": ["filter seat", "tank filter seat", "into the filter holder", "in the filter holder", "filter holder in the tank"], "tank_holder_seat": ["holder seat", "tank floor", "floor of the tank"], "sink_in": ["into the sink", "in the sink"],
     "top_shelf": ["top shelf", "front of the machine top"], "deck_end_left": ["left end of the deck", "deck end"],
     "deck_end_right_front": ["right end of the deck", "deck right front", "front of the deck's right end"], "deck_end_right_back": ["deck right back", "back of the deck's right end"],   # batch 1
     "wash_spot": ["wash spot", "washing spot", "on the counter in front of the machine", "in front of the machine"],   # batch 2

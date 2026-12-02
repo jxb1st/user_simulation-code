@@ -213,6 +213,8 @@ def write_yaml(measured_path, out_path):
                               "twist_rad": _r(ng["hopper_seat"]["twist_rad"])}
     anchors["hopper_fill"]["on_object"] = "hopper"
     anchors["tank_filter_seat"] = {"parent_part": "water_tank", "position_m": _r(ng["tank_filter_seat"]["center"]), "rotation_wxyz": [1.0, 0.0, 0.0, 0.0]}
+    anchors["tank_holder_seat"] = {"parent_part": "water_tank", "position_m": _r(ng["tank_holder_seat"]["center"]), "rotation_wxyz": [1.0, 0.0, 0.0, 0.0]}
+    anchors["tank_filter_seat"]["on_object"] = "filter_holder"             # batch 3: the cartridge seat is a place in the holder (the holder is its substrate, not an occupant)
     jp = ng["jug_place"]["center"]
     anchors["jug_place"] = {"parent_part": "body", "position_m": _r([jp[0], jp[1], bb["min"][2]]), "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
                             "note": f"under the wand tip swung to {ng['jug_place']['wand_swing_rad']} rad"}
@@ -236,6 +238,8 @@ def write_yaml(measured_path, out_path):
                                  "fx_led_descale_on": {"blender_objects": fx_objs("fx_led_descale_on"), "note": "the descale light lit (state effect)"},
                                  "fx_led_power_on": {"blender_objects": fx_objs("fx_led_power_on"), "note": "the POWER light lit while the machine is on (state effect)"},
                                  "fx_led_filter_on": {"blender_objects": fx_objs("fx_led_filter_on"), "note": "the FILTER SIZE light lit while the double wall filter is selected (state effect)"},
+                                 "fx_led_steam_on": {"blender_objects": fx_objs("fx_led_steam_on"), "note": "the STEAM / HOT WATER light lit once the steam or hot water is up to temperature (state effect; batch 4)"},
+                                 "fx_tray_full": {"blender_objects": fx_objs("fx_tray_full"), "note": "the Empty Me! float risen while the drip tray holds 150 mL or more (state effect; batch 4)"},
                                  "fx_tray_fill": {"blender_objects": fx_objs("fx_tray_fill"), "note": "water level in the drip tray's basin, one column scaled per frame (level effect; slides with the tray)"},
                                  "display": {"note": "button rings (material coffee_machine_display) brighten; the scale display (coffee_scale_display) shows grams"}},
         "catalog": {"open_pose": {"steam_wand": -0.6, "drip_tray": 0.05}, "view_dir": [0.9, -1.2, 0.55], "parts_view_dir": [0.35, -1.0, 0.3], "marker_r": 2.2,

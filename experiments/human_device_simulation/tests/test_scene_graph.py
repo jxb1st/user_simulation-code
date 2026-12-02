@@ -69,7 +69,8 @@ def test_coffee_logic_counts_shots_and_steam():
         assert s2.step(c)["status"] == "ok"
     assert s2.logic.graph_attrs()["steam_s_total"] == pytest.approx(4.0) and s2.logic.graph_attrs()["busy"] is True
     s3 = Session("coffee_machine", initial_state={"device": {"power": False}})   # POWER switches it on (the machine starts on since Task 6; keys
-    for c in ("press the POWER key", "press the PROGRAM key", "press the 1 CUP key"):           # pressed while it is off do nothing: Task 8)
+    for c in ("press the POWER key", "wait until the machine is ready", "press the PROGRAM key", "press the 1 CUP key"):   # pressed while it is off do nothing: Task 8;
+                                                                                                                              # it heats 25 s after POWER on (coffee_manual_coverage batch 4)
         assert s3.step(c)["status"] == "ok"
     a3 = s3.logic.graph_attrs()
     assert a3["power"] is True and s3.logic.programming and "programmed" not in a3       # the old string attr went with coffee_program (plan 2 Task 10): programmed_ml

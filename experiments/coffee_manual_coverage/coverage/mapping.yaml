@@ -6,11 +6,8 @@
 # Written by hand on 2026-12-01 against config/families/coffee_machine.yaml, config/procedures/coffee_machine.yaml and
 # device_video/semantic/device_logic.py (CoffeeLogic).
 gaps:
-  filter_holder: "the water filter holder with its date dial: open, swap the cartridge, snap shut, set the date two months ahead, soak the cartridge first"
-  lights: "indicators we lack: the STEAM/HOT WATER light (flashing while heating, solid when ready), the POWER light flashing while the machine heats, the descale light pattern, the beeps"
-  empty_me: "the Empty Me! float of the drip tray"
   wand_tip: "the steam wand tip and the cleaning tool: unscrew with the spanner, soak, clear the holes with the pin, screw back"
-  key_combos: "key combinations and the off-state modes: 1 CUP + 2 CUP + POWER held 10 s (cleaning cycle), 2 CUP + POWER (descale mode), PROGRAM held + POWER then one key (temperature), PROGRAM held until three beeps (reset), waking from sleep"
+  key_combos: "waking the machine from sleep: the sleep timer (1 h idle) is not modelled"
   jug_height: "texturing by moving the jug: lowering it to stretch the milk, raising it to roll it — ours textures by time alone"
   tank_lid: "the water tank's top lid: filling the tank in place"
   portable_scale: "a scale that moves under the group head, with a timer — ours is fixed on the counter"
@@ -26,16 +23,16 @@ videos:
     - [4, covered, "slide in the drip tray"]
     - [5, covered, "soak the new filter cartridge in the cup for 5 minutes (the cup holds hot water from the outlet)"]
     - [6, out, out]
-    - [7, gap, filter_holder]
-    - [8, gap, filter_holder]
-    - [9, mechanism, "move the new filter cartridge in the filter seat (no holder to open)"]
+    - [7, covered, "move the new filter cartridge into the filter holder (the seating twist is the snap)"]
+    - [8, covered, "set the date dial 2 months ahead"]
+    - [9, mechanism, "— (the holder stays on the tank floor; it is lifted out only empty)"]
     - [10, covered, "pour up to 1000 mL of water from the water pitcher into the water tank"]
     - [11, covered, "slide in the water tank"]
     - [12, mechanism, "move the hopper back where it was (it seats with a twist; the real hopper has a locking knob)"]
     - [13, covered, "pour 120 g of beans from the bean bag into the hopper"]
     - [14, covered, "move the hopper lid back where it was"]
     - [15, covered, "turn the machine on"]
-    - [16, gap, lights]
+    - [16, covered, "wait until the machine is ready (25 s; the POWER light flashes meanwhile)"]
   QEmMgeKzf7E:
     - [1, covered, "tamp the grounds firmly"]
     - [2, covered, "trim the dose with the Razor"]
@@ -44,16 +41,16 @@ videos:
     - [5, covered, "press the 2 CUP key"]
     - [6, covered, "press the 2 CUP key (program_shot: the volume is saved; no beep)"]
     - [7, covered, "turn the machine off"]
-    - [8, gap, key_combos]
-    - [9, gap, key_combos]
-    - [10, gap, key_combos]
-    - [11, gap, key_combos]
-    - [12, gap, key_combos]
-    - [13, gap, key_combos]
+    - [8, covered, "turn the machine off; press the PROGRAM and POWER keys together (the temperature mode opens for 5 s)"]
+    - [9, covered, "press the PROGRAM key (the default temperature)"]
+    - [10, covered, "press the 1 CUP key (+2 °F)"]
+    - [11, covered, "press the 2 CUP key (+4 °F)"]
+    - [12, covered, "press the FILTER SIZE key (−2 °F)"]
+    - [13, covered, "press the POWER key (−4 °F)"]
   OtdlZbc9XK0:
     - [1, covered, "pour 150 mL of milk from the milk carton into the jug"]
     - [2, covered, "turn the steam dial to steam"]
-    - [3, gap, lights]
+    - [3, mechanism, "wait until the STEAM light stops flashing (the light flashes briefly; the steam itself is not delayed)"]
     - [4, covered, "turn the steam dial to off"]
     - [5, covered, "swing out the steam wand"]
     - [6, covered, "move the jug under the steam wand"]
@@ -74,7 +71,7 @@ videos:
     - [4, covered, "lock the portafilter into the group head"]
     - [5, covered, "fill the water tank with 1000 mL"]
     - [6, covered, "empty the drip tray into the sink"]
-    - [7, mechanism, "hold the 1 CUP key for 3 seconds (ours: one key held with the disc and tablet in; the real machine: 1 CUP + 2 CUP + POWER held 10 s with the power off)"]
+    - [7, covered, "turn the machine off; press the 1 CUP and 2 CUP and POWER keys together for 10 seconds"]
     - [8, covered, "wait until the cleaning cycle ends"]
     - [9, covered, "unlock the portafilter"]
     - [10, covered, "lock the portafilter into the group head"]
@@ -87,7 +84,7 @@ videos:
     - [5, mechanism, "— (nothing to stir: the descaler is a liquid)"]
     - [6, mechanism, "pour up to 1000 mL of water from the water pitcher into the water tank"]
     - [7, covered, "slide in the water tank"]
-    - [8, mechanism, "hold the 2 CUP key for 5 seconds (ours: one held key; the real machine: 2 CUP + POWER together)"]
+    - [8, covered, "hold the 2 CUP and POWER keys together for 5 seconds (descale mode; ours runs the three components as one cycle)"]
     - [9, covered, "swing out the steam wand"]
     - [10, covered, "move the bowl under the group head"]
     - [11, mechanism, "wait until the descaling cycle ends (ours runs the coffee, steam and hot water components as one cycle)"]
@@ -124,12 +121,12 @@ videos:
   qjL68htCKL8:
     - [1, covered, "slide out the water tank"]
     - [2, covered, "pour everything from the water tank into the sink"]
-    - [3, gap, filter_holder]
-    - [4, gap, filter_holder]
+    - [3, mechanism, "— (the cartridge lifts out of the holder where it sits in the slid-out tank; the holder itself moves only empty)"]
+    - [4, covered, "move the old filter cartridge into the sink (out of the holder with a twist)"]
     - [5, covered, "soak the new filter cartridge in the cup for 5 minutes; wait 5 minutes"]
-    - [6, gap, filter_holder]
-    - [7, gap, filter_holder]
-    - [8, mechanism, "move the new filter cartridge in the filter seat"]
+    - [6, covered, "move the new filter cartridge into the filter holder"]
+    - [7, covered, "set the date dial 2 months ahead"]
+    - [8, mechanism, "— (the holder never left the tank)"]
     - [9, covered, "pour up to 1000 mL of water from the water pitcher into the water tank"]
     - [10, covered, "slide in the water tank"]
   nGx0JlE7kBE:
@@ -312,7 +309,7 @@ videos:
   UCnJAfor33Y:
     - [1, covered, "turn the steam dial to hot water"]
     - [2, covered, "move the cup under the hot water outlet"]
-    - [3, gap, lights]
+    - [3, covered, "read the steam light"]
     - [4, covered, "wait until the cup holds 120 mL of hot water"]
     - [5, covered, "turn the steam dial to off"]
     - [6, covered, "move the cup on the warming tray (the top deck)"]
@@ -361,8 +358,8 @@ videos:
 # The manual's tasks (config/manual_tasks.yaml) → status and the gaps that keep them from being covered.
 manual:
   unpack_and_wash: {status: mechanism, note: "the parts are washed with the brush; the packaging is not simulated"}
-  install_water_filter: {status: gap, gaps: [filter_holder]}
-  initial_start_up: {status: mechanism, gaps: [lights], note: "the machine is ready at once; no heating phase"}
+  install_water_filter: {status: mechanism, note: "soak, seat in the holder, set the date ring, slide the tank: covered; the rinse is the hot water outlet and the holder stays in the tank"}
+  initial_start_up: {status: covered, note: "the machine heats 25 s after POWER on; the POWER light reads as flashing meanwhile"}
   flush_machine: {status: covered}
   set_grind_size: {status: covered}
   set_grind_amount: {status: covered, note: "the dial is set in grams, not by clock position"}
@@ -376,29 +373,29 @@ manual:
   preset_shot_1cup: {status: covered}
   preset_shot_2cup: {status: covered}
   reprogram_shot_volume: {status: covered, note: "no beeps"}
-  reset_default_volumes: {status: gap, gaps: [key_combos]}
+  reset_default_volumes: {status: covered}
   manual_shot_volume: {status: mechanism, note: "a held key runs for the hold and stops; the real machine pre-infuses while held, then continues"}
   read_pressure_gauge: {status: covered}
-  steam_milk: {status: mechanism, gaps: [lights, jug_height]}
-  hot_water: {status: covered, gaps: [lights]}
-  empty_me_tray: {status: gap, gaps: [empty_me]}
+  steam_milk: {status: mechanism, gaps: [jug_height]}
+  hot_water: {status: covered}
+  empty_me_tray: {status: covered}
   wake_from_sleep: {status: gap, gaps: [key_combos]}
-  advanced_temperature_mode: {status: gap, gaps: [key_combos]}
+  advanced_temperature_mode: {status: covered}
   preheat_cup: {status: covered, note: "the rinse under the hot water outlet, then the cup on the top deck"}
   preheat_portafilter: {status: covered}
   select_basket: {status: mechanism, note: "single-wall 1 CUP and 2 CUP baskets; no dual-wall basket on the counter"}
-  texture_milk: {status: mechanism, gaps: [jug_height, lights]}
+  texture_milk: {status: mechanism, gaps: [jug_height]}
   dial_in: {status: covered}
   after_extraction: {status: covered}
   adjust_conical_burrs: {status: gap, gaps: [grinder_empty]}
-  cleaning_cycle: {status: mechanism, gaps: [key_combos]}
-  descale: {status: mechanism, gaps: [key_combos, lights]}
+  cleaning_cycle: {status: covered}
+  descale: {status: mechanism, note: "2 CUP + POWER enters descale mode; ours runs the coffee, steam and hot water components as one cycle"}
   clean_conical_burrs: {status: mechanism, gaps: [grinder_empty]}
   advanced_grinder_cleaning: {status: out, gaps: [repair]}
   clean_steam_wand: {status: mechanism, gaps: [wand_tip], note: "wipe and purge are covered; the tip is not"}
   clean_baskets_portafilter: {status: mechanism, note: "washed with the brush, soaked in the sink's water; the running-water rinse is the hot water outlet"}
   clean_shower_screen: {status: mechanism, gaps: [surfaces], note: "the purge is covered; wiping the group head is not"}
-  clean_drip_tray: {status: gap, gaps: [empty_me], note: "the tray is washed where it stands; no storage tray behind it"}
+  clean_drip_tray: {status: mechanism, note: "the tray is washed where it stands; no storage tray behind it"}
   clean_housing: {status: covered}
   store_machine: {status: mechanism, gaps: [repair], note: "everything but unplugging"}
   replace_shower_screen_seal: {status: out, gaps: [repair]}

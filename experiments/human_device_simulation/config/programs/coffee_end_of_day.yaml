@@ -41,6 +41,7 @@ actions:
   args:
     dur: 2 seconds
 - wipe the steam wand with the cloth
+- read the drip tray
 - proc: empty_tray
 - soak the cleaning disc in the sink for 20 minutes
 - wait 20 minutes
