@@ -17,7 +17,8 @@ def encode_stepped(frames_dir, out_mp4, frames, fps):
     lst = frames_dir / f"frames_fps{fps}.txt"
     lst.write_text("".join(f"file '{(frames_dir / f'frame_{f:06d}.png').resolve()}'\nduration {1 / fps:.6f}\n" for f in frames))
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", f"fps={fps},format=yuv420p",
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", f"setpts=N/{fps}/TB,format=yuv420p",   # one output frame per listed image: the
+                                                                                                                            # fps filter's resampling dropped the last frame of 10 of 21 runs (2026-12-02)
            "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-r", str(fps), "-movflags", "+faststart", str(out_mp4)]
     subprocess.run(cmd, check=True)
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames,r_frame_rate,width,height",

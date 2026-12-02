@@ -240,7 +240,7 @@ def videos_section(videos):
         parts += [video_block(v) for v in vs]
     return f"""  <section class="exp-section" id="videos">
     <h2>The videos</h2>
-    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the external camera). Each step list was written by a vision model from the video and checked against the manual; the first timestamp opens the real video at that step, the second our video, and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
+    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the fixed external camera behind the person's left shoulder; the body hides the hands at times). Each step list was written by a vision model from the video and checked against the manual; the first timestamp opens the real video at that step, the second our video, and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
 {chr(10).join(parts)}
   </section>"""
 
@@ -279,7 +279,7 @@ def main():
     ct["finding"] = fill(ct["finding"], stats)
     ct["header_spans"] = [fill(s, stats) for s in ct["header_spans"]]
     ct["stats"] = [fill(s, stats) for s in ct["stats"]]
-    status = "in-progress"
+    status = "completed"                                                 # 2026-12-02: steps 1–3 done (audit, gap closing, re-enactment)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "assets").mkdir(exist_ok=True)
     shutil.copy2(TEMPLATE / "style.css", OUT / "style.css")
