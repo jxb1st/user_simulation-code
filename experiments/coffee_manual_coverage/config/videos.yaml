@@ -1,0 +1,122 @@
+# Real Barista Express (Breville BES870) videos the simulation is checked against. Public YouTube videos; the page embeds them
+# (never re-hosts). `group` = the manual's section; `official` = Breville's own channel.
+videos:
+  - id: YKu5bbZ3idA
+    title: Set up your machine to make barista-quality coffee at home
+    channel: Breville USA
+    duration: "2:19"
+    group: setup
+    official: true
+  - id: QEmMgeKzf7E
+    title: How to adjust your espresso shot volume and temperature
+    channel: Breville USA
+    duration: "1:52"
+    group: settings
+    official: true
+  - id: OtdlZbc9XK0
+    title: "Be hands on like a barista: how to texture milk"
+    channel: Breville USA
+    duration: "1:57"
+    group: milk
+    official: true
+  - id: iJLgi3sPf4Q
+    title: How to perform a cleaning cycle on your espresso machine
+    channel: Breville USA
+    duration: "1:20"
+    group: cleaning
+    official: true
+  - id: Mr3ilRsgzmc
+    title: Our tutorial on how to descale your espresso machine
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: 0svVY08RXic
+    title: "A general cleaning guide: the conical burrs"
+    channel: Breville USA
+    duration: "1:20"
+    group: cleaning
+    official: true
+  - id: qjL68htCKL8
+    title: Replace the charcoal water filter in your espresso machine
+    channel: Breville USA
+    duration: "0:52"
+    group: cleaning
+    official: true
+  - id: nGx0JlE7kBE
+    title: "A general cleaning guide: the drip tray"
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: 8ny2SiWMMaU
+    title: "A daily cleaning guide: the group head purge"
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: Je123u3O7l4
+    title: "A daily cleaning guide: the filter basket rinse"
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: WJbJuVeH740
+    title: "A daily cleaning guide: the steam wand purge"
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: 51hiAqAS-e4
+    title: How to easily perform a clear water backflush on your machine
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: D5pitU9UzAI
+    title: An easy guide to cleaning the shower screen
+    channel: Breville USA
+    group: cleaning
+    official: true
+  - id: MFVhgKv3MNw
+    title: "Coffee demonstration: how to dial-in the Breville Barista Express"
+    channel: Breville USA
+    duration: "28:11"
+    group: espresso
+    official: true
+  - id: e5cy30xiktM
+    title: An easy way to make an Americano coffee at home
+    channel: Breville USA
+    duration: "0:43"
+    group: drinks
+    official: true
+  - id: 4GvVbScOjyc
+    title: "Coffee recipes: learn how to make a refreshing iced latte at home"
+    channel: Breville USA
+    duration: "1:43"
+    group: drinks
+    official: true
+  - id: H9EQp-53oXw
+    title: How to clean and unblock the steam wand
+    channel: Breville Australia
+    duration: "1:03"
+    group: cleaning
+    official: true
+  - id: 66lF805c7Ys
+    title: How to make a latte using a Breville Barista Express
+    channel: Joe's Fine Coffee
+    duration: "3:52"
+    group: drinks
+    official: false
+  - id: wecK7gHeBTE
+    title: How to make a cappuccino using a Breville Barista Express
+    channel: Joe's Fine Coffee
+    duration: "4:30"
+    group: drinks
+    official: false
+  - id: UCnJAfor33Y
+    title: How to get hot water from the Barista Express (hot water dial)
+    channel: MissVickie
+    duration: "1:06"
+    group: drinks
+    official: false
+  - id: BnIzjrVnlgc
+    title: Beginner's guide on how to use the Breville Barista Express
+    channel: Espresso Doc.
+    duration: "6:54"
+    group: espresso
+    official: false

@@ -1,0 +1,411 @@
+# Each real step (outputs/coffee_manual_coverage/steps/<id>.json, numbered from 1) → the simulation's action space.
+#   covered    one of our sentences (primitive, alias or procedure of human_device_simulation's coffee station) does the same thing
+#   mechanism  we can do it, but the machine or the hands work differently (the text says how)
+#   gap        nothing in the simulation does it; the text names the gap (see `gaps`)
+#   out        not an interaction to simulate (tasting, inspecting, the camera, a watch)
+# Written by hand on 2026-12-01 against config/families/coffee_machine.yaml, config/procedures/coffee_machine.yaml and
+# device_video/semantic/device_logic.py (CoffeeLogic).
+gaps:
+  wash: "washing, scrubbing and soaking parts: a brush, soapy water, running water, a bowl to soak in, a timed soak"
+  filter_holder: "the water filter holder with its date dial: open, swap the cartridge, snap shut, set the date two months ahead, soak the cartridge first"
+  lights: "indicators we lack: the STEAM/HOT WATER light (flashing while heating, solid when ready), the POWER light flashing while the machine heats, the descale light pattern, the beeps"
+  empty_me: "the Empty Me! float of the drip tray"
+  wand_tip: "the steam wand tip and the cleaning tool: unscrew with the spanner, soak, clear the holes with the pin, screw back"
+  key_combos: "key combinations and the off-state modes: 1 CUP + 2 CUP + POWER held 10 s (cleaning cycle), 2 CUP + POWER (descale mode), PROGRAM held + POWER then one key (temperature), PROGRAM held until three beeps (reset), waking from sleep"
+  jug_height: "texturing by moving the jug: lowering it to stretch the milk, raising it to roll it — ours textures by time alone"
+  tank_lid: "the water tank's top lid: filling the tank in place"
+  portable_scale: "a scale that moves under the group head, with a timer — ours is fixed on the counter"
+  surfaces: "wiping the portafilter rim, the inside of a basket or the group head; tapping or swirling a cup; stirring a drink"
+  grinder_empty: "running the grinder with the hopper empty (clearing the burr well), and the numbered upper-burr adjustment"
+  out: "not an interaction to simulate"
+  repair: "disassembly beyond daily use: the advanced grinder cleaning (socket, nut, washers), the shower screen seal (Allen key), unplugging"
+videos:
+  YKu5bbZ3idA:
+    - [1, gap, wash]
+    - [2, gap, wash]
+    - [3, gap, wash]
+    - [4, covered, "slide in the drip tray"]
+    - [5, gap, filter_holder]
+    - [6, out, out]
+    - [7, gap, filter_holder]
+    - [8, gap, filter_holder]
+    - [9, mechanism, "move the new filter cartridge in the filter seat (no holder to open)"]
+    - [10, covered, "pour up to 1000 mL of water from the water pitcher into the water tank"]
+    - [11, covered, "slide in the water tank"]
+    - [12, mechanism, "move the hopper back where it was (it seats with a twist; the real hopper has a locking knob)"]
+    - [13, covered, "pour 120 g of beans from the bean bag into the hopper"]
+    - [14, covered, "move the hopper lid back where it was"]
+    - [15, covered, "turn the machine on"]
+    - [16, gap, lights]
+  QEmMgeKzf7E:
+    - [1, covered, "tamp the grounds firmly"]
+    - [2, covered, "trim the dose with the Razor"]
+    - [3, covered, "press the PROGRAM key"]
+    - [4, covered, "lock the portafilter into the group head"]
+    - [5, covered, "press the 2 CUP key"]
+    - [6, covered, "press the 2 CUP key (program_shot: the volume is saved; no beep)"]
+    - [7, covered, "turn the machine off"]
+    - [8, gap, key_combos]
+    - [9, gap, key_combos]
+    - [10, gap, key_combos]
+    - [11, gap, key_combos]
+    - [12, gap, key_combos]
+    - [13, gap, key_combos]
+  OtdlZbc9XK0:
+    - [1, covered, "pour 150 mL of milk from the milk carton into the jug"]
+    - [2, covered, "turn the steam dial to steam"]
+    - [3, gap, lights]
+    - [4, covered, "turn the steam dial to off"]
+    - [5, covered, "swing out the steam wand"]
+    - [6, covered, "move the jug under the steam wand"]
+    - [7, covered, "turn the steam dial to steam"]
+    - [8, mechanism, "wait until the milk is velvety (texture comes from time, not from the jug's height)"]
+    - [9, covered, "read the jug"]
+    - [10, covered, "turn the steam dial to off"]
+    - [11, covered, "move the jug beside the machine"]
+    - [12, covered, "wipe the steam wand with the cloth"]
+    - [13, covered, "swing in the steam wand"]
+    - [14, covered, "turn the steam dial to steam"]
+    - [15, covered, "turn the steam dial to off"]
+    - [16, covered, "tap the jug on the counter"]
+  iJLgi3sPf4Q:
+    - [1, mechanism, "move the 2 cup basket beside the machine; move the 1 cup basket into the portafilter (one spare basket; the 2 CUP one is seated at the start)"]
+    - [2, covered, "move the cleaning disc on the portafilter"]
+    - [3, covered, "add 1 tablet of cleaning tablets into the portafilter"]
+    - [4, covered, "lock the portafilter into the group head"]
+    - [5, covered, "fill the water tank with 1000 mL"]
+    - [6, covered, "empty the drip tray into the sink"]
+    - [7, mechanism, "hold the 1 CUP key for 3 seconds (ours: one key held with the disc and tablet in; the real machine: 1 CUP + 2 CUP + POWER held 10 s with the power off)"]
+    - [8, covered, "wait until the cleaning cycle ends"]
+    - [9, covered, "unlock the portafilter"]
+    - [10, covered, "lock the portafilter into the group head"]
+    - [11, covered, "unlock the portafilter"]
+  Mr3ilRsgzmc:
+    - [1, covered, "empty the drip tray into the sink"]
+    - [2, covered, "empty the water tank into the sink"]
+    - [3, mechanism, "move the old filter cartridge in the sink (no holder)"]
+    - [4, mechanism, "pour 100 mL of descaler from the descaler into the water tank (a liquid descaler; the real one is a sachet dissolved in a jug)"]
+    - [5, mechanism, "— (nothing to stir: the descaler is a liquid)"]
+    - [6, mechanism, "pour up to 1000 mL of water from the water pitcher into the water tank"]
+    - [7, covered, "slide in the water tank"]
+    - [8, mechanism, "hold the 2 CUP key for 5 seconds (ours: one held key; the real machine: 2 CUP + POWER together)"]
+    - [9, covered, "swing out the steam wand"]
+    - [10, covered, "move the bowl under the group head"]
+    - [11, mechanism, "wait until the descaling cycle ends (ours runs the coffee, steam and hot water components as one cycle)"]
+    - [12, mechanism, "— (one cycle)"]
+    - [13, mechanism, "— (one cycle)"]
+    - [14, mechanism, "— (one cycle)"]
+    - [15, mechanism, "— (one cycle)"]
+    - [16, mechanism, "— (one cycle)"]
+    - [17, covered, "slide out the water tank"]
+    - [18, covered, "pour everything from the water tank into the sink; pour up to 1000 mL of water from the water pitcher into the water tank"]
+    - [19, covered, "press the 1 CUP key"]
+    - [20, covered, "turn the machine off"]
+  0svVY08RXic:
+    - [1, mechanism, "move the hopper on the scale (lifts off with a twist; no knob)"]
+    - [2, mechanism, "— (one move)"]
+    - [3, gap, grinder_empty]
+    - [4, mechanism, "move the hopper back where it was"]
+    - [5, mechanism, "— (seats with a twist)"]
+    - [6, covered, "move the hopper lid back where it was"]
+    - [7, covered, "set the grind size to 16"]
+    - [8, gap, grinder_empty]
+    - [9, mechanism, "move the hopper on the scale"]
+    - [10, mechanism, "move the burr under the group head (the wire handle and the twist are one move)"]
+    - [11, mechanism, "— (one move)"]
+    - [12, covered, "brush out the grinder"]
+    - [13, covered, "brush the grinder throat with the grinder brush"]
+    - [14, covered, "brush the grinder throat with the grinder brush"]
+    - [15, mechanism, "move the burr back where it was"]
+    - [16, mechanism, "— (one move)"]
+    - [17, mechanism, "move the hopper back where it was"]
+    - [18, covered, "set the grind size to 5"]
+    - [19, covered, "pour 120 g of beans from the bean bag into the hopper"]
+    - [20, covered, "move the hopper lid back where it was"]
+  qjL68htCKL8:
+    - [1, covered, "slide out the water tank"]
+    - [2, covered, "pour everything from the water tank into the sink"]
+    - [3, gap, filter_holder]
+    - [4, gap, filter_holder]
+    - [5, gap, filter_holder]
+    - [6, gap, filter_holder]
+    - [7, gap, filter_holder]
+    - [8, mechanism, "move the new filter cartridge in the filter seat"]
+    - [9, covered, "pour up to 1000 mL of water from the water pitcher into the water tank"]
+    - [10, covered, "slide in the water tank"]
+  nGx0JlE7kBE:
+    - [1, mechanism, "slide out the drip tray (no Empty Me! float; the tray is read instead)"]
+    - [2, covered, "pour everything from the drip tray into the sink"]
+    - [3, gap, wash]
+    - [4, gap, wash]
+    - [5, mechanism, "— (no storage tray behind the drip tray; the accessories live on the deck)"]
+    - [6, covered, "slide in the drip tray"]
+  8ny2SiWMMaU:
+    - [1, mechanism, "move the 1 cup basket into the portafilter (the seated 2 CUP basket set aside first)"]
+    - [2, covered, "lock the portafilter into the group head"]
+    - [3, covered, "move the glass cup under the group head"]
+    - [4, covered, "press the 1 CUP key"]
+    - [5, covered, "wait 5 seconds"]
+    - [6, covered, "press the 1 CUP key"]
+  Je123u3O7l4:
+    - [1, gap, wash]
+    - [2, gap, wash]
+    - [3, gap, wash]
+    - [4, gap, wash]
+    - [5, gap, wash]
+    - [6, gap, wash]
+    - [7, mechanism, "move the 1 cup basket into the portafilter"]
+  WJbJuVeH740:
+    - [1, covered, "move the jug beside the machine"]
+    - [2, covered, "wipe the steam wand with the cloth"]
+    - [3, covered, "swing in the steam wand"]
+    - [4, covered, "turn the steam dial to steam"]
+    - [5, covered, "wait 2 seconds"]
+    - [6, covered, "turn the steam dial to off"]
+  51hiAqAS-e4:
+    - [1, covered, "empty the drip tray into the sink"]
+    - [2, covered, "slide in the drip tray"]
+    - [3, mechanism, "move the 2 cup basket beside the machine; move the 1 cup basket into the portafilter"]
+    - [4, covered, "move the cleaning disc on the portafilter"]
+    - [5, covered, "lock the portafilter into the group head"]
+    - [6, covered, "press the 1 CUP key"]
+    - [7, covered, "wait 20 seconds; read the pressure gauge"]
+    - [8, covered, "press the 1 CUP key"]
+  D5pitU9UzAI:
+    - [1, covered, "lock the portafilter into the group head"]
+    - [2, covered, "move the glass under the group head"]
+    - [3, covered, "press the 1 CUP key"]
+    - [4, covered, "move the glass back where it was"]
+  MFVhgKv3MNw:
+    - [1, out, out]
+    - [2, covered, "pour 120 g of beans from the bean bag into the hopper"]
+    - [3, out, out]
+    - [4, covered, "slide out the drip tray"]
+    - [5, mechanism, "— (no storage tray: the accessories sit on the deck's right end)"]
+    - [6, mechanism, "move the 1 cup basket on the scale; move the Razor on the scale (taken from the deck, not a drawer)"]
+    - [7, mechanism, "slide in the drip tray (no storage tray to slide)"]
+    - [8, mechanism, "move the 2 cup basket beside the machine (pried out by hand; the seated basket lifts out with the portafilter at home)"]
+    - [9, mechanism, "move the 2 cup basket into the portafilter (our 2 CUP basket is the single-wall one)"]
+    - [10, gap, surfaces]
+    - [11, mechanism, "move the 1 cup basket back where it was (onto the deck, not into a drawer)"]
+    - [12, covered, "slide in the drip tray"]
+    - [13, covered, "select the double filter"]
+    - [14, covered, "set the dose to 18 g"]
+    - [15, covered, "move the dosing funnel onto the portafilter"]
+    - [16, covered, "move the portafilter on the scale"]
+    - [17, covered, "tare the scale"]
+    - [18, covered, "move the portafilter into the grinder cradle; grind"]
+    - [19, covered, "wait until the grinder stops"]
+    - [20, covered, "move the portafilter back where it was"]
+    - [21, covered, "weigh the portafilter"]
+    - [22, mechanism, "distribute the grounds (ours stirs; the real step taps the portafilter against the palm)"]
+    - [23, covered, "— (fetching the tamper is part of tamp)"]
+    - [24, covered, "move the dosing funnel back where it was"]
+    - [25, mechanism, "tamp the grounds firmly (no separate levelling twist)"]
+    - [26, covered, "tamp the grounds with 15 kg"]
+    - [27, covered, "— (part of tamp)"]
+    - [28, gap, surfaces]
+    - [29, covered, "lock the portafilter into the group head"]
+    - [30, covered, "press the 2 CUP key"]
+    - [31, covered, "move the glass cup under the group head"]
+    - [32, covered, "read the pressure gauge; wait until the shot stops"]
+    - [33, out, out]
+    - [34, out, out]
+    - [35, covered, "pour 150 mL of milk from the milk carton into the jug"]
+    - [36, covered, "swing in the steam wand"]
+    - [37, covered, "turn the steam dial to steam"]
+    - [38, covered, "turn the steam dial to off"]
+    - [39, covered, "swing out the steam wand; move the jug under the steam wand"]
+    - [40, covered, "turn the steam dial to steam"]
+    - [41, mechanism, "wait until the milk is velvety (texture by time, not by lowering the jug)"]
+    - [42, mechanism, "— (texture by time, not by raising the jug)"]
+    - [43, covered, "turn the steam dial to off"]
+    - [44, covered, "wipe the steam wand"]
+    - [45, covered, "purge the steam wand for 2 seconds"]
+    - [46, covered, "— (part of purge_wand)"]
+    - [47, covered, "pour the espresso from the glass cup into the glass"]
+    - [48, covered, "swirl the jug; tap the jug on the counter"]
+    - [49, covered, "pour the milk for latte art"]
+    - [50, gap, surfaces]
+  e5cy30xiktM:
+    - [1, covered, "move the glass cup under the hot water outlet"]
+    - [2, covered, "turn the steam dial to hot water; wait until the glass cup holds 120 mL of hot water; turn the steam dial to off"]
+    - [3, covered, "lock the portafilter into the group head"]
+    - [4, covered, "move the glass cup under the group head"]
+    - [5, covered, "press the 2 CUP key"]
+    - [6, covered, "wait until the shot stops"]
+  4GvVbScOjyc:
+    - [1, covered, "— (the glass stands at its home)"]
+    - [2, covered, "pour 180 mL of milk from the milk carton into the glass"]
+    - [3, covered, "add 3 scoops of ice into the glass"]
+    - [4, covered, "pour 120 g of beans from the bean bag into the hopper"]
+    - [5, covered, "move the portafilter into the grinder cradle; grind 18 g"]
+    - [6, mechanism, "distribute the grounds (a stir, not taps on a mat)"]
+    - [7, covered, "tamp the grounds firmly"]
+    - [8, mechanism, "read the portafilter (the puck height is in the state; no tamper line to look at)"]
+    - [9, covered, "trim the dose with the Razor"]
+    - [10, covered, "lock the portafilter into the group head"]
+    - [11, covered, "move the jug under the group head"]
+    - [12, covered, "press the 2 CUP key"]
+    - [13, covered, "wait until the shot stops"]
+    - [14, covered, "pour the espresso from the jug into the glass"]
+    - [15, gap, surfaces]
+  H9EQp-53oXw:
+    - [1, covered, "wipe the steam wand with the cloth"]
+    - [2, covered, "swing in the steam wand"]
+    - [3, covered, "turn the steam dial to steam"]
+    - [4, covered, "turn the steam dial to off"]
+    - [5, gap, wand_tip]
+    - [6, gap, wand_tip]
+    - [7, gap, wand_tip]
+    - [8, gap, wand_tip]
+    - [9, covered, "swing in the steam wand"]
+    - [10, covered, "turn the steam dial to steam"]
+  66lF805c7Ys:
+    - [1, out, out]
+    - [2, out, out]
+    - [3, covered, "pour 240 mL of milk from the milk carton into the jug"]
+    - [4, covered, "move the portafilter on the scale"]
+    - [5, covered, "tare the scale"]
+    - [6, mechanism, "pour 18 g of beans from the bean bag into the dosing cup (weighed in the dosing cup, not in the portafilter)"]
+    - [7, covered, "pour everything from the dosing cup into the hopper"]
+    - [8, covered, "move the portafilter into the grinder cradle; grind"]
+    - [9, covered, "tamp the grounds firmly"]
+    - [10, covered, "turn the steam dial to steam"]
+    - [11, covered, "swing out the steam wand; move the jug under the steam wand"]
+    - [12, mechanism, "wait until the milk is velvety (no deeper / shallower tip)"]
+    - [13, covered, "turn the steam dial to off"]
+    - [14, covered, "move the jug beside the machine"]
+    - [15, covered, "wipe the steam wand; purge the steam wand for 2 seconds"]
+    - [16, covered, "lock the portafilter into the group head"]
+    - [17, covered, "move the cup under the group head"]
+    - [18, covered, "press the 2 CUP key"]
+    - [19, covered, "read the pressure gauge; wait until the shot stops"]
+    - [20, covered, "tap the jug on the counter; swirl the jug"]
+    - [21, covered, "pour the milk for latte art"]
+  wecK7gHeBTE:
+    - [1, covered, "pour 20 g of beans from the bean bag into the hopper"]
+    - [2, out, out]
+    - [3, covered, "turn the steam dial to hot water"]
+    - [4, covered, "preheat the cup"]
+    - [5, covered, "turn the steam dial to off"]
+    - [6, covered, "move the bowl on the scale; tare the scale"]
+    - [7, covered, "pour 20 g of beans from the bean bag into the bowl"]
+    - [8, covered, "pour everything from the bowl into the hopper"]
+    - [9, covered, "move the portafilter into the grinder cradle"]
+    - [10, covered, "move the jug on the scale; tare the scale"]
+    - [11, covered, "pour 120 mL of milk from the milk carton into the jug"]
+    - [12, covered, "grind"]
+    - [13, mechanism, "distribute the grounds (ours stirs; the real step levels with a finger)"]
+    - [14, covered, "grind"]
+    - [15, covered, "tamp the grounds firmly"]
+    - [16, covered, "lock the portafilter into the group head"]
+    - [17, gap, portable_scale]
+    - [18, mechanism, "press the 2 CUP key (a held key runs for the hold; the real machine pre-infuses while held)"]
+    - [19, gap, portable_scale]
+    - [20, covered, "wait until the cup holds 47 mL of espresso; press the 2 CUP key (brew_to)"]
+    - [21, covered, "purge the steam wand for 2 seconds"]
+    - [22, covered, "swing out the steam wand; move the jug under the steam wand; turn the steam dial to steam"]
+    - [23, mechanism, "wait until the milk is thick foam; turn the steam dial to off (texture by time)"]
+    - [24, covered, "wipe the steam wand; purge the steam wand for 2 seconds"]
+    - [25, covered, "tap the jug on the counter; swirl the jug"]
+    - [26, covered, "pour the milk for latte art"]
+  UCnJAfor33Y:
+    - [1, covered, "turn the steam dial to hot water"]
+    - [2, covered, "move the cup under the hot water outlet"]
+    - [3, gap, lights]
+    - [4, covered, "wait until the cup holds 120 mL of hot water"]
+    - [5, covered, "turn the steam dial to off"]
+    - [6, covered, "move the cup on the warming tray (the top deck)"]
+    - [7, covered, "turn the steam dial to hot water"]
+    - [8, covered, "turn the steam dial to off"]
+  BnIzjrVnlgc:
+    - [1, covered, "turn the machine on"]
+    - [2, covered, "lock the portafilter into the group head"]
+    - [3, gap, tank_lid]
+    - [4, mechanism, "fill the water tank with 500 mL (ours slides the tank out; the real tank fills from the top)"]
+    - [5, covered, "pour 120 g of beans from the bean bag into the hopper"]
+    - [6, mechanism, "— (no storage drawer: the spare basket and the Razor sit on the deck's right end)"]
+    - [7, mechanism, "move the 1 cup basket on the scale (the spare basket lives on the machine's deck, not in a storage tray)"]
+    - [8, covered, "set the grind size to 8"]
+    - [9, covered, "look at the pressure gauge"]
+    - [10, covered, "unlock the portafilter"]
+    - [11, covered, "set the dose to 18 g"]
+    - [12, covered, "move the portafilter into the grinder cradle"]
+    - [13, covered, "set the grind size to 8"]
+    - [14, covered, "grind"]
+    - [15, mechanism, "distribute the grounds (a stir, not taps on the counter)"]
+    - [16, covered, "move the dosing funnel onto the portafilter"]
+    - [17, mechanism, "distribute the grounds (a stir with the funnel on, not taps)"]
+    - [18, covered, "move the dosing funnel back where it was"]
+    - [19, covered, "trim the dose with the Razor (one twist levels the puck)"]
+    - [20, covered, "— (fetching the tamper is part of tamp)"]
+    - [21, covered, "tamp the grounds firmly"]
+    - [22, covered, "trim the dose with the Razor"]
+    - [23, covered, "— (the trimmings go into the knock box within trim)"]
+    - [24, covered, "lock the portafilter into the group head"]
+    - [25, covered, "move the glass cup under the group head"]
+    - [26, covered, "press the 2 CUP key"]
+    - [27, covered, "read the pressure gauge"]
+    - [28, covered, "move the glass cup back where it was"]
+    - [29, covered, "pour 150 mL of milk from the milk carton into the jug"]
+    - [30, covered, "turn the steam dial to steam"]
+    - [31, covered, "turn the steam dial to off"]
+    - [32, covered, "swing out the steam wand; move the jug under the steam wand"]
+    - [33, covered, "turn the steam dial to steam"]
+    - [34, mechanism, "wait until the milk is velvety (no tilting of the jug)"]
+    - [35, covered, "turn the steam dial to off"]
+    - [36, covered, "wipe the steam wand"]
+    - [37, covered, "purge the steam wand for 2 seconds"]
+    - [38, covered, "swirl the jug"]
+    - [39, covered, "pour the milk for latte art"]
+# The manual's tasks (config/manual_tasks.yaml) → status and the gaps that keep them from being covered.
+manual:
+  unpack_and_wash: {status: gap, gaps: [wash]}
+  install_water_filter: {status: gap, gaps: [filter_holder]}
+  initial_start_up: {status: mechanism, gaps: [lights], note: "the machine is ready at once; no heating phase"}
+  flush_machine: {status: covered}
+  set_grind_size: {status: covered}
+  set_grind_amount: {status: covered, note: "the dial is set in grams, not by clock position"}
+  select_filter_size: {status: mechanism, note: "the key and the basket swap are covered; one spare basket (1 CUP single wall) instead of four"}
+  automatic_dosing: {status: covered}
+  manual_dosing: {status: mechanism, note: "grind <qty> holds the push for the amount"}
+  tamp: {status: covered, note: "the collapsing taps are the distribute step"}
+  trim_dose: {status: covered}
+  purge_group_head: {status: covered}
+  insert_portafilter: {status: covered}
+  preset_shot_1cup: {status: covered}
+  preset_shot_2cup: {status: covered}
+  reprogram_shot_volume: {status: covered, note: "no beeps"}
+  reset_default_volumes: {status: gap, gaps: [key_combos]}
+  manual_shot_volume: {status: mechanism, note: "a held key runs for the hold and stops; the real machine pre-infuses while held, then continues"}
+  read_pressure_gauge: {status: covered}
+  steam_milk: {status: mechanism, gaps: [lights, jug_height]}
+  hot_water: {status: covered, gaps: [lights]}
+  empty_me_tray: {status: gap, gaps: [empty_me]}
+  wake_from_sleep: {status: gap, gaps: [key_combos]}
+  advanced_temperature_mode: {status: gap, gaps: [key_combos]}
+  preheat_cup: {status: covered, note: "the rinse under the hot water outlet, then the cup on the top deck"}
+  preheat_portafilter: {status: covered}
+  select_basket: {status: mechanism, note: "single-wall 1 CUP and 2 CUP baskets; no dual-wall basket on the counter"}
+  texture_milk: {status: mechanism, gaps: [jug_height, lights]}
+  dial_in: {status: covered}
+  after_extraction: {status: covered}
+  adjust_conical_burrs: {status: gap, gaps: [grinder_empty]}
+  cleaning_cycle: {status: mechanism, gaps: [key_combos]}
+  descale: {status: mechanism, gaps: [key_combos, lights]}
+  clean_conical_burrs: {status: mechanism, gaps: [grinder_empty]}
+  advanced_grinder_cleaning: {status: out, gaps: [repair]}
+  clean_steam_wand: {status: mechanism, gaps: [wand_tip], note: "wipe and purge are covered; the tip is not"}
+  clean_baskets_portafilter: {status: gap, gaps: [wash]}
+  clean_shower_screen: {status: mechanism, gaps: [surfaces], note: "the purge is covered; wiping the group head is not"}
+  clean_drip_tray: {status: gap, gaps: [wash, empty_me], note: "no storage tray behind the drip tray"}
+  clean_housing: {status: covered}
+  store_machine: {status: mechanism, gaps: [repair], note: "everything but unplugging"}
+  replace_shower_screen_seal: {status: out, gaps: [repair]}
+  coffee_espresso: {status: covered}
+  coffee_ristretto: {status: covered}
+  coffee_cappuccino: {status: covered}
+  coffee_latte: {status: covered}
+  coffee_macchiato: {status: covered}
+  coffee_americano: {status: covered}

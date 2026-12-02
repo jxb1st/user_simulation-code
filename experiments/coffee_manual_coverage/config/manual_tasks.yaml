@@ -1,0 +1,443 @@
+# Every task the Barista Express manual asks the user to perform, with the manual's own steps (Breville BES870 US/CM instruction
+# book, 2021 edition, https://assets.breville.com/BES870/BES870_USCM_IB_O21.pdf). `page` = booklet page of the English part.
+# `kind`: drink | prepare | setting | care | repair. Steps are the manual's wording, shortened; indicators = lights, sounds and
+# gauges the manual tells the user to watch. Nothing here is ours: this file is the checklist the simulation is measured against.
+source: "Breville the Barista Express (BES870) Instruction Book, US/CM edition O21"
+tasks:
+  # ---- Before first use ----
+  - id: unpack_and_wash
+    kind: prepare
+    page: 10
+    title: Machine preparation before first use
+    steps:
+      - remove labels and packaging
+      - lift the water tank handle and remove the water tank from the back of the machine
+      - take the water filter and filter holder out of their bag
+      - wash the water tank, portafilter, filter baskets and milk jug in warm soapy water, rinse, dry
+      - wipe the outer housing, the bean hopper and the drip tray with a soft damp cloth
+  - id: install_water_filter
+    kind: care
+    page: [10, 23]
+    title: Install or replace the water filter
+    steps:
+      - soak the new water filter in a cup of water for 5 minutes
+      - rinse the filter under cold running water
+      - place the filter into the filter holder
+      - set the date dial 2 months ahead
+      - align the filter holder with the adapter inside the water tank and push down to lock
+      - slide the water tank back into the machine and push down to lock
+    notes: every two months; remove the filter when using bottled water
+  - id: initial_start_up
+    kind: prepare
+    page: 11
+    title: Initial start-up
+    steps:
+      - check the water filter is fitted
+      - fill the water tank with cold water to the MAX mark
+      - push the water tank down to lock it
+      - lock the hopper into position
+      - plug the power cord in
+      - press the POWER button
+      - wait until the POWER light stops flashing and all button lights come on (STANDBY)
+    indicators: [POWER light flashes while heating, FILTER SIZE lights flash if the hopper is not locked, pumping sound]
+  - id: flush_machine
+    kind: prepare
+    page: 11
+    title: Flushing the machine (first use)
+    steps:
+      - press the 2 CUP button to run hot water through the group head
+      - position the steam wand tip over the drip tray
+      - turn the STEAM/HOT WATER dial to STEAM and run steam for 10 seconds
+      - turn the dial to HOT WATER and run water from the hot water outlet for 10 seconds
+      - repeat until the water tank is empty
+  # ---- General operation ----
+  - id: set_grind_size
+    kind: setting
+    page: 12
+    title: Setting the grind size
+    steps:
+      - turn the GRIND SIZE selector (1 fine to 16 coarse; start at 5)
+  - id: set_grind_amount
+    kind: setting
+    page: 12
+    title: Setting the grind amount
+    steps:
+      - turn the GRIND AMOUNT dial (3 o'clock to start; LESS / MORE) so the tamper cap sits level with the basket rim after tamping
+  - id: select_filter_size
+    kind: setting
+    page: 12
+    title: Selecting the filter size
+    steps:
+      - insert the 1 CUP or 2 CUP filter basket into the portafilter
+      - press the FILTER SIZE button to SINGLE or DOUBLE
+    indicators: [SINGLE / DOUBLE light]
+  - id: automatic_dosing
+    kind: prepare
+    page: 12
+    title: Automatic dosing
+    steps:
+      - check the hopper is locked and holds fresh beans
+      - check the filter basket is dry
+      - insert the portafilter into the grinding cradle
+      - push and release the portafilter to start the grinder
+      - wait until grinding stops by itself (push and release again to stop early)
+  - id: manual_dosing
+    kind: prepare
+    page: 13
+    title: Manual dosing
+    steps:
+      - with the portafilter in the cradle, push and hold the portafilter
+      - release the portafilter when enough coffee has been dosed
+  - id: tamp
+    kind: prepare
+    page: 13
+    title: Tamping the ground coffee
+    steps:
+      - withdraw the portafilter from the cradle
+      - tap the portafilter several times to collapse and distribute the coffee
+      - tamp firmly with 30 to 40 lbs (15 to 20 kg)
+      - check the tamper's metal cap is level with the top of the basket
+  - id: trim_dose
+    kind: prepare
+    page: 13
+    title: Trimming the dose with the Razor tool
+    steps:
+      - insert the Razor into the basket until its shoulders rest on the rim
+      - rotate the Razor back and forth over a knock box to trim the excess grinds
+      - wipe excess coffee from the rim of the basket
+  - id: purge_group_head
+    kind: prepare
+    page: 13
+    title: Purging the group head
+    steps:
+      - press the 1 CUP button to run a short flow of water through the group head before inserting the portafilter
+  - id: insert_portafilter
+    kind: prepare
+    page: 14
+    title: Inserting the portafilter
+    steps:
+      - place the portafilter under the group head with the handle at INSERT
+      - rotate the handle towards the centre until resistance is felt (LOCK TIGHT)
+  - id: preset_shot_1cup
+    kind: drink
+    page: 14
+    title: Single shot at the preset volume
+    steps:
+      - place a pre-warmed cup under the portafilter
+      - press the 1 CUP button once (about 30 mL, pre-infusion first)
+      - wait until the machine stops by itself (press 1 CUP again to stop early)
+    indicators: [pressure gauge needle, flow starts after 8 to 12 s]
+  - id: preset_shot_2cup
+    kind: drink
+    page: 14
+    title: Double shot at the preset volume
+    steps:
+      - place a pre-warmed cup under the portafilter
+      - press the 2 CUP button once (about 60 mL)
+      - wait until the machine stops by itself
+    indicators: [pressure gauge needle]
+  - id: reprogram_shot_volume
+    kind: setting
+    page: 14
+    title: Re-programming the 1 CUP or 2 CUP shot volume
+    steps:
+      - press the PROGRAM button once (one beep, PROGRAM light flashes)
+      - press the 1 CUP (or 2 CUP) button to start the extraction
+      - press the same button again at the desired volume (two beeps)
+    indicators: [beep once, PROGRAM light flashes, beep twice]
+  - id: reset_default_volumes
+    kind: setting
+    page: 15
+    title: Resetting the default volumes and temperature
+    steps:
+      - press and hold the PROGRAM button until the machine beeps three times
+    indicators: [three beeps]
+  - id: manual_shot_volume
+    kind: drink
+    page: 15
+    title: Manual shot with controlled pre-infusion
+    steps:
+      - press and hold the 1 CUP or 2 CUP button (pre-infusion while held)
+      - release the button (full pressure)
+      - press the button again at the desired volume
+  - id: read_pressure_gauge
+    kind: setting
+    page: 15
+    title: Reading the espresso pressure gauge
+    steps:
+      - watch the needle during extraction (pre-infusion zone, ideal zone, under, over)
+    indicators: [pressure gauge]
+  - id: steam_milk
+    kind: prepare
+    page: 16
+    title: Using the dial for steam
+    steps:
+      - position the steam wand tip over the drip tray
+      - turn the STEAM/HOT WATER dial to STEAM
+      - wait until the STEAM/HOT WATER light stops flashing
+      - turn the dial back to STANDBY (pause)
+      - within 8 seconds insert the wand tip 1 to 2 cm below the milk surface, right side of the jug
+      - turn the dial back to STEAM
+      - when the milk reaches 60 to 65 °C and the jug is hot to touch, turn the dial to STANDBY before removing the jug
+    indicators: [STEAM/HOT WATER light flashes while heating, auto-off after 5 minutes of steaming]
+  - id: hot_water
+    kind: prepare
+    page: 16
+    title: Using the dial for hot water
+    steps:
+      - turn the STEAM/HOT WATER dial to HOT WATER
+      - wait until the light stops flashing; water pours from the hot water outlet
+      - turn the dial back to STANDBY to stop
+    indicators: [STEAM/HOT WATER light]
+  - id: empty_me_tray
+    kind: care
+    page: 17
+    title: Emptying the drip tray when the indicator shows
+    steps:
+      - empty the drip tray whenever the Empty Me! indicator shows
+      - push the drip tray firmly back in place
+    indicators: [Empty Me! float]
+  - id: wake_from_sleep
+    kind: setting
+    page: 17
+    title: Waking the machine from sleep or auto-off
+    steps:
+      - press any button except POWER
+      - wait until the POWER light stops flashing
+    indicators: [POWER light flashes slowly in sleep, flashes while re-heating]
+  - id: advanced_temperature_mode
+    kind: setting
+    page: 17
+    title: Adjusting the water temperature
+    steps:
+      - press POWER to switch the machine off
+      - press and hold PROGRAM, then press POWER (one beep)
+      - within 5 seconds press PROGRAM (default), 1 CUP (+2 °F), 2 CUP (+4 °F), FILTER SIZE (-2 °F) or POWER (-4 °F)
+      - two beeps confirm the change
+    indicators: [the lit button shows the current temperature, beeps]
+  - id: preheat_cup
+    kind: prepare
+    page: 18
+    title: Pre-heating the cup
+    steps:
+      - rinse the cup with hot water from the hot water outlet
+      - place the cup on the cup warming tray
+  - id: preheat_portafilter
+    kind: prepare
+    page: 18
+    title: Pre-heating the portafilter and basket
+    steps:
+      - run hot water from the hot water outlet over the portafilter and basket
+      - wipe the portafilter and basket dry before dosing
+  - id: select_basket
+    kind: setting
+    page: 18
+    title: Selecting a filter basket
+    steps:
+      - fit the single wall basket for fresh beans or the dual wall basket for pre-ground coffee (1 CUP or 2 CUP)
+      - for pre-ground coffee measure 2 level scoops (1 CUP) or 3 level scoops (2 CUP) with the coffee scoop
+  - id: texture_milk
+    kind: prepare
+    page: 20
+    title: Texturing milk
+    steps:
+      - fill the jug with cold milk to just below the V of the spout
+      - position the wand tip over the drip tray and turn the dial to STEAM
+      - wait until the STEAM/HOT WATER light stops flashing
+      - pause the steam (dial to STANDBY), insert the tip 1 to 2 cm below the surface within 8 seconds, turn the dial to STEAM
+      - keep the tip just under the surface until the milk spins (vortex)
+      - slowly lower the jug so the tip stretches the milk with air
+      - lift the jug to lower the tip, keep the vortex, until the jug is hot to touch (60 to 65 °C)
+      - turn the steam off before taking the tip out of the milk
+      - set the jug aside and wipe the steam wand with a damp cloth
+      - point the wand over the drip tray and briefly turn steam on to clear the wand
+      - tap the jug on the bench to collapse bubbles
+      - swirl the jug to polish the texture
+      - pour the milk directly into the espresso
+    indicators: [STEAM/HOT WATER light]
+  - id: dial_in
+    kind: setting
+    page: 21
+    title: Extraction guide (dialling in)
+    steps:
+      - under extraction (flow in under 7 s, up to 20 s shot) → grind finer, increase the grind amount, tamp to the line, trim with the Razor
+      - over extraction (drips after 12 s, over 35 s shot) → grind coarser, decrease the grind amount, tamp to the line, trim
+      - adjust one factor at a time and re-test
+    indicators: [pressure gauge, shot time 25 to 30 s]
+  - id: after_extraction
+    kind: care
+    page: 21
+    title: After extraction
+    steps:
+      - knock the used puck out of the basket
+      - lock the empty portafilter in and run hot water through to rinse the basket
+  - id: adjust_conical_burrs
+    kind: setting
+    page: 22
+    title: Adjusting the upper conical burr (extending the grind range)
+    steps:
+      - unlock the hopper
+      - hold the hopper over a container and turn the dial to release the beans into the container
+      - run the grinder until empty
+      - remove the hopper
+      - remove the upper burr by its wire handle
+      - move the adjustable top burr one number coarser or finer and align it with the handle opening
+      - push the upper burr firmly into position and lock it
+      - align and lock the hopper
+      - check the extraction
+  # ---- Care and cleaning ----
+  - id: cleaning_cycle
+    kind: care
+    page: 23
+    title: Cleaning cycle (back-flush with a tablet)
+    steps:
+      - insert the 1 CUP basket into the portafilter, then the cleaning disc, then one cleaning tablet
+      - lock the portafilter into the group head
+      - place a large container under the spouts
+      - check the water tank is full and the drip tray empty
+      - press POWER to switch the machine off
+      - press 1 CUP and 2 CUP together, then also POWER, and hold all three for about 10 seconds
+      - wait about 5 minutes for the cycle (water flows intermittently; two beeps at the end)
+      - remove the portafilter and check the tablet has dissolved (repeat if not)
+    indicators: [CLEAN / DESCALE light flashing means a cycle is due, two beeps]
+  - id: descale
+    kind: care
+    page: 24
+    title: Descaling
+    steps:
+      - check the CLEAN / DESCALE light is on solid
+      - remove the water filter from the tank
+      - dissolve one descaling sachet in 1 L of water and fill the tank
+      - press and hold 2 CUP, then press and hold POWER, to enter descale mode (POWER flashes while heating)
+      - wait until POWER, 1 CUP, CLEAN / DESCALE and STEAM lights are all on solid
+      - press 1 CUP to descale the coffee component (about 25 s; 1 CUP flashes then stays on)
+      - turn the steam dial right to STEAM to descale the steam component (about 13 s)
+      - turn the steam dial left to HOT WATER to descale the hot water component (about 8 s)
+      - repeat the three steps until the tank is empty
+      - remove the tank, rinse it, refill with 2 L of fresh water, repeat the three steps to rinse
+      - press POWER to quit descaling
+    indicators: [CLEAN / DESCALE light solid, POWER flashing, four lights solid, 1 CUP flashing]
+  - id: clean_conical_burrs
+    kind: care
+    page: 25
+    title: Cleaning the conical burr grinder
+    steps:
+      - unlock the hopper and empty it
+      - replace and lock the hopper, run the grinder empty
+      - unlock and remove the hopper
+      - unlock and remove the top burr
+      - clean the top burr with the brush
+      - clean the lower burr with the brush
+      - clean the chute with the brush
+      - refit the top burr and the hopper
+  - id: advanced_grinder_cleaning
+    kind: repair
+    page: 25
+    title: Advanced cleaning of the conical burr grinder (blockage)
+    steps:
+      - set GRIND SIZE to 1, loosen the nut clockwise with a 10 mm socket
+      - set GRIND SIZE to 16, unlock and remove the top burr
+      - remove the nut, spring washer and flat washer, lift out the lower burr
+      - remove the grind fan and washers with long-nose pliers
+      - unblock the grinds chute with the brush or a pipe cleaner
+      - reinsert the washers and grind fan, the lower burr (align the drive pin), the flat and spring washers
+      - tighten the nut counter-clockwise
+      - insert and lock the top burr, set GRIND SIZE to 5, replace and lock the hopper
+  - id: clean_steam_wand
+    kind: care
+    page: 26
+    title: Cleaning the steam wand
+    steps:
+      - wipe the steam wand with a damp cloth after texturing
+      - point the tip over the drip tray and briefly turn the dial to STEAM
+      - if a hole is blocked, with the dial at STANDBY switch the machine off, let it cool and clear the hole with the pin of the cleaning tool
+      - if still blocked, remove the tip with the spanner of the cleaning tool, soak it in hot water, clear the holes, refit
+  - id: clean_baskets_portafilter
+    kind: care
+    page: 26
+    title: Cleaning the filter baskets and portafilter
+    steps:
+      - rinse the baskets and portafilter under hot water right after use
+      - clear blocked holes with the pin of the cleaning tool
+      - if still blocked, soak them 20 minutes in a cleaning tablet dissolved in hot water, rinse
+  - id: clean_shower_screen
+    kind: care
+    page: 26
+    title: Cleaning the shower screen
+    steps:
+      - wipe the group head interior and shower screen with a damp cloth
+      - lock an empty basket and portafilter into the group head
+      - press and hold 1 CUP to run a short flow of water
+  - id: clean_drip_tray
+    kind: care
+    page: 26
+    title: Cleaning the drip tray and storage tray
+    steps:
+      - remove the drip tray when the Empty Me! indicator shows
+      - remove the grid, lift the coffee grind separator and dispose of the grounds
+      - pull the Empty Me! indicator up and out
+      - wash all parts in warm soapy water, rinse, dry
+      - remove the storage tray behind the drip tray and wipe it with a damp cloth
+    indicators: [Empty Me! float]
+  - id: clean_housing
+    kind: care
+    page: 26
+    title: Cleaning the outer housing and cup warming tray
+    steps:
+      - wipe with a soft damp cloth
+      - polish with a soft dry cloth
+  - id: store_machine
+    kind: care
+    page: 26
+    title: Storing the machine
+    steps:
+      - turn the STEAM/HOT WATER dial to STANDBY
+      - press POWER to switch the machine off and unplug it
+      - remove the unused beans from the hopper
+      - clean the grinder
+      - empty the water tank and the drip tray
+      - put the accessories into the storage tray
+  - id: replace_shower_screen_seal
+    kind: repair
+    page: 27
+    title: Replacing the silicone seal of the shower screen (Allen key)
+    steps:
+      - switch the machine off and unplug it
+      - remove the water tank and the drip tray
+      - clean the centre of the screw with a skewer
+      - loosen the screw counter-clockwise with the Allen key
+      - remove the screw and the shower screen, wash the screen
+      - pull out the silicone seal and insert the new one flat side first
+      - refit the shower screen and the screw, tighten with the Allen key
+      - refit the drip tray and the water tank
+  # ---- Coffees to try (page 34) ----
+  - id: coffee_espresso
+    kind: drink
+    page: 34
+    title: Espresso (short black)
+    steps: [a single shot in a small cup or glass]
+  - id: coffee_ristretto
+    kind: drink
+    page: 34
+    title: Ristretto
+    steps: [a very short shot of about 15 mL]
+  - id: coffee_cappuccino
+    kind: drink
+    page: 34
+    title: Cappuccino
+    steps: [a single shot, textured milk, drinking chocolate on top]
+  - id: coffee_latte
+    kind: drink
+    page: 34
+    title: Latte
+    steps: [a single shot, textured milk, about 10 mm of foam]
+  - id: coffee_macchiato
+    kind: drink
+    page: 34
+    title: Macchiato
+    steps: [a short shot with a dash of milk or a dollop of textured milk]
+  - id: coffee_americano
+    kind: drink
+    page: 34
+    title: Americano (long black)
+    steps: [a single or double shot with hot water]
