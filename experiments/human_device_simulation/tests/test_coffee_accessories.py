@@ -105,3 +105,16 @@ def test_the_hopper_lid_goes_back_with_the_low_lift():
     _ok(s.step("move the hopper lid back where it was"))
     lifts = [st["lift_m"] for st in s.ex.steps if st.get("prop") == "hopper_lid" and st["action"] == "pick_place"]
     assert lifts == [0.06, 0.06], lifts
+
+
+@needs_scenes
+def test_a_place_on_a_moved_prop_follows_it():
+    """soak the basket in the glass once the glass stands under the group head: the place is where the glass is now, so the hand that
+    reaches the basket beside the machine (the right) is chosen, not the one nearest the glass's empty home spot (bake 552471: the left
+    arm, 21 cm short of the basket)."""
+    s = Session("coffee_machine", initial_state={"ledger": {"glass": {"contents": {"water": 150}}}})
+    _ok(s.step("move the 2 cup basket beside the machine"))
+    _ok(s.step("move the glass under the group head"))
+    _ok(s.step("soak the 2 cup basket in the glass for 20 minutes"))
+    step = [st for st in s.ex.steps if st["id"] in set(s.results[-1].steps) and st["action"] == "pick_place"][0]
+    assert step["hand"] == "right", step

@@ -53,3 +53,4 @@ def test_the_date_ring_twist_compiles():
     _ok(s.step("set the date dial 2 months ahead"))
     step = [st for st in s.ex.steps if st["id"] in set(s.results[-1].steps) and st["action"] == "handle_prop"][0]
     s.ex._reach_error(step)                                                 # compiles the step alone: raises if the motion is unknown
+    assert step["hand"] == "left" and step["params"]["angle_rad"] == 1.04     # the left hand turns the ring (the right one's wrist fell 5 cm short)

@@ -19,6 +19,8 @@ videos:
         cup:
           contents:
             water: 100
+      at:
+        filter_cartridge: sink_in
     insert:
       1:
       - slide out the drip tray
@@ -123,7 +125,9 @@ videos:
       1:
       - move the 2 cup basket beside the machine
       2:
-      - move the glass on the scale
+      - move the glass under the group head
+      5:
+      - move the glass beside the machine
   WJbJuVeH740:
     slug: steam_wand_purge
     goal: Purge the steam wand after texturing milk
@@ -161,8 +165,9 @@ videos:
       - move the glass cup under the group head
       43:
       - swing in the steam wand
-      48:
-      - move the glass beside the machine
+      47:
+      - move the glass cup back where it was
+      - move the glass under the group head
     skip_steps:
     - 12
   e5cy30xiktM:

@@ -895,6 +895,9 @@ class _Compiler:
         # transport: lift, (go to the device front if the place point is inside the device), enter, lower
         place_anchor = self.anchor(s["place"])
         place = np.asarray(place_anchor["position"], float)
+        if s.get("on_object"):                                                   # a place on a prop follows the prop where it stands at the grasp (the
+            c = s["on_object"]                                                   # glass carried to the drip tray takes its soaking place with it)
+            place = place + (self.props[c][i_g][:3] - np.asarray(self.scene["props_world"][c]["world_pos"], float))
         lift = float(s.get("lift_m", 0.08))
         pose_g = self.props[prop_id][i_g]
         off = self.attached[prop_id]

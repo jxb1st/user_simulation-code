@@ -21,6 +21,8 @@ start_state:
     cup:
       contents:
         water: 100
+  at:
+    filter_cartridge: sink_in
 actions:
 - action: wash the portafilter in the sink
   step: 1
@@ -34,7 +36,7 @@ actions:
 - action: soak the new filter cartridge in the cup for 5 minutes
   step: 5
 - action: slide out the water tank
-- action: move the new filter cartridge into the filter holder
+- action: move the new filter cartridge into the water filter holder
   step: 7
 - action: set the date dial 2 months ahead
   step: 8

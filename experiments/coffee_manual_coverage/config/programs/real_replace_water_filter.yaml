@@ -24,7 +24,7 @@ actions:
   step: 5
 - action: wait 5 minutes
   step: 5
-- action: move the new filter cartridge into the filter holder
+- action: move the new filter cartridge into the water filter holder
   step: 6
 - action: set the date dial 2 months ahead
   step: 7

@@ -97,11 +97,12 @@ actions:
   step: 45
 - action: pour the espresso from the glass cup into the glass
   step: 47
+- action: move the glass cup back where it was
+- action: move the glass under the group head
 - action: swirl the jug
   step: 48
 - action: tap the jug on the counter
   step: 48
-- action: move the glass beside the machine
 - action: pour 120 mL of milk from the jug into the glass slowly
   step: 49
 - action: tap the glass on the counter

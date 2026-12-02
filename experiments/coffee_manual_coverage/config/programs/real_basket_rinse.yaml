@@ -27,13 +27,14 @@ actions:
 - action: move the 2 cup basket beside the machine
 - action: scrub the 2 cup basket with the brush
   step: 2
-- action: move the glass on the scale
+- action: move the glass under the group head
 - action: pour 1 tablet from the tablet tub into the glass
   step: 3
 - action: soak the 2 cup basket in the glass for 20 minutes
   step: 4
 - action: wait 20 minutes
   step: 4
+- action: move the glass beside the machine
 - action: move the portafilter under the hot water outlet
   step: 6
 - action: turn the steam dial to hot water

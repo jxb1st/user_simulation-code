@@ -64,8 +64,8 @@ def sim_timing(slug, actions):
         raise ValueError(f"{slug}: the baked run's sentences differ from the re-enactment record (re-run coverage.reenact run, or re-bake)")
     spans = {}
     for a, b in zip(ran, actions):
-        if b["step"] is None or a["status"] not in ("succeeded", "planned"):
-            continue
+        if b["step"] is None or a["status"] not in ("succeeded", "planned") or "t_start" not in a:   # no span: bridging, or a no-op
+            continue                                                                                   # ("already in its place")
         t0, t1 = spans.get(b["step"], (a["t_start"], a["t_end"]))
         spans[b["step"]] = (min(t0, a["t_start"]), max(t1, a["t_end"]))
     total = json.loads((sem.parent / "manifest.json").read_text())["timing"]["total_s"] if (sem.parent / "manifest.json").exists() else None

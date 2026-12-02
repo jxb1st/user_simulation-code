@@ -687,8 +687,8 @@ class CoffeeExpander(Expander):
         if not 1 <= n <= 12:
             raise ValueError(f"the date ring is set 1 to 12 months ahead, not {n}")
         holder = self.g.by_id["filter_holder"]
-        hand = self._hand_for(self.state.pos(holder), req.hand)
-        self._handle_prop(holder, "twist", {"angle_rad": round(0.52 * n, 3)}, 0.8, res, hand)
+        hand = self._hand_for(self.state.pos(holder), req.hand or "left")    # the left hand unless told otherwise: the right one's wrist ended
+        self._handle_prop(holder, "twist", {"angle_rad": round(0.52 * n, 3)}, 0.8, res, hand)   # 5 cm past the arm turning the ring in the slid-out tank (bake 552471)
         self.logic.on_date_dial(n)
         res.normalized.update({"months": n})
         res.feedback = f"set filter_holder's date ring {n} months ahead"

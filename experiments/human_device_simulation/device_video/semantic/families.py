@@ -632,6 +632,11 @@ class Expander:
         home = self.g.by_id[obj.id].extra["home"]
         if not place_anchor.startswith("prop_home.") and float(np.linalg.norm(np.asarray(place_pos, float) - home)) < 0.005:
             place_anchor, place_pos, on_prop = f"prop_home.{obj.id}", home, None   # its own seat named as a place (the hopper onto the hopper seat) = back home
+        if on_prop:                                                          # a place on a prop (glass_in, basket_seat) follows that prop where it stands
+            carrier = self.g.by_id[on_prop]                                  # now (the glass carried to the drip tray takes its soaking place with it;
+            shift = np.asarray(self.state.pos(carrier), float) - np.asarray(carrier.extra["home"], float)   # motion.act_pick_place shifts the same way)
+            if float(np.linalg.norm(shift)) > 0.005:
+                place_pos = np.asarray(place_pos, float) + shift
         riders = self._riders(obj)
         substrate = self._riders(self.g.by_id[on_prop]) if on_prop else []     # what rests on the prop the place sits on (the basket seated in the
         radius = lambda e: float(min(e.extra["size"][0], e.extra["size"][1])) / 2          # portafilter) is part of that place, not an occupant
@@ -673,6 +678,8 @@ class Expander:
                 "duration_s": round(min(7.0, max(4.0, 3.5 + 3.0 * d)), 2), "mechanism": "assisted_grasp"}
         if riders:
             step["carries"] = riders                                          # props resting on it ride along (motion: rigid with the carrier)
+        if on_prop:
+            step["on_object"] = on_prop                                       # the place follows this prop (motion: its pose at the grasp)
         if twist_rad is not None:
             step["twist_rad"] = float(twist_rad)
         elif place_anchor in motion_mod.LOCK_TWIST_RAD:
