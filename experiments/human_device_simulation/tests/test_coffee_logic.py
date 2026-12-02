@@ -36,7 +36,7 @@ def test_grind_needs_lid_closed_and_beans():
     assert s.logic.ledger.amount("portafilter", "grounds") == pytest.approx(6.0) and "ground 6 g" in fb["message"]
     assert s.logic.ledger.amount("hopper", "beans") == pytest.approx(54.0)
     s2 = Session("coffee_machine")
-    s2.logic.ledger.apply({"hopper": {"contents": {"beans": 0}}})
+    s2.logic.ledger.apply({"hopper": {"contents": {"beans": 0}}}); s2.logic.burr_well_g = 0.0   # the throat empty too (batch 6: else the grinder runs its 4 g out)
     _ok(s2.step("move the portafilter into the grinder cradle"))
     fb = s2.step("grind")
     assert fb["status"] == "rejected" and "beans" in fb["message"] and s2.logic.ledger.amount("portafilter") == 0
@@ -223,7 +223,7 @@ def test_grinding_needs_the_lid_closed_beans_and_a_basket():
     assert fb["status"] == "rejected" and "put the hopper lid back on the hopper first" in fb["message"]
     s1 = Session("coffee_machine"); fb = s1.step("move the cup into the grinder cradle")
     assert fb["status"] == "rejected" and "portafilter" in fb["message"] and "dosing cup" in fb["message"]
-    s2 = Session("coffee_machine", initial_state={"hopper": {"contents": {"beans": 0.0}}})
+    s2 = Session("coffee_machine", initial_state={"hopper": {"contents": {"beans": 0.0}}, "device": {"burr_well_g": 0.0}})   # the throat empty too (batch 6)
     _ok(s2.step("move the portafilter into the grinder cradle"))
     fb = s2.step("grind")
     assert fb["status"] == "rejected" and "beans" in fb["message"]
