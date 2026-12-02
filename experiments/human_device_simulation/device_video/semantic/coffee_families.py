@@ -617,13 +617,12 @@ class CoffeeExpander(Expander):
             self._use_tool("grinder_brush", anchor, "stroke", {**place, **self.WASH_STROKE}, strokes * 0.5, res, hand=req.hand, state_fx=fx or None)
             res.feedback = f"scrubbed {pid} with grinder_brush ({strokes} strokes) where it stands and put the brush back"
             return
-        if self.state.obj_at[e.id] != f"prop_home.{e.id}":
-            raise _Reject("precondition_failed", f"put {e.id} back in its place first")
+        prev = self.state.obj_at[e.id]                                     # from wherever it stands (a pried-out basket beside the machine), and back there
         self._move_to(e, "wash_spot", res)
         fx = self.logic.on_wash(e.id)
         height = float(e.extra["size"][2])
         self._use_tool("grinder_brush", "wash_spot", "stroke", {"above_m": round(height, 4), **self.WASH_STROKE}, strokes * 0.5, res, state_fx=fx or None)
-        self._move_to(e, f"prop_home.{e.id}", res)
+        self._move_to(e, prev, res)
         res.normalized.update({"strokes": strokes})
         res.feedback = f"washed {e.id}: scrubbed it with grinder_brush in front of the machine ({strokes} strokes) and put it back"
 

@@ -12,6 +12,8 @@ PAGE_DIR = EXP / "page"
 OUT = ROOT / "page" / "coffee_manual_coverage"
 TEMPLATE = ROOT / "page" / "interactive_model_panel" / "experiment-template"
 STEPS = ROOT / "outputs" / "coffee_manual_coverage" / "steps"
+REENACT = ROOT / "outputs" / "coffee_manual_coverage" / "reenact"
+REENACT_CFG = EXP / "config" / "reenact.yaml"
 MARK = {"covered": "✓", "mechanism": "≈", "gap": "✗", "out": "–"}
 GROUP_WORDS = {"setup": "Setting up", "settings": "Settings", "espresso": "Espresso", "milk": "Milk", "drinks": "Drinks", "cleaning": "Care and cleaning"}
 KIND_WORDS = {"prepare": "preparation", "setting": "setting", "drink": "drink", "care": "care", "repair": "repair"}
@@ -31,10 +33,19 @@ def load():
     videos = yaml.safe_load((EXP / "config" / "videos.yaml").read_text())["videos"]
     manual = yaml.safe_load((EXP / "config" / "manual_tasks.yaml").read_text())
     mapping = yaml.safe_load((EXP / "coverage" / "mapping.yaml").read_text())
+    slugs = {vid: c["slug"] for vid, c in yaml.safe_load(REENACT_CFG.read_text())["videos"].items()} if REENACT_CFG.exists() else {}
     for v in videos:
         v["steps"] = json.loads((STEPS / f"{v['id']}.json").read_text())["steps"]
         v["map"] = {n: (st, tx) for n, st, tx in mapping["videos"][v["id"]]}
         v["counts"] = collections.Counter(st for st, _ in v["map"].values())
+        v["run"] = None
+        rj = REENACT / f"real_{slugs.get(v['id'], '')}.json"
+        if rj.exists():                                                       # step 3: the program that re-enacts the video, run on the CPU
+            run = json.loads(rj.read_text())
+            by_step = collections.defaultdict(list)
+            for a in run["actions"]:
+                by_step[a["step"]].append(a)
+            v["run"] = {"ok": run["ok"], "rejected": run["rejected"], "n": len(run["actions"]), "by_step": by_step, "program": run["program"]}
     return ct, videos, manual, mapping
 
 
@@ -95,8 +106,29 @@ def coverage_section(ct, videos, manual, mapping):
     {gap_table}
     <h3>The manual's tasks</h3>
     {manual_table}
+    <h3>The videos re-enacted on the CPU</h3>
+    {reenact_table(videos)}
   </section>"""
     return sec, stats
+
+
+def reenact_table(videos):
+    """Step 3: each video's program (the mapping's sentences plus the bridging ones) run through the simulator's session, sentence by
+    sentence; accepted = the simulator did it, rejected = it refused. The lines under each step say what ran."""
+    rows, n_all = [], [0, 0, 0, 0]
+    for v in videos:
+        r = v.get("run")
+        if not r:
+            rows.append(f"<tr><td>{esc(v['title'])}</td><td colspan=\"4\">not re-enacted yet</td></tr>"); continue
+        steps = {k for k in r["by_step"] if k is not None}
+        done = {k for k in steps if all(a["status"] == "ok" for a in r["by_step"][k])}
+        n_all[0] += r["n"]; n_all[1] += r["ok"]; n_all[2] += len(steps); n_all[3] += len(done)
+        rows.append(f"<tr><td>{esc(v['title'])}</td><td class=\"num\">{r['n']}</td><td class=\"num\">{r['ok']}</td><td class=\"num\">{len(steps)}</td><td class=\"num\">{len(done)}</td></tr>")
+    rows.append(f"<tr><th>all videos</th><th class=\"num\">{n_all[0]}</th><th class=\"num\">{n_all[1]}</th><th class=\"num\">{n_all[2]}</th><th class=\"num\">{n_all[3]}</th></tr>")
+    return ('<p class="legend">Each video written as a program of our sentences (the step lists\' sentences plus the bridging ones a video leaves implicit, such as taking the hopper lid off before pouring beans) '
+            'and run through the simulator on the CPU, sentence by sentence: accepted means the simulator did it and its state changed as the sentence says; the lines marked "ran" under each step show it.</p>'
+            '<table class="results"><thead><tr><th>video</th><th>sentences</th><th>accepted</th><th>real steps with a sentence</th><th>steps executed</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
 
 
 def manual_section(ct, manual, mapping):
@@ -129,9 +161,18 @@ def video_block(v):
         extra = " · ".join(x for x in [s.get("quantity"), s.get("state_change")] if x)
         ind = f" (watch: {s['indicator']})" if s.get("indicator") else ""
         ours = f"<span class=\"ours\">{esc(tx if st in ('covered', 'mechanism') else 'gap: ' + tx if st == 'gap' else 'not simulated')}</span>"
+        if v.get("run") and v["run"]["by_step"].get(i):
+            ran = v["run"]["by_step"][i]
+            marks = " · ".join(f"{esc(a['action'])} {'✓' if a['status'] == 'ok' else '✗ ' + esc(a['message'][:80])}" for a in ran)
+            ours += f"<span class=\"ours ran\">ran: {marks}</span>"
         items.append(f"<li><span class=\"mark {st}\">{MARK[st]}</span><span class=\"t\"><a href=\"{link}\">{esc(t)}</a></span>"
                      f"<span>{esc(s['action'])} — {esc(s['object'])}{(' · ' + esc(extra)) if extra else ''}{esc(ind)}{ours}</span></li>")
     dur = f" · {v['duration']}" if v.get("duration") else ""
+    ran = ""
+    if v.get("run"):
+        r = v["run"]; bridging = len(r["by_step"].get(None, []))
+        ran = (f' · re-enacted on the CPU: <b>{r["ok"]}/{r["n"]}</b> sentences accepted' + (f" ({bridging} bridging sentences the video leaves implicit)" if bridging else "")
+               + (f', {r["rejected"]} rejected' if r["rejected"] else ""))
     return f"""    <article class="vid" id="v-{v['id']}">
       <figure class="embed">
         <iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{esc(v['title'])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -139,7 +180,7 @@ def video_block(v):
       </figure>
       <div>
         <h3>{esc(v['title'])}</h3>
-        <p class="meta">{len(v['steps'])} steps · <span class="mark covered">✓</span> {c['covered']} · <span class="mark mechanism">≈</span> {c['mechanism']} · <span class="mark gap">✗</span> {c['gap']} · <span class="mark out">–</span> {c['out']} · coverage {(c['covered'] + c['mechanism']) / denom:.0%}</p>
+        <p class="meta">{len(v['steps'])} steps · <span class="mark covered">✓</span> {c['covered']} · <span class="mark mechanism">≈</span> {c['mechanism']} · <span class="mark gap">✗</span> {c['gap']} · <span class="mark out">–</span> {c['out']} · coverage {(c['covered'] + c['mechanism']) / denom:.0%}{ran}</p>
         <ol class="steps">{''.join(items)}</ol>
       </div>
     </article>"""

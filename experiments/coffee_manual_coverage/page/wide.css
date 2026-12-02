@@ -108,3 +108,4 @@ table.results.manual ol { margin: 0 0 0 1.2rem; padding: 0; }
 table.results.manual td.ind { color: var(--ink-3, #8b867e); font-size: 0.82rem; }
 table.results td.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 52rem) { .vid { grid-template-columns: 1fr; row-gap: 0.8rem; } .vid .embed { position: static; } }
+.vid ol.steps li .ours.ran { color: #2f6b3a; }

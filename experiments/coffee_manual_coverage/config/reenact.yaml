@@ -1,0 +1,256 @@
+# Step 3: each real video re-enacted as a program of our sentences. The sentences come from coverage/mapping.yaml (the `covered` and
+# `mechanism` entries, in the video's order); this file adds what a video leaves implicit: the starting state of the station, sentences
+# before the first step (prepend), sentences inserted after a given real step (insert), and real steps not executed (skip_steps).
+# Programs are written to experiments/human_device_simulation/config/programs/real_<slug>.yaml by `python -m coverage.reenact build`.
+videos:
+  YKu5bbZ3idA:
+    slug: setup
+    goal: 'Set up the machine: wash the parts, install the water filter, fill the tank, load the beans, switch on'
+    start_state:
+      device:
+        power: false
+      ledger:
+        water_tank:
+          contents:
+            water: 0
+        hopper:
+          contents:
+            beans: 0
+        cup:
+          contents:
+            water: 100
+    insert:
+      1:
+      - slide out the drip tray
+      6:
+      - slide out the water tank
+      12:
+      - move the hopper lid on the top deck
+      13:
+      - move the hopper lid back where it was
+  QEmMgeKzf7E:
+    slug: shot_volume_temperature
+    goal: Re-program the 2 CUP shot volume and set the water temperature
+    start_state:
+      ledger:
+        portafilter:
+          contents:
+            grounds: 22
+      device:
+        distributed: true
+  OtdlZbc9XK0:
+    slug: texture_milk
+    goal: Texture milk for a latte
+    prepend:
+    - lock the portafilter into the group head
+    insert:
+      11:
+      - swing in the steam wand
+  iJLgi3sPf4Q:
+    slug: cleaning_cycle
+    goal: Run the cleaning cycle with the cleaning disc and a tablet
+    start_state:
+      ledger:
+        drip_tray:
+          contents:
+            water: 200
+        water_tank:
+          contents:
+            water: 600
+    insert:
+      5:
+      - slide out the drip tray
+      6:
+      - slide in the drip tray
+  Mr3ilRsgzmc:
+    slug: descale
+    goal: Descale the machine
+    start_state:
+      ledger:
+        drip_tray:
+          contents:
+            water: 150
+    prepend:
+    - slide out the drip tray
+    insert:
+      1:
+      - slide in the drip tray
+      - slide out the water tank
+  0svVY08RXic:
+    slug: clean_burrs
+    goal: Clean the conical burrs of the grinder
+    prepend:
+    - move the hopper lid on the top deck
+    insert:
+      8:
+      - move the hopper lid on the top deck
+  qjL68htCKL8:
+    slug: replace_water_filter
+    goal: Replace the charcoal water filter
+    start_state:
+      ledger:
+        cup:
+          contents:
+            water: 100
+  nGx0JlE7kBE:
+    slug: clean_drip_tray
+    goal: Empty and clean the drip tray
+    start_state:
+      ledger:
+        drip_tray:
+          contents:
+            water: 300
+  8ny2SiWMMaU:
+    slug: group_head_purge
+    goal: Purge the group head
+  Je123u3O7l4:
+    slug: basket_rinse
+    goal: Rinse and soak the filter basket and the portafilter
+    start_state:
+      ledger:
+        portafilter:
+          contents:
+            grounds: 18
+          flags:
+            puck: true
+        glass:
+          contents:
+            water: 150
+      device:
+        clean:
+          portafilter: false
+    insert:
+      1:
+      - move the 2 cup basket beside the machine
+  WJbJuVeH740:
+    slug: steam_wand_purge
+    goal: Purge the steam wand after texturing milk
+    start_state:
+      device:
+        wand_dirty: true
+      at:
+        jug: jug_place
+      ledger:
+        jug:
+          contents:
+            milk: 120
+  51hiAqAS-e4:
+    slug: clear_water_backflush
+    goal: Backflush the group head with clear water
+    start_state:
+      ledger:
+        drip_tray:
+          contents:
+            water: 100
+    prepend:
+    - slide out the drip tray
+  D5pitU9UzAI:
+    slug: shower_screen
+    goal: Flush the shower screen
+  MFVhgKv3MNw:
+    slug: dial_in
+    goal: Dial in a double espresso and texture milk for a latte
+    insert:
+      1:
+      - move the hopper lid on the top deck
+      2:
+      - move the hopper lid back where it was
+      29:
+      - move the glass cup under the group head
+      43:
+      - swing in the steam wand
+    skip_steps:
+    - 12
+  e5cy30xiktM:
+    slug: americano
+    goal: Make an Americano
+    start_state:
+      ledger:
+        portafilter:
+          contents:
+            grounds: 18
+          flags:
+            tamped: true
+      device:
+        tamped_kpa: 15
+        distributed: true
+  4GvVbScOjyc:
+    slug: iced_latte
+    goal: Make an iced latte
+    insert:
+      3:
+      - move the hopper lid on the top deck
+      4:
+      - move the hopper lid back where it was
+      5:
+      - move the portafilter back where it was
+  H9EQp-53oXw:
+    slug: unblock_steam_wand
+    goal: Clean and unblock the steam wand
+    start_state:
+      device:
+        wand_dirty: true
+        wand_blocked: true
+  66lF805c7Ys:
+    slug: latte
+    goal: Make a latte
+    insert:
+      6:
+      - move the hopper lid on the top deck
+      7:
+      - move the hopper lid back where it was
+      8:
+      - wait until the grinder stops
+      - move the portafilter back where it was
+      14:
+      - swing in the steam wand
+      9:
+      - lock the portafilter into the group head
+    skip_steps:
+    - 16
+  wecK7gHeBTE:
+    slug: cappuccino
+    goal: Make a cappuccino
+    prepend:
+    - move the hopper lid on the top deck
+    insert:
+      8:
+      - move the hopper lid back where it was
+      - move the dosing cup back where it was
+      12:
+      - wait until the grinder stops
+      - move the portafilter back where it was
+      16:
+      - move the cup under the group head
+      23:
+      - swing in the steam wand
+  UCnJAfor33Y:
+    slug: hot_water
+    goal: Draw hot water for tea
+  BnIzjrVnlgc:
+    slug: beginners_guide
+    goal: Set up and pull a double espresso, then texture milk
+    start_state:
+      device:
+        power: false
+      ledger:
+        hopper:
+          contents:
+            beans: 0
+        water_tank:
+          contents:
+            water: 300
+    insert:
+      4:
+      - move the hopper lid on the top deck
+      5:
+      - move the hopper lid back where it was
+      14:
+      - wait until the grinder stops
+      - move the portafilter back where it was
+      26:
+      - wait until the shot stops
+      35:
+      - swing in the steam wand
+      1:
+      - wait until the machine is ready

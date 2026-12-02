@@ -1660,6 +1660,19 @@ class CoffeeMachineLogic(DeviceLogic):
     def tick(self, dt):
         self.programming = False                                          # the recording's clock runs in wait_plan's chunks
         self.clock_s += float(dt)
+        self._window(dt)
+
+    def advance(self, dt):
+        """Time a move, press, turn or pour takes (Session.step): the clock, the heating after POWER on, the steam light's flash and the
+        temperature mode's window run on; what flows (shots, steam, the grinder) accrues only in waits, as before."""
+        self.clock_s += float(dt)
+        if self.heating_left_s > 1e-9:
+            self.heating_left_s = max(0.0, self.heating_left_s - float(dt))
+        if self.steam_heat_left_s > 1e-9:
+            self.steam_heat_left_s = max(0.0, self.steam_heat_left_s - float(dt))
+        # the temperature mode's 5 s window closes only in waits: our hands take longer than 5 s to reach the next key (a mechanism difference)
+
+    def _window(self, dt):
         if self.mode == "temperature":                                    # batch 4: the 5 s window of the temperature mode
             self.temp_mode_left_s -= float(dt)
             if self.temp_mode_left_s <= 1e-9:

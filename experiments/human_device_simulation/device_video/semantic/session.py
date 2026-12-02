@@ -164,6 +164,8 @@ class Session:
         else:
             n0 = len(self.grounder.log) if self.grounder is not None else 0
             res = self.ex.run(req)
+            if res.status == "planned" and req.family != "wait" and hasattr(self.logic, "advance"):   # the device's clocks run during a
+                self.logic.advance(max(0.0, float(res.t_end - res.t_start)))                            # move or a press too (waits tick themselves)
             fb = self._feedback(res, before)
             if self.grounder is not None:
                 for rec in self.grounder.log[n0:]:
