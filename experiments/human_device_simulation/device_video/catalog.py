@@ -117,9 +117,13 @@ def view_labels(scene_cfg):
     """Caption words per camera of a scene: the detail camera is the effect close-up when it frames the subject of the step
     (plan 1: `cameras.detail.mode: subject`), the hand close-up otherwise."""
     detail = scene_cfg["cameras"].get("detail")
+    labels = {v: VIEW_LABELS[v] for v in ("external", "ego", "detail")}
     if isinstance(detail, dict) and detail.get("mode") == "subject":
-        return {**VIEW_LABELS, "detail": "effect close-up camera"}
-    return dict(VIEW_LABELS)
+        labels["detail"] = "effect close-up camera"
+    for v in scene_cfg["cameras"]:                                        # a scene's extra fixed cameras (the coffee scene's `front`, 2026-12-02)
+        if v not in labels:
+            labels[v] = VIEW_LABELS.get(v, f"{v} camera")
+    return labels
 
 
 def _scene_cfg(scene):

@@ -90,6 +90,8 @@ def _blender_call(args, log_path):
 def _fixed_camera_args(run_dir, view):
     """`--fixed-camera-json` for a fixed camera the scene yaml names but the bake does not hold (2026-12-02: `front` added after the
     re-enactment bakes); [] when the bake has the camera. Raises for a view that neither has."""
+    if view in VIEWS:                                                       # every bake holds the three standard cameras
+        return []
     info = json.loads((Path(run_dir) / "scene.json").read_text())
     if view in info["cameras"]:
         return []
