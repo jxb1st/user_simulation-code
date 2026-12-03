@@ -17,7 +17,7 @@ REENACT_CFG = EXP / "config" / "reenact.yaml"
 RUNS = ROOT / "outputs" / "human_device_simulation" / "runs"                 # real_<slug>_seed37/semantic.json: t_start / t_end per sentence
 SIM_ASSETS = OUT / "assets" / "reenact"                                     # <slug>.mp4 written by tools/encode_reenact.sh
 MARK = {"covered": "✓", "mechanism": "≈", "gap": "✗", "out": "–"}
-VIEW_WORDS = {"ego": "first-person camera", "external": "external camera"}
+VIEW_WORDS = {"ego": "first-person camera", "front": "front close-up camera", "external": "external camera"}
 GROUP_WORDS = {"setup": "Setting up", "settings": "Settings", "espresso": "Espresso", "milk": "Milk", "drinks": "Drinks", "cleaning": "Care and cleaning"}
 KIND_WORDS = {"prepare": "preparation", "setting": "setting", "drink": "drink", "care": "care", "repair": "repair"}
 
@@ -70,7 +70,7 @@ def sim_timing(slug, actions):
         t0, t1 = spans.get(b["step"], (a["t_start"], a["t_end"]))
         spans[b["step"]] = (min(t0, a["t_start"]), max(t1, a["t_end"]))
     total = json.loads((sem.parent / "manifest.json").read_text())["timing"]["total_s"] if (sem.parent / "manifest.json").exists() else None
-    views = {v: f"assets/reenact/{slug}_{v}.mp4" for v in ("ego", "external") if (SIM_ASSETS / f"{slug}_{v}.mp4").exists()}
+    views = {v: f"assets/reenact/{slug}_{v}.mp4" for v in ("ego", "front", "external") if (SIM_ASSETS / f"{slug}_{v}.mp4").exists()}
     return {"spans": spans, "total_s": total, "mp4": views.get("ego") or views.get("external"), "views": views, "slug": slug}
 
 
@@ -244,7 +244,7 @@ def videos_section(videos):
         parts += [video_block(v) for v in vs]
     return f"""  <section class="exp-section" id="videos">
     <h2>The videos</h2>
-    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the first-person camera, with the fixed external camera behind the person's left shoulder as the alternative). Each step list was written by a vision model from the video and checked against the manual; click a step to play both videos from it (the first timestamp plays the real video alone, the second ours), and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
+    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the first-person camera, with two fixed cameras as alternatives: a front close-up like the how-to videos' tripod shot, and the wide external view behind the person's left shoulder). Each step list was written by a vision model from the video and checked against the manual; click a step to play both videos from it (the first timestamp plays the real video alone, the second ours), and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
 {chr(10).join(parts)}
   </section>"""
 

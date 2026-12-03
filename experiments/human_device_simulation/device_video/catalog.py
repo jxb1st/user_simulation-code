@@ -102,7 +102,7 @@ ASSET_ORIGIN = {  # asset id → (label, badge class)
 
 
 DEVICE_ORDER = ("microwave_v2", "coffee_machine", "induction_range", "microwave", "printer")   # page order: the procedural devices first
-VIEW_LABELS = {"external": "external camera", "ego": "first-person camera", "detail": "hand close-up camera"}   # a scene's labels: view_labels()
+VIEW_LABELS = {"external": "external camera", "ego": "first-person camera", "detail": "hand close-up camera", "front": "front close-up camera"}   # a scene's labels: view_labels()
 COVERAGE_JSON = {"coffee_machine": "coffee_coverage.json"}     # device with a task corpus → its coverage under outputs/semantic (tools/coffee_coverage.py --json)
 _SCENE_CFGS = {}
 DEVICE_LABELS = {"microwave_v2": "Microwave v2", "coffee_machine": "Coffee machine", "induction_range": "Induction range",

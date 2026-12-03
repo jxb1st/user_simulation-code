@@ -87,6 +87,22 @@ def _blender_call(args, log_path):
         raise RuntimeError(f"render_run exit {proc.returncode}; see {log_path}\n{tail}")
 
 
+def _fixed_camera_args(run_dir, view):
+    """`--fixed-camera-json` for a fixed camera the scene yaml names but the bake does not hold (2026-12-02: `front` added after the
+    re-enactment bakes); [] when the bake has the camera. Raises for a view that neither has."""
+    info = json.loads((Path(run_dir) / "scene.json").read_text())
+    if view in info["cameras"]:
+        return []
+    for path in sorted((CONFIG_DIR / "scenes").glob("*.yaml")):
+        sc = yaml.safe_load(path.read_text())
+        if sc.get("scene_id") == info["scene_id"]:
+            spec = sc["cameras"].get(view)
+            if spec and "position_m" in spec:
+                return ["--fixed-camera-json", json.dumps({k: spec[k] for k in ("position_m", "look_at_m", "lens_mm")})]
+            break
+    raise KeyError(f"view {view!r}: not a camera of the bake {sorted(info['cameras'])} nor a fixed camera of the scene yaml")
+
+
 def render_frames(run_id, profile, view, frame_start, frame_end, frame_step, frames_dir, device="GPU", resume=False):
     """Render every `frame_step`-th frame of [frame_start, frame_end] of one view of a baked run at `profile` into `frames_dir`
     (the user loop's per-tick frames: outside the run's own frame sets). No --resume by default: the loop's successive prefix bakes
@@ -101,7 +117,7 @@ def render_frames(run_id, profile, view, frame_start, frame_end, frame_step, fra
         prof_json.write_text(json.dumps(prof, indent=1))
     args = ["--run-dir", str(run_dir), "--view", view, "--profile-json", str(prof_json), "--device", device,
             "--frame-start", str(int(frame_start)), "--frame-end", str(int(frame_end)), "--frame-step", str(int(frame_step)),
-            "--frames-dir", str(frames_dir)] + (["--resume"] if resume else [])
+            "--frames-dir", str(frames_dir)] + (["--resume"] if resume else []) + _fixed_camera_args(run_dir, view)
     try:
         _blender_call(args, frames_dir / f"render_{frame_start}_{frame_end}.log")
     except RuntimeError as e:
@@ -139,7 +155,7 @@ def render_main(run_id, profile, views, local=False, resume=False, max_frames=No
             return 0
         env = {**os.environ, **blender_env(cfg)}
         for view in view_list:
-            args = ["--run-dir", str(run_dir), "--view", view, "--profile-json", str(prof_json), "--device", device]
+            args = ["--run-dir", str(run_dir), "--view", view, "--profile-json", str(prof_json), "--device", device] + _fixed_camera_args(run_dir, view)
             if resume:
                 args.append("--resume")
             if max_frames is not None:

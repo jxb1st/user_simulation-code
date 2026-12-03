@@ -76,7 +76,9 @@ def configure(scene, prof, device, allow_software_gl):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", required=True)
-    ap.add_argument("--view", required=True, choices=["external", "ego", "detail"])
+    ap.add_argument("--view", required=True, help="external | ego | detail | another fixed camera of the scene yaml (front)")
+    ap.add_argument("--fixed-camera-json", default=None,
+                    help="{position_m, look_at_m, lens_mm}: makes cam.<view> when the bake predates this camera (2026-12-02: front)")
     ap.add_argument("--profile-json", required=True)
     ap.add_argument("--device", default="GPU", choices=["GPU", "CPU"])
     ap.add_argument("--frame-start", type=int, default=None)
@@ -94,7 +96,16 @@ def main():
     manifest = json.loads((run_dir / "manifest.json").read_text())
     bpy.ops.wm.open_mainfile(filepath=str((run_dir / "scene.blend").resolve()))
     scene = bpy.context.scene
-    cam_name = {"external": "cam.external", "ego": "cam.ego", "detail": "cam.detail"}[a.view]
+    cam_name = {"external": "cam.external", "ego": "cam.ego", "detail": "cam.detail"}.get(a.view, f"cam.{a.view}")
+    if cam_name not in bpy.data.objects:
+        if not a.fixed_camera_json:
+            raise KeyError(f"{cam_name} is not in the bake and no --fixed-camera-json was given")
+        from mathutils import Vector
+        spec = json.loads(a.fixed_camera_json)                           # a fixed camera added to the scene yaml after this bake
+        cam_data = bpy.data.cameras.new(cam_name); cam_data.lens = float(spec["lens_mm"]); cam_data.clip_start = 0.02
+        cam = bpy.data.objects.new(cam_name, cam_data); scene.collection.objects.link(cam)
+        cam.location = spec["position_m"]
+        cam.rotation_euler = (Vector(spec["look_at_m"]) - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.camera = bpy.data.objects[cam_name]
     if a.lens_mm is not None:
         scene.camera.data.lens = a.lens_mm

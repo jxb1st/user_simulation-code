@@ -1,0 +1,9 @@
+# Check profile: one CPU frame on the login node to judge a camera pose or a hand-object contact before a GPU array.
+profile: check
+engine: CYCLES
+width: 640
+height: 360
+samples: 8
+denoise: true
+max_bounces: 4
+fps: 10

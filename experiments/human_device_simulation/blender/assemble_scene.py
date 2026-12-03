@@ -159,6 +159,13 @@ def main():
     ext = add_camera("cam.external", cams["external"]["lens_mm"])
     ext.location = cams["external"]["position_m"]
     ext.rotation_euler = (Vector(cams["external"]["look_at_m"]) - ext.location).to_track_quat("-Z", "Y").to_euler()
+    fixed = {}                                                          # other fixed cameras (2026-12-02: `front`, the how-to videos' tripod shot)
+    for cname, spec in cams.items():
+        if cname not in ("external", "ego", "detail") and "position_m" in spec:
+            c = add_camera(f"cam.{cname}", spec["lens_mm"])
+            c.location = spec["position_m"]
+            c.rotation_euler = (Vector(spec["look_at_m"]) - c.location).to_track_quat("-Z", "Y").to_euler()
+            fixed[cname] = c.name
 
     ego = add_camera("cam.ego", cams["ego"]["lens_mm"])
     head = rig.pose.bones[cams["ego"]["bone"]]
@@ -288,7 +295,7 @@ def main():
             "device_root": root.name, "device_world_matrix": [list(row) for row in root.matrix_world],
             "human_place": place.name, "human_world_matrix": [list(row) for row in place.matrix_world],
             "armature_object": rig.name, "controls_root": controls.name,
-            "cameras": {"external": ext.name, "ego": ego.name, "detail": det.name},
+            "cameras": {"external": ext.name, "ego": ego.name, "detail": det.name, **fixed},
             "camera_config": cams,                                        # the scene yaml's cameras block (the compiler reads detail.mode)
             "ego_hide_objects": [n for n in cams["ego"].get("hide_objects", []) if n in bpy.data.objects],
             "props_world": {p["id"]: {"object": p["object"], "world_pos": list(prop_objs[p["id"]].matrix_world.translation),

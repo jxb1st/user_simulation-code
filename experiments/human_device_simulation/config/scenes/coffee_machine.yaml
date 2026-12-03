@@ -93,6 +93,10 @@ lights:
 cameras:
   # front-right three-quarter view: the steam wand side, the portafilter handle, the cup under the group and the panel stay visible
   external: {position_m: [2.0, -2.3, 1.7], look_at_m: [-0.05, 0.05, 1.05], lens_mm: 30}
+  # front close-up (2026-12-02, user request): the how-to videos' tripod shot, fixed front-right of the machine, 1.5 m out and 0.5 m
+  # above the counter: the machine's front, the group, the wand and the right-hand props fill the frame, the person's right arm
+  # enters from the left. A fourth camera beside the other three (the first-person view stays the training view).
+  front: {position_m: [1.3, -0.7, 1.62], look_at_m: [0.1, 0.1, 1.02], lens_mm: 35}
   # first-person camera (2026-10-21): tracks the gaze stream (device_video.motion.ego_look_track); 28 mm after check frames at 22 / 28 / 35
   # (results/human_device_simulation/figures/ego_lens_sheet.png): the hand and the key / glass / cup ≈ 1.3× the 22 mm size, the panel and
   # the counter still in frame; rest_look_m = the machine's front between the hopper seat and the panel (−50° from the eyes: the grinder, the
