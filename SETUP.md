@@ -66,7 +66,7 @@ eval "$($PY -m device_video env)"                     # the GL env of config/pro
 $BLENDER --background --disable-autoexec --python-exit-code 1 --python blender/build_human.py -- \
     --out-blend $PROC/human/human_rig.blend --rig-json config/human_rig.json
 $BLENDER --background --disable-autoexec --python-exit-code 1 --python blender/rig_ik.py -- \
-    --in-blend $PROC/human/human_rig.blend --out-blend $PROC/human/human_rig_ik.blend --controls-json config/human_controls.json
+    --blend $PROC/human/human_rig.blend --rig-json config/human_rig.json --out-blend $PROC/human/human_rig_ik.blend --controls-json config/human_controls.json
 
 # the props and the coffee machine (the other devices: build_microwave.py, build_printer.py, build_induction_range.py, build_device.py)
 $BLENDER --background --disable-autoexec --python-exit-code 1 --python blender/build_props.py -- \
