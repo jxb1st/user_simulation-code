@@ -1,0 +1,32 @@
+# The six real videos the realism work is judged on (a subset of coffee_manual_coverage/config/videos.yaml).
+videos:
+- slug: latte
+  id: 66lF805c7Ys
+  title: How to make a latte using a Breville Barista Express
+  channel: Joe's Fine Coffee
+  goal: Make a latte
+- slug: cappuccino
+  id: wecK7gHeBTE
+  title: How to make a cappuccino using a Breville Barista Express
+  channel: Joe's Fine Coffee
+  goal: Make a cappuccino
+- slug: dial_in
+  id: MFVhgKv3MNw
+  title: 'Coffee demonstration: how to dial-in the Breville Barista Express'
+  channel: Breville USA
+  goal: Dial in a double espresso and texture milk for a latte
+- slug: setup
+  id: YKu5bbZ3idA
+  title: Set up your machine to make barista-quality coffee at home
+  channel: Breville USA
+  goal: 'Set up the machine: wash the parts, install the water filter, fill the tank, load the beans, switch on'
+- slug: cleaning_cycle
+  id: iJLgi3sPf4Q
+  title: How to perform a cleaning cycle on your espresso machine
+  channel: Breville USA
+  goal: Run the cleaning cycle with the cleaning disc and a tablet
+- slug: americano
+  id: e5cy30xiktM
+  title: An easy way to make an Americano coffee at home
+  channel: Breville USA
+  goal: Make an Americano

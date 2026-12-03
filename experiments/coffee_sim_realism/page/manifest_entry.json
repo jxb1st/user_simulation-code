@@ -1,0 +1,20 @@
+{
+ "slug": "coffee_sim_realism",
+ "title": "Coffee station realism: effects, served drinks, cup variants and finger closure, judged against the real videos",
+ "date": "2026-12-02",
+ "status": "completed",
+ "summary": "Six of the coffee station's real how-to videos were re-enacted before and after a round of visual work that changes no action, no rule of the machine and no rollout cost: fills coloured by what they hold, steam wisps, textured milk foam with a cappuccino's dome, tapered espresso streams with crema and a hot-water splash, a served ending on a serving spot at the counter's front, a latte mug and a takeaway cup as cup variants with bean roasts, and fingers that close by the grasp's radius. A vision model judges one first-person frame per real step against the real footage, before and after: same action 28% → 31%, realism 2.19 → 2.27 over 108 steps.",
+ "stats": [
+  "6 videos",
+  "130 steps",
+  "realism 2.19 → 2.27"
+ ],
+ "tags": [
+  "coffee machine",
+  "realism",
+  "effects",
+  "first-person",
+  "user simulation",
+  "simulator"
+ ]
+}
