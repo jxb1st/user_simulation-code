@@ -4,7 +4,8 @@ for liquids; one unit per container. Transfers are capped by what the source hol
 report what moved; an empty source or a full destination is a LedgerError (the family turns it into a refusal)."""
 
 SUBSTANCE_WORDS = {"beans": "beans", "grounds": "grounds", "water": "water", "espresso": "espresso", "hot_water": "hot water",
-                   "milk": "milk", "ice": "ice", "puck": "spent pucks", "tablet": "cleaning tablets", "descaler": "descaler"}   # tablet / descaler: plan 2 Task 4
+                   "milk": "milk", "ice": "ice", "puck": "spent pucks", "tablet": "cleaning tablets", "descaler": "descaler",
+                   "detergent": "cleaning powder"}   # tablet / descaler: plan 2 Task 4; detergent: allen_espresso_room (the Linea's cleaning powder)
 FLAG_WORDS = {"tamped": "tamped", "locked": "locked in", "puck": "a spent puck", "crema": "with crema", "foamed": "foamed"}
 
 

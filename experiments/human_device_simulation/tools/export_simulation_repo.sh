@@ -9,7 +9,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 DST=${CODE_REPO_DIR:-/gpfs/scrubbed/jxb1st/user_simulation-code}
 REPO=jxb1st/user_simulation-code
-EXPS="human_device_simulation coffee_user_simulation software_use_simulation coffee_manual_coverage coffee_sim_realism"
+EXPS="human_device_simulation coffee_user_simulation software_use_simulation coffee_manual_coverage coffee_sim_realism allen_espresso_room"
 mkdir -p "$DST/experiments" "$DST/submit_jobs" "$DST/claude_tasks"
 EXCL=(--exclude .git --exclude __pycache__ --exclude '*.pyc' --exclude .pytest_cache --exclude tmp/ --exclude '*.pdf' --exclude '*.blend1'
       --exclude human-device-simulation.html --exclude tools/code_repo_header.md --exclude tools/simulation_repo_readme.md --exclude tools/simulation_repo_setup.md)
@@ -18,7 +18,7 @@ for e in $EXPS; do
   mkdir -p "$DST/claude_tasks/$e"
   rsync -a --delete --exclude '*ledger*' "$ROOT/claude_tasks/$e/plans/" "$DST/claude_tasks/$e/plans/"
 done
-rsync -a --delete --include '*_simulation_*.slurm' --include 'coffee_manual_coverage*.slurm' --include 'coffee_sim_realism*.slurm' --exclude '*' "$ROOT/submit_jobs/" "$DST/submit_jobs/"
+rsync -a --delete --include '*_simulation_*.slurm' --include 'coffee_manual_coverage*.slurm' --include 'coffee_sim_realism*.slurm' --include 'allen_espresso_room*.slurm' --exclude '*' "$ROOT/submit_jobs/" "$DST/submit_jobs/"
 cp "$ROOT/experiments/human_device_simulation/tools/simulation_repo_readme.md" "$DST/README.md"
 cp "$ROOT/experiments/human_device_simulation/tools/simulation_repo_setup.md" "$DST/SETUP.md"
 cp "$ROOT/experiments/human_device_simulation/LICENSE" "$DST/LICENSE"

@@ -1,0 +1,197 @@
+# Every task the Linea Classic S operating manual asks the user to perform, with the manual's own steps (La Marzocco Linea Classic S
+# operating manual, EN, 48 pp., lamarzoccousa.com/documents/linea-classic-s-manual/; the quick start guide, 8 pp.). `page` = page of
+# the manual (QSG = quick start guide). `kind`: drink | prepare | setting | care | repair. Steps are the manual's wording, shortened;
+# indicators = lights, displays and gauges the manual tells the user to watch. Nothing here is ours: this file is the checklist the
+# simulation is measured against. Tasks the manual leaves to a qualified technician (chapter 8) are listed at the end as not modelled.
+source: "La Marzocco Linea Classic S Operating Manual (EN) and Quick Start Guide, EE 1-group"
+tasks:
+  # ---- start-up and shutdown
+  - id: first_use
+    kind: prepare
+    page: 34
+    title: Turning the espresso machine on (first use)
+    steps:
+      - check the water connection and that the boilers are filled
+      - turn the main switch to position 1
+      - press the T2 button to activate the heating elements
+      - wait until the set temperature is reached: all button lights turn on, the machine is ready
+    indicators: [display (OFF, then the temperature climbing to 93.5), button lights on when ready]
+    notes: bleeding the groups of air is done once at installation (installation guide)
+  - id: flush_after_install
+    kind: prepare
+    page: 18
+    title: Brewing after first installation
+    steps:
+      - engage the portafilters and brew water through each for at least two minutes
+      - turn on each steam wand for at least one minute
+      - run at least 1 liter of hot water (1–2 group machine)
+  - id: shutdown
+    kind: setting
+    page: 35
+    title: Turning the espresso machine off
+    steps:
+      - press and hold the buttons T3 and T2 at the same time: the display changes to OFF
+      - during servicing or other conditions that warrant it, turn the main switch to 0: the display is blank
+    indicators: [display OFF, display blank]
+  - id: long_idle
+    kind: care
+    page: 24
+    title: Not used for long periods
+    steps:
+      - disconnect the appliance from the water mains (or close the mains tap)
+      - disconnect the appliance from the electrical mains
+    notes: modelled as far as the main switch; the taps and plugs are off-scene
+  # ---- drinks
+  - id: espresso_ee
+    kind: drink
+    page: 18
+    title: Brewing coffee (EE model)
+    steps:
+      - take a portafilter and place ground coffee in the filter (the suggested amounts are laser-marked on the filters)
+      - press down on the ground coffee with the supplied tamper
+      - engage the filter holder in the group
+      - press the switch, allowing coffee to be brewed
+      - when the desired amount is obtained press the switch again (the machine discharges the pressure)
+      - remove the holder to make another coffee
+    indicators: [pressure gauge (pump 8–9 bar while brewing)]
+  - id: warm_portafilter
+    kind: prepare
+    page: 20
+    title: Heating the filter holder and filter before brewing
+    steps:
+      - with the machine at operating pressure and temperature, activate the switch and keep it in the brewing position for about 45 seconds
+      - turn it off and wait 2–3 more minutes
+    indicators: [pressure gauge upper scale 1.2–1.5 bar (steam boiler)]
+  - id: grind_adjust
+    kind: setting
+    page: 20
+    title: Finding the ideal grind
+    steps:
+      - make various coffees with the amount of ground coffee normally used (at least 7 g)
+      - the best grind lets the coffee flow from the spouts neither too slowly nor too quickly
+    notes: the grinder is a separate appliance (not in the manual); ours has an adjustment collar
+  - id: steam_milk
+    kind: drink
+    page: 21
+    title: Steaming milk (cappuccino milk)
+    steps:
+      - purge the steam wand: open the valve for a few seconds so condensed water and steam escape
+      - place the container half-full of milk under the wand, open the steam valve and raise the container so the wand end sits just below the surface
+      - move the container up and down to dip the nozzle in and out of the milk until there is the right amount of foam, bringing the milk to 65–70 °C
+      - after use purge the wand by opening the steam valve for a few seconds, then clean the outside of the wand with a cloth
+    indicators: [milk temperature 65–70 °C]
+  - id: cappuccino
+    kind: drink
+    page: 21
+    title: Cappuccino
+    steps:
+      - brew an espresso into a cup
+      - steam the milk with the right amount of foam
+      - pour the milk into the cup containing warm espresso
+  - id: hot_water_tea
+    kind: drink
+    page: 21
+    title: Preparing tea and other hot drinks
+    steps:
+      - dispense hot water from the fixed nozzle by pressing the hot water button
+  # ---- cleaning
+  - id: backflush
+    kind: care
+    page: 22
+    title: Cleaning groups and drain wells (backflush)
+    steps:
+      - insert the blind filter into the portafilter and put the correct amount of espresso cleaning product into the filter
+      - engage the portafilter into the group
+      - press the brewing button as if making a coffee; stop dispensing after about 15–20 seconds
+      - start and stop the group several times until clear water is released instead of soapy water
+      - rinse the group using a normal filter in the portafilter by running hot water through it several times
+    indicators: [soapy then clear water from the group]
+  - id: clean_filters
+    kind: care
+    page: 23
+    title: Cleaning filters and filter holders
+    steps:
+      - daily, clean the stainless steel filters and portafilters with water and a cloth or brush
+      - otherwise put a dose of espresso cleaning product in about 1/2 litre of water in a heat-resistant container and heat it
+      - immerse the filters and the portafilter's metal parts (not the handle) in the hot solution for about 30 minutes
+      - rinse thoroughly with clean water and run hot water through the group several times with the filter and portafilter engaged
+      - make one cup of coffee to remove any unpleasant flavour
+  - id: clean_drain_tray
+    kind: care
+    page: 23
+    title: Cleaning the drain collector
+    steps:
+      - remove the drain tray grill every night
+      - pull out the water drain collector and clean it thoroughly
+      - inspect and clean the drain well at least twice a week, removing leftover grounds with a tablespoon
+  - id: clean_body
+    kind: care
+    page: 23
+    title: Cleaning the body
+    steps:
+      - wipe the stainless steel surfaces with a soft cloth in the direction of the glazing marks
+      - no alcohol or solvents on painted or printed parts
+  - id: clean_nozzles
+    kind: care
+    page: 23
+    title: Cleaning the hot water and steam nozzles
+    steps:
+      - clean the steam nozzle immediately after use with a damp cloth
+      - produce a short burst of steam so no deposits form inside the nozzle
+  - id: idle_flush
+    kind: care
+    page: 24
+    title: After more than 8 hours idle
+    steps:
+      - engage the portafilters and brew water through each group for at least two minutes
+      - turn on each steam wand for at least one minute
+      - run at least 1 liter of hot water (1–2 group machine)
+  - id: check_pump_pressure
+    kind: setting
+    page: 23
+    title: Checking the pump pressure
+    steps:
+      - while brewing, check the pressure on the gauge's lower scale: the operating pressure is 8–9 bar
+    indicators: [pressure gauge lower scale 8–9 bar]
+  # ---- programming
+  - id: set_coffee_temperature
+    kind: setting
+    page: QSG 4
+    title: Setting the coffee boiler temperature (barista menu)
+    steps:
+      - press and hold T3 until the menu appears (PrG)
+      - press T2 to advance to tC and press T3 to enter
+      - adjust the temperature with T1 / T2 and press T3 to accept
+      - advance to End with T2 and press T3 to return to normal operation
+    indicators: [display PrG, tC, the temperature, End]
+    notes: the quick start guide's defaults; pre-infusion and the steam boiler temperature are in the app
+  - id: coffee_boiler_enable
+    kind: setting
+    page: 39
+    title: Enabling or disabling the coffee boiler (barista menu, Cb)
+    steps:
+      - press and hold T3 until PrG shows
+      - move to Cb with T1 / T2 and press T3 to enter
+      - select enabled or disabled with T1 / T2 and press T3 to confirm
+    indicators: [display Cb, on / oFF]
+  - id: app_connect
+    kind: setting
+    page: QSG 4
+    title: Setting the machine to connect to the app (barista menu, AP)
+    steps:
+      - press T2 to advance to AP and press T3 to enter
+      - press T2 to select enable and press T3 to accept
+    indicators: [display AP, on / oFF]
+not_modelled:
+  - id: set_clock
+    page: 41
+    title: Setting the clock (barista menu, CLk) — our menu follows the Classic S tutorial videos (PrG, Cb, tC, AP, End); the clock is set from the app
+  - id: clean_diffuser_screen
+    page: 23
+    title: Cleaning the diffuser screens (infusion filter) — the retainer screw and the screen are not modelled
+  - id: depressurize_boiler
+    page: 24
+    title: Depressurizing the steam boiler with the lever — the Classic S has a knob, not a lever
+  - id: technician_maintenance
+    page: 26
+    title: Chapter 8 (group gaskets, diffuser screens, probes, valves, boiler drain) — for a qualified technician

@@ -1,0 +1,1151 @@
+# Each real step (outputs/allen_espresso_room/steps/<id>.json, numbered from 1) → the Linea station's action space. GENERATED from
+# coverage/mapping_data.py (the hand-written tables; edit there). covered = one of our sentences does the same; mechanism = we do it,
+# but the machine or the hands differ; gap = nothing in the simulation does it (see `gaps`); out = not an interaction to simulate.
+gaps:
+  av_dose: 'the AV model''s dose programming (volumetric keys on the group): the EE has a brew switch and no doses'
+  av_clean: 'the AV model''s automatic cleaning cycle (CLn, keys held on the group keypad): the EE''s backflush is the switch worked by hand'
+  av_preinfusion: pre-infusion programmed by holding a group key while the main switch is turned on (AV firmware)
+  repair: 'disassembly beyond daily use: the pump bypass screw and locknut (a wrench), the shower screen and its screw (a screwdriver), the group gasket (a pick)'
+  portable_scale: 'a scale with a timer on the counter or under the cup, zeroed and read: ours has none'
+  milk_bottle: 'steaming the milk in its bottle or in a pitcher of water: ours steams the milk in the jug only'
+  shot_timer: 'the shot timer on the machine''s display (counts up during a shot): ours shows the boiler temperature'
+  out: not an interaction to simulate
+videos:
+  pUqou-7u9u0:
+  - - 1
+    - covered
+    - pour 3 g of detergent from the detergent into the portafilter
+  - - 2
+    - covered
+    - lock the portafilter into the group head
+  - - 3
+    - mechanism
+    - press the BREW switch
+  - - 4
+    - mechanism
+    - press the BREW switch
+  PXMrv3xW8d8:
+  - - 1
+    - covered
+    - pour 3 g of detergent from the detergent into the portafilter
+  - - 2
+    - covered
+    - lock the portafilter into the group head
+  - - 3
+    - mechanism
+    - press the BREW switch
+  - - 4
+    - mechanism
+    - wait 15 seconds
+  - - 5
+    - covered
+    - look at the drain well
+  vguDWC6ns8k:
+  - - 1
+    - gap
+    - repair
+  - - 2
+    - covered
+    - press the BREW switch
+  - - 3
+    - gap
+    - repair
+  - - 4
+    - gap
+    - repair
+  - - 5
+    - covered
+    - press the BREW switch
+  - - 6
+    - gap
+    - repair
+  azGCZvbUY20:
+  - - 1
+    - covered
+    - unlock the portafilter
+  - - 2
+    - mechanism
+    - — (one group)
+  - - 3
+    - covered
+    - open the drain grill
+  - - 4
+    - covered
+    - slide out the drip tray
+  - - 5
+    - mechanism
+    - wash the drip tray
+  - - 6
+    - covered
+    - slide in the drip tray
+  - - 7
+    - covered
+    - close the drain grill
+  - - 8
+    - covered
+    - lock the portafilter into the group head
+  - - 9
+    - mechanism
+    - — (one group)
+  OECs0QQdfDU:
+  - - 1
+    - covered
+    - move the blind filter into the basket holder
+  - - 2
+    - covered
+    - pour 3 g of detergent from the detergent into the portafilter
+  - - 3
+    - covered
+    - lock the portafilter into the group head
+  - - 4
+    - covered
+    - press the BREW switch
+  - - 5
+    - covered
+    - press the BREW switch
+  - - 6
+    - covered
+    - press the BREW switch
+  - - 7
+    - covered
+    - press the BREW switch
+  - - 8
+    - covered
+    - unlock the portafilter
+  - - 9
+    - mechanism
+    - — (the blind filter holds no water in ours)
+  - - 10
+    - covered
+    - lock the portafilter into the group head
+  wBaOxqUkQ_k:
+  - - 1
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 2
+    - mechanism
+    - press the T2 key
+  - - 3
+    - mechanism
+    - press the T3 key
+  - - 4
+    - mechanism
+    - press the T1 key
+  - - 5
+    - mechanism
+    - press the T2 key
+  - - 6
+    - mechanism
+    - press the T3 key
+  - - 7
+    - mechanism
+    - press the T2 key
+  - - 8
+    - mechanism
+    - press the T3 key
+  - - 9
+    - mechanism
+    - press the T1 key twice
+  - - 10
+    - mechanism
+    - press the T2 key twice
+  - - 11
+    - mechanism
+    - press the T3 key
+  - - 12
+    - mechanism
+    - press the T2 key
+  - - 13
+    - mechanism
+    - press the T3 key
+  - - 14
+    - mechanism
+    - press the T1 key
+  - - 15
+    - mechanism
+    - press the T2 key
+  - - 16
+    - mechanism
+    - press the T3 key
+  - - 17
+    - mechanism
+    - press the T2 key
+  - - 18
+    - mechanism
+    - press the T3 key
+  5X8NrR5NRxg:
+  - - 1
+    - mechanism
+    - grind
+  - - 2
+    - covered
+    - tamp the grounds firmly
+  - - 3
+    - mechanism
+    - — (one tamp)
+  - - 4
+    - covered
+    - press the BREW switch
+  - - 5
+    - covered
+    - press the BREW switch
+  - - 6
+    - covered
+    - lock the portafilter into the group head
+  - - 7
+    - covered
+    - press the BREW switch
+  - - 8
+    - mechanism
+    - move the cup under the group head
+  - - 9
+    - out
+    - out
+  - - 10
+    - mechanism
+    - pour 150 mL of milk from the milk carton into the jug
+  - - 11
+    - covered
+    - press the BREW switch
+  - - 12
+    - covered
+    - wipe the steam wand with the cloth
+  - - 13
+    - covered
+    - move the jug under the steam wand
+  - - 14
+    - covered
+    - turn the steam knob to open
+  - - 15
+    - covered
+    - turn the steam knob to closed
+  - - 16
+    - covered
+    - move the jug beside the machine
+  - - 17
+    - covered
+    - serve the cup
+  - - 18
+    - covered
+    - tap the jug on the counter
+  - - 19
+    - mechanism
+    - pour 120 mL of milk from the jug into the cup slowly
+  - - 20
+    - mechanism
+    - — (the cup is on the serving spot since step 17)
+  shnLE0wWw-M:
+  - - 1
+    - covered
+    - turn the steam knob to open
+  - - 2
+    - mechanism
+    - — (one wand)
+  - - 3
+    - covered
+    - turn the steam knob to closed
+  - - 4
+    - mechanism
+    - — (one wand)
+  - - 5
+    - mechanism
+    - — (one group)
+  - - 6
+    - covered
+    - press the BREW switch
+  - - 7
+    - mechanism
+    - — (one group)
+  - - 8
+    - covered
+    - press the BREW switch
+  - - 9
+    - covered
+    - press the HOT WATER key
+  - - 10
+    - covered
+    - press the HOT WATER key
+  - - 11
+    - covered
+    - turn the steam knob to open
+  - - 12
+    - mechanism
+    - — (one wand)
+  8iLvME66SCw:
+  - - 1
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 2
+    - mechanism
+    - press the T2 key twice
+  - - 3
+    - mechanism
+    - press the T3 key
+  - - 4
+    - mechanism
+    - press the T2 key 8 times
+  - - 5
+    - mechanism
+    - press the T1 key 8 times
+  - - 6
+    - mechanism
+    - press the T3 key
+  - - 7
+    - gap
+    - av_clean
+  - - 8
+    - gap
+    - av_clean
+  - - 9
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 10
+    - gap
+    - av_dose
+  - - 11
+    - gap
+    - av_dose
+  - - 12
+    - gap
+    - av_dose
+  - - 13
+    - gap
+    - av_dose
+  - - 14
+    - mechanism
+    - press the T2 key 3 times
+  - - 15
+    - mechanism
+    - press the T1 key
+  - - 16
+    - mechanism
+    - press the T2 key
+  - - 17
+    - covered
+    - turn the steam knob to open
+  - - 18
+    - covered
+    - turn the steam knob to closed
+  - - 19
+    - mechanism
+    - — (the main switch already at 1; shown as a turn to 0 and back)
+  bk7fBPCLIDA:
+  - - 1
+    - mechanism
+    - press the HOT WATER key
+  - - 2
+    - mechanism
+    - press the HOT WATER key
+  - - 3
+    - mechanism
+    - — (emptied at step 4)
+  - - 4
+    - covered
+    - pour everything from the takeaway cup into the sink
+  - - 5
+    - covered
+    - lock the portafilter into the group head
+  - - 6
+    - mechanism
+    - move the takeaway cup under the group head
+  - - 7
+    - covered
+    - press the BREW switch
+  - - 8
+    - mechanism
+    - — (the jug is on the counter)
+  - - 9
+    - gap
+    - milk_bottle
+  - - 10
+    - gap
+    - milk_bottle
+  - - 11
+    - covered
+    - pour 150 mL of milk from the milk carton into the jug
+  - - 12
+    - covered
+    - turn the steam knob to open
+  - - 13
+    - covered
+    - turn the steam knob to closed
+  - - 14
+    - covered
+    - move the jug under the steam wand
+  - - 15
+    - covered
+    - turn the steam knob to open
+  - - 16
+    - covered
+    - turn the steam knob to closed
+  - - 17
+    - covered
+    - move the jug beside the machine
+  - - 18
+    - covered
+    - wipe the steam wand with the cloth
+  - - 19
+    - mechanism
+    - turn the steam knob to open
+  - - 20
+    - mechanism
+    - — (poured where it stands)
+  - - 21
+    - covered
+    - swirl the jug
+  - - 22
+    - covered
+    - pour 120 mL of milk from the jug into the takeaway cup slowly
+  jPzoy-wWwXY:
+  - - 1
+    - gap
+    - portable_scale
+  - - 2
+    - gap
+    - portable_scale
+  - - 3
+    - covered
+    - pour 20 g of beans from the bean bag into the hopper
+  - - 4
+    - mechanism
+    - — (ground into the portafilter at step 7)
+  - - 5
+    - covered
+    - unlock the portafilter
+  - - 6
+    - covered
+    - wipe the portafilter with the cloth
+  - - 7
+    - mechanism
+    - grind
+  - - 8
+    - covered
+    - tamp the grounds firmly
+  - - 9
+    - covered
+    - lock the portafilter into the group head
+  - - 10
+    - gap
+    - shot_timer
+  - - 11
+    - mechanism
+    - move the latte mug under the group head
+  - - 12
+    - covered
+    - press the BREW switch
+  - - 13
+    - covered
+    - pour 150 mL of milk from the milk carton into the jug
+  - - 14
+    - covered
+    - press the BREW switch
+  - - 15
+    - mechanism
+    - turn the steam knob to open
+  - - 16
+    - covered
+    - turn the steam knob to open
+  - - 17
+    - covered
+    - turn the steam knob to closed
+  - - 18
+    - covered
+    - wipe the steam wand with the cloth
+  - - 19
+    - mechanism
+    - turn the steam knob to open
+  - - 20
+    - covered
+    - tap the jug on the counter
+  - - 21
+    - mechanism
+    - — (the mug is under the group with the shot)
+  - - 22
+    - mechanism
+    - — (the shot was pulled straight into the mug)
+  - - 23
+    - mechanism
+    - pour 120 mL of milk from the jug into the latte mug slowly
+  - - 24
+    - covered
+    - serve the latte mug
+  TU94OUy-40Y:
+  - - 1
+    - covered
+    - unlock the portafilter
+  - - 2
+    - covered
+    - move the 2 cup basket on the top deck
+  - - 3
+    - covered
+    - soak the 2 cup basket in the soak tub
+  - - 4
+    - covered
+    - press the BREW switch
+  - - 5
+    - mechanism
+    - wipe the group head with the cloth
+  - - 6
+    - covered
+    - press the BREW switch
+  - - 7
+    - covered
+    - pour 3 g of detergent from the detergent into the portafilter
+  - - 8
+    - covered
+    - lock the portafilter into the group head
+  - - 9
+    - covered
+    - press the BREW switch
+  - - 10
+    - mechanism
+    - press the BREW switch
+  - - 11
+    - covered
+    - unlock the portafilter
+  - - 12
+    - covered
+    - press the BREW switch
+  - - 13
+    - mechanism
+    - wash the portafilter in the sink
+  - - 14
+    - covered
+    - press the BREW switch
+  - - 15
+    - covered
+    - lock the portafilter into the group head
+  - - 16
+    - mechanism
+    - press the BREW switch
+  - - 17
+    - covered
+    - unlock the portafilter
+  - - 18
+    - covered
+    - press the BREW switch
+  - - 19
+    - covered
+    - press the BREW switch
+  - - 20
+    - gap
+    - repair
+  - - 21
+    - gap
+    - repair
+  - - 22
+    - gap
+    - repair
+  - - 23
+    - gap
+    - repair
+  - - 24
+    - gap
+    - repair
+  - - 25
+    - covered
+    - move the blind filter back where it was
+  - - 26
+    - covered
+    - lock the portafilter into the group head
+  - - 27
+    - covered
+    - press the BREW switch
+  - - 28
+    - covered
+    - press the BREW switch
+  zWN7oSNyJtY:
+  - - 1
+    - covered
+    - turn the main switch to 0
+  - - 2
+    - gap
+    - av_preinfusion
+  - - 3
+    - covered
+    - turn the main switch to 1
+  - - 4
+    - gap
+    - av_preinfusion
+  - - 5
+    - covered
+    - turn the main switch to 0
+  - - 6
+    - covered
+    - turn the main switch to 1
+  - - 7
+    - mechanism
+    - press the BREW switch
+  - - 8
+    - mechanism
+    - — (group 2)
+  - - 9
+    - mechanism
+    - — (group 3)
+  - - 10
+    - covered
+    - turn the main switch to 0
+  - - 11
+    - gap
+    - av_preinfusion
+  - - 12
+    - covered
+    - turn the main switch to 1
+  - - 13
+    - gap
+    - av_preinfusion
+  - - 14
+    - covered
+    - turn the main switch to 0
+  - - 15
+    - covered
+    - turn the main switch to 1
+  - - 16
+    - mechanism
+    - press the BREW switch
+  - - 17
+    - mechanism
+    - — (group 2)
+  - - 18
+    - mechanism
+    - — (group 3)
+  - - 19
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 20
+    - gap
+    - av_dose
+  - - 21
+    - gap
+    - av_dose
+  - - 22
+    - gap
+    - av_dose
+  - - 23
+    - mechanism
+    - press the T2 key 4 times
+  - - 24
+    - mechanism
+    - press the BREW switch
+  - - 25
+    - mechanism
+    - — (group 2)
+  - - 26
+    - mechanism
+    - — (group 3)
+  _yJBJ1HI27c:
+  - - 1
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 2
+    - mechanism
+    - press the T2 key
+  - - 3
+    - mechanism
+    - press the T3 key
+  - - 4
+    - mechanism
+    - press the T1 key
+  - - 5
+    - mechanism
+    - press the T2 key
+  - - 6
+    - mechanism
+    - press the T3 key
+  - - 7
+    - mechanism
+    - press the T2 key
+  - - 8
+    - mechanism
+    - press the T3 key
+  - - 9
+    - mechanism
+    - press the T1 key twice
+  - - 10
+    - mechanism
+    - press the T2 key twice
+  - - 11
+    - mechanism
+    - press the T3 key
+  - - 12
+    - mechanism
+    - press the T2 key
+  - - 13
+    - mechanism
+    - press the T3 key
+  - - 14
+    - mechanism
+    - press the T1 key
+  - - 15
+    - mechanism
+    - press the T2 key
+  - - 16
+    - mechanism
+    - press the T3 key
+  - - 17
+    - mechanism
+    - press the T2 key
+  - - 18
+    - mechanism
+    - press the T3 key
+  - - 19
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 20
+    - gap
+    - av_dose
+  - - 21
+    - covered
+    - lock the portafilter into the group head
+  - - 22
+    - mechanism
+    - press the BREW switch
+  - - 23
+    - mechanism
+    - press the BREW switch
+  - - 24
+    - gap
+    - repair
+  - - 25
+    - covered
+    - press the BREW switch
+  - - 26
+    - gap
+    - repair
+  - - 27
+    - gap
+    - repair
+  - - 28
+    - covered
+    - press the BREW switch
+  - - 29
+    - gap
+    - repair
+  - - 30
+    - covered
+    - pour 3 g of detergent from the detergent into the portafilter
+  - - 31
+    - covered
+    - lock the portafilter into the group head
+  - - 32
+    - mechanism
+    - press the BREW switch
+  - - 33
+    - mechanism
+    - press the BREW switch
+  - - 34
+    - covered
+    - unlock the portafilter
+  - - 35
+    - covered
+    - move the blind filter back where it was
+  - - 36
+    - mechanism
+    - '— (the parts go in after the water: steps 39–40)'
+  - - 37
+    - gap
+    - repair
+  - - 38
+    - gap
+    - repair
+  - - 39
+    - covered
+    - pour 10 g of detergent from the detergent into the soak tub
+  - - 40
+    - covered
+    - move the soak tub under the hot water wand
+  - - 41
+    - gap
+    - repair
+  - - 42
+    - gap
+    - repair
+  - - 43
+    - covered
+    - lock the portafilter into the group head
+  - - 44
+    - covered
+    - turn the steam knob to open
+  - - 45
+    - covered
+    - move the jug under the steam wand
+  - - 46
+    - covered
+    - turn the steam knob to closed
+  - - 47
+    - covered
+    - wipe the steam wand with the cloth
+  - - 48
+    - covered
+    - turn the steam knob to open
+  - - 49
+    - covered
+    - open the drain grill
+  - - 50
+    - covered
+    - slide out the drip tray
+  - - 51
+    - mechanism
+    - — (washed where they stand)
+  - - 52
+    - covered
+    - wash the drip tray
+  - - 53
+    - covered
+    - slide in the drip tray
+  - - 54
+    - covered
+    - close the drain grill
+  - - 55
+    - covered
+    - unlock the portafilter
+  - - 56
+    - gap
+    - repair
+  - - 57
+    - gap
+    - repair
+  - - 58
+    - gap
+    - repair
+  - - 59
+    - gap
+    - repair
+  - - 60
+    - gap
+    - repair
+  - - 61
+    - gap
+    - repair
+  - - 62
+    - covered
+    - lock the portafilter into the group head
+  z0fpWwKoQto:
+  - - 1
+    - covered
+    - turn the main switch to 1
+  - - 2
+    - mechanism
+    - press the T2 key
+  - - 3
+    - out
+    - out
+  - - 4
+    - out
+    - out
+  - - 5
+    - out
+    - out
+  - - 6
+    - out
+    - out
+  - - 7
+    - out
+    - out
+  - - 8
+    - covered
+    - open the drain grill
+  - - 9
+    - mechanism
+    - hold the T3 key for 3 seconds
+  - - 10
+    - mechanism
+    - press the T3 key
+  - - 11
+    - covered
+    - lock the portafilter into the group head
+  - - 12
+    - mechanism
+    - move the cup under the group head
+  - - 13
+    - gap
+    - av_dose
+  - - 14
+    - mechanism
+    - press the BREW switch
+  - - 15
+    - mechanism
+    - press the BREW switch
+  - - 16
+    - covered
+    - unlock the portafilter
+  - - 17
+    - mechanism
+    - — (one group)
+  - - 18
+    - mechanism
+    - lock the portafilter into the group head
+  - - 19
+    - mechanism
+    - — (the cup stays)
+  - - 20
+    - mechanism
+    - press the BREW switch
+  - - 21
+    - mechanism
+    - press the BREW switch
+  - - 22
+    - mechanism
+    - press the BREW switch
+  - - 23
+    - covered
+    - turn the main switch to 0
+  - - 24
+    - gap
+    - av_preinfusion
+  - - 25
+    - covered
+    - turn the main switch to 1
+  - - 26
+    - mechanism
+    - turn the main switch to 0
+  - - 27
+    - mechanism
+    - press the BREW switch
+  - - 28
+    - mechanism
+    - press the BREW switch
+  - - 29
+    - covered
+    - turn the main switch to 0
+  - - 30
+    - gap
+    - av_preinfusion
+  - - 31
+    - covered
+    - turn the main switch to 1
+  - - 32
+    - mechanism
+    - turn the main switch to 0
+  - - 33
+    - mechanism
+    - press the BREW switch
+  - - 34
+    - mechanism
+    - press the BREW switch
+  - - 35
+    - covered
+    - move the jug under the hot water wand
+  - - 36
+    - covered
+    - press the HOT WATER key
+  - - 37
+    - covered
+    - press the HOT WATER key
+  - - 38
+    - gap
+    - av_dose
+  - - 39
+    - mechanism
+    - press the HOT WATER key
+  - - 40
+    - mechanism
+    - press the HOT WATER key
+  - - 41
+    - covered
+    - move the jug back where it was
+  - - 42
+    - gap
+    - av_dose
+  - - 43
+    - gap
+    - repair
+  - - 44
+    - covered
+    - press the BREW switch
+  - - 45
+    - gap
+    - repair
+  - - 46
+    - gap
+    - repair
+  - - 47
+    - covered
+    - press the BREW switch
+  - - 48
+    - covered
+    - move the blind filter into the basket holder
+  - - 49
+    - covered
+    - pour 3 g of detergent from the detergent into the portafilter
+  - - 50
+    - covered
+    - lock the portafilter into the group head
+  - - 51
+    - mechanism
+    - press the BREW switch
+  - - 52
+    - covered
+    - unlock the portafilter
+  - - 53
+    - covered
+    - press the BREW switch
+  - - 54
+    - covered
+    - lock the portafilter into the group head
+  - - 55
+    - covered
+    - unlock the portafilter
+  - - 56
+    - covered
+    - move the blind filter back where it was
+  - - 57
+    - mechanism
+    - '— (the parts go in after the water: step 63)'
+  - - 58
+    - mechanism
+    - '— (after the water: step 63)'
+  - - 59
+    - gap
+    - repair
+  - - 60
+    - gap
+    - repair
+  - - 61
+    - gap
+    - repair
+  - - 62
+    - covered
+    - pour 10 g of detergent from the detergent into the soak tub
+  - - 63
+    - covered
+    - move the soak tub under the hot water wand
+  - - 64
+    - gap
+    - repair
+  - - 65
+    - gap
+    - repair
+  - - 66
+    - gap
+    - repair
+  - - 67
+    - covered
+    - lock the portafilter into the group head
+  - - 68
+    - covered
+    - turn the steam knob to open
+  - - 69
+    - mechanism
+    - move the jug under the steam wand
+  - - 70
+    - covered
+    - turn the steam knob to open
+  - - 71
+    - covered
+    - turn the steam knob to closed
+  - - 72
+    - covered
+    - move the jug beside the machine
+  - - 73
+    - covered
+    - wipe the steam wand with the cloth
+  - - 74
+    - covered
+    - turn the steam knob to open
+  - - 75
+    - covered
+    - open the drain grill
+  - - 76
+    - mechanism
+    - — (lifted off at step 75)
+  - - 77
+    - mechanism
+    - wash the drip tray
+  - - 78
+    - covered
+    - slide in the drip tray
+  - - 79
+    - covered
+    - unlock the portafilter
+  - - 80
+    - gap
+    - repair
+  - - 81
+    - gap
+    - repair
+  - - 82
+    - gap
+    - repair
+  - - 83
+    - gap
+    - repair
+  - - 84
+    - gap
+    - repair
+  - - 85
+    - gap
+    - repair
+  - - 86
+    - gap
+    - repair
+  - - 87
+    - gap
+    - repair
+  - - 88
+    - gap
+    - repair
+  - - 89
+    - covered
+    - lock the portafilter into the group head
+manual:
+  first_use:
+    status: covered
+    note: main switch to 1, T2, the display climbs to the set temperature, the BREW light comes on
+  flush_after_install:
+    status: covered
+    note: water through the locked-in portafilter, the wand, a litre of hot water into the soak tub
+  shutdown:
+    status: covered
+    note: T3 + T2 → OFF; the main switch to 0 blanks the display
+  long_idle:
+    status: mechanism
+    note: the main switch to 0; the water tap and the plug are off-scene
+  espresso_ee:
+    status: covered
+    note: the dose is the grinder's 18 g (the laser mark); the switch pressed again at 60 mL
+  warm_portafilter:
+    status: covered
+    note: 45 s of water through the locked-in holder, then a 2-minute wait (a time skip)
+  grind_adjust:
+    status: mechanism
+    note: the grinder is not in the manual; ours has a collar (1–16) and the shot's verdict (too fast / in range / choked)
+  steam_milk:
+    status: mechanism
+    note: the purge, the jug under the wand, 65 °C by waiting; raising and lowering the pitcher is not modelled (foam by time)
+  cappuccino:
+    status: covered
+    note: a double into the mug, thick foam, the milk poured on the shot
+  hot_water_tea:
+    status: covered
+    note: the HOT WATER key on and off at 200 mL
+  backflush:
+    status: covered
+    note: powder in the blind filter, three runs of the switch until clear, a rinse through the basket
+  clean_filters:
+    status: covered
+    note: 30 minutes in the soak tub (hot water + powder), scrubbed, water through the group, a shot to clear the taste (the manual's cloth or brush)
+  clean_drain_tray:
+    status: mechanism
+    note: the grill lifted (4 cm, not carried off), the tray slid out and emptied, both scrubbed where they stand, the well wiped (the spoon is not modelled)
+  clean_body:
+    status: covered
+    note: the cloth over the body and the counter
+  clean_nozzles:
+    status: covered
+    note: the wand wiped, a burst of steam, the hot water wand wiped
+  idle_flush:
+    status: covered
+    note: as flush_after_install
+  check_pump_pressure:
+    status: covered
+    note: 'the gauge read during a shot: 9 bar on the pump scale'
+  set_coffee_temperature:
+    status: covered
+    note: T3 held, PrG → Cb → tC, T3, ±0.5 °C steps, T3, End
+  coffee_boiler_enable:
+    status: covered
+    note: the Cb page toggled on / oFF
+  app_connect:
+    status: covered
+    note: the AP page toggled on / oFF (the pairing itself is off-scene)

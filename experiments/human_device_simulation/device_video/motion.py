@@ -56,7 +56,7 @@ INSIDE_FRONT_CLEAR_M = 0.01              # … unless, on a device in PROP_PLANN
                                          # and through its right pillar — to and from hot_water_place, and likewise to cradle_rest / scale_place):
                                          # then the carry is planned for the prop (`_inside_prop_path`), its bbox this far in front while it moves
                                          # sideways
-PROP_PLANNED_INSIDE_DEVICES = ("coffee_machine",)   # device_id. Not the induction range (its zones are on the open cooktop: the saucepan's
+PROP_PLANNED_INSIDE_DEVICES = ("coffee_machine", "linea_classic")   # device_id. Not the induction range (its zones are on the open cooktop: the saucepan's
                                          # body passes over the glass, 0.08 m up) nor the printer (paper_stack_desk → paper_stack_place): their
                                          # hand-planned carries also leave the prop behind the device front, but their published runs must compile
                                          # byte-identically (ruling, plan 3 Task 2). The microwave cavity's carries (mug, bowl) clear it as planned

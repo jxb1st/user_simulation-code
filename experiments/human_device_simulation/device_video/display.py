@@ -21,7 +21,7 @@ from pathlib import Path
 SEG = {"0": "abcdef", "1": "bc", "2": "abdeg", "3": "abcdg", "4": "bcfg", "5": "acdfg", "6": "acdefg", "7": "abc", "8": "abcdefg",
        "9": "abcdfg", " ": "", "-": "g", "_": "d", "A": "abcefg", "b": "cdefg", "C": "adef", "c": "deg", "d": "bcdeg", "E": "adefg",
        "F": "aefg", "H": "bcefg", "h": "cefg", "I": "bc", "J": "bcd", "L": "def", "n": "ceg", "o": "cdeg", "P": "abefg", "r": "eg",
-       "S": "acdfg", "t": "defg", "U": "bcdef", "u": "cde", "y": "bcdfg", "°": "abfg"}
+       "S": "acdfg", "t": "defg", "U": "bcdef", "u": "cde", "y": "bcdfg", "°": "abfg", "G": "acdef", "k": "cefg"}   # G / k: the Linea's menu (PrG, CLk)
 
 
 def seven_segment_image(text, size=(600, 260), on=(90, 170, 255, 255), off=(0, 0, 0, 0)):

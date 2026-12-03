@@ -1,0 +1,466 @@
+# Each real video re-enacted as a program of our sentences (the `covered` and `mechanism` entries of coverage/mapping.yaml in the video's
+# order) plus what the video leaves implicit: the start state, sentences before the first step (prepend) and after a given real step
+# (insert). GENERATED from coverage/mapping_data.py. Programs: config/programs/real_<slug>.yaml by `python -m coverage.reenact build`.
+videos:
+  pUqou-7u9u0:
+    slug: clean_groups_s
+    goal: 'Cleaning the group (Classic S tutorial): powder into the blind filter, the portafilter locked in, the cleaning runs'
+    prepend:
+    - move the 2 cup basket on the top deck
+    - move the blind filter into the basket holder
+    insert:
+      3:
+      - wait 15 seconds
+      4:
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      - unlock the portafilter
+      - move the blind filter back where it was
+      - move the 2 cup basket into the basket holder
+  PXMrv3xW8d8:
+    slug: backflush_s
+    goal: 'Backflush cleaning (Classic S): the blind filter and powder locked in, the pump run against it, foam into the drain'
+    prepend:
+    - move the 2 cup basket on the top deck
+    - move the blind filter into the basket holder
+    insert:
+      5:
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      - unlock the portafilter
+      - move the blind filter back where it was
+      - move the 2 cup basket into the basket holder
+  vguDWC6ns8k:
+    slug: pump_pressure
+    goal: 'The pump pressure setting (Classic S tutorial): continuous brew on, the gauge read at 9 bar, off (the wrench work is a technician''s)'
+    start_state:
+      ledger:
+        portafilter:
+          contents:
+            grounds: 18.0
+          flags:
+            locked: true
+            tamped: true
+      at:
+        portafilter: group_locked
+      device:
+        tamped_kpa: 15
+    insert:
+      2:
+      - check the pressure gauge
+      - wait 8 seconds
+  azGCZvbUY20:
+    slug: drain_tray_pb
+    goal: 'Removing and cleaning the drain tray (Linea PB tutorial): the portafilter out, the grill off, the tray out, rinsed, back'
+    start_state:
+      ledger:
+        portafilter: &id001
+          flags:
+            locked: true
+        drip_tray:
+          contents:
+            water: 200.0
+      at: &id002
+        portafilter: group_locked
+    insert:
+      4:
+      - pour everything from the drip tray into the sink
+  OECs0QQdfDU:
+    slug: clean_groups_classic
+    goal: 'Cleaning the groups (Linea Classic tutorial): the blind filter, powder, two runs of the brew switch, the portafilter emptied and locked back'
+    prepend:
+    - move the 2 cup basket on the top deck
+    insert:
+      4:
+      - wait 5 seconds
+      5:
+      - wait 3 seconds
+      6:
+      - wait 5 seconds
+  wBaOxqUkQ_k:
+    slug: barista_menu
+    goal: 'The barista menu (Classic S tutorial): PrG, Cb on / oFF, tC 94.5 / 93.6, AP, End — on the EE''s keypad under the machine'
+    insert:
+      8:
+      - read the display
+      18:
+      - read the display
+  5X8NrR5NRxg:
+    slug: linea_ee_latte
+    goal: 'A latte on a Linea EE 1-group: ground, tamped, the group flushed, the shot by the brew switch, milk steamed, poured'
+    prepend:
+    - move the portafilter into the grinder fork
+    insert:
+      1:
+      - wait until the grinder stops
+      - move the portafilter back where it was
+      4:
+      - wait 2 seconds
+      10:
+      - wait until the cup holds 60 mL of espresso
+      12:
+      - swing out the steam wand
+      14:
+      - wait until the milk reaches 65 °C
+  shnLE0wWw-M:
+    slug: linea_ee_overview
+    goal: 'A Linea EE overview: the steam valves opened and closed, the brew switches on and off, the hot water switch'
+    insert:
+      1:
+      - wait 3 seconds
+      6:
+      - wait 6 seconds
+      9:
+      - wait 3 seconds
+      12:
+      - wait 3 seconds
+      - turn the steam knob to closed
+  8iLvME66SCw:
+    slug: classic_s_tutorial_id
+    goal: 'A Classic S walk-through: the menu''s temperature, the app page, the steam knob, the main switch (the AV''s cleaning cycle and dose programming are not on the EE)'
+    insert:
+      6:
+      - press the T2 key twice
+      - press the T3 key
+      14:
+      - press the T3 key
+      16:
+      - press the T3 key
+      - press the T2 key
+      - press the T3 key
+      17:
+      - wait 2 seconds
+      19:
+      - turn the main switch to 0
+      - turn the main switch to 1
+  bk7fBPCLIDA:
+    slug: flat_white
+    goal: 'A flat white (Classic S): the cup warmed with hot water, the shot by the brew switch, the milk steamed, the wand wiped and purged, the milk poured'
+    start_state:
+      variants:
+        cup: takeaway_cup
+      ledger:
+        portafilter:
+          contents:
+            grounds: 18.0
+          flags:
+            tamped: true
+      device:
+        tamped_kpa: 15
+    prepend:
+    - move the takeaway cup under the hot water wand
+    insert:
+      1:
+      - wait 3 seconds
+      4:
+      - move the takeaway cup back where it was
+      7:
+      - wait until the takeaway cup holds 60 mL of espresso
+      - press the BREW switch
+      12:
+      - wait 2 seconds
+      13:
+      - swing out the steam wand
+      15:
+      - wait until the milk is velvety
+      17:
+      - swing in the steam wand
+      19:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      21:
+      - tap the jug on the counter
+      22:
+      - serve the takeaway cup
+  jPzoy-wWwXY:
+    slug: cappuccino_pumphouse
+    goal: 'A cappuccino on a Linea (Pumphouse): beans weighed and ground, the shot by the brew switch, the milk steamed to 145 °F, latte art'
+    start_state:
+      variants:
+        cup: latte_mug
+      ledger: &id003
+        portafilter: *id001
+      at: *id002
+    prepend:
+    - move the hopper lid on the top deck
+    insert:
+      3:
+      - move the hopper lid back where it was
+      6:
+      - move the portafilter into the grinder fork
+      7:
+      - wait until the grinder stops
+      - move the portafilter back where it was
+      13:
+      - wait until the latte mug holds 60 mL of espresso
+      15:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      - swing out the steam wand
+      - move the jug under the steam wand
+      16:
+      - wait until the milk reaches 63 °C
+      17:
+      - move the jug beside the machine
+      - swing in the steam wand
+      19:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      20:
+      - swirl the jug
+  TU94OUy-40Y:
+    slug: backflush_allegro
+    goal: 'Backflushing (Allegro): the basket and portafilter soaked, the group scrubbed, powder in the blind filter, cycles of the brew switch, a rinse'
+    start_state: &id004
+      ledger: *id003
+      at: *id002
+    prepend:
+    - move the soak tub under the hot water wand
+    - press the HOT WATER key
+    - wait until the soak tub holds 400 mL of hot water for at most 40 seconds
+    - press the HOT WATER key
+    - move the soak tub back where it was
+    - pour 10 g of detergent from the detergent into the soak tub
+    insert:
+      3:
+      - soak the portafilter in the soak tub
+      4:
+      - wait 3 seconds
+      6:
+      - move the portafilter back where it was
+      - move the blind filter into the basket holder
+      9:
+      - wait 5 seconds
+      10:
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      12:
+      - wait 3 seconds
+      16:
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      18:
+      - wait 3 seconds
+      25:
+      - move the 2 cup basket into the basket holder
+      27:
+      - wait 5 seconds
+  zWN7oSNyJtY:
+    slug: preinfusion_av
+    goal: 'Pre-infusion on an AV Classic S (a key held while the main switch goes on): on the EE only the main switch, the heating and the brew switch are ours'
+    start_state: *id004
+    insert:
+      3: &id005
+      - press the T2 key
+      - wait until the machine is ready
+      6: *id005
+      7:
+      - wait 5 seconds
+      - press the BREW switch
+      12: *id005
+      15: *id005
+      16:
+      - wait 5 seconds
+      - press the BREW switch
+      23:
+      - press the T3 key
+      24:
+      - wait 5 seconds
+      - press the BREW switch
+  _yJBJ1HI27c:
+    slug: classic_s_full
+    goal: 'The Classic S full tutorial: the barista menu, dose programming (AV), the pump pressure, cleaning the group, soaking the parts, the steam wand, the drain tray, the gasket'
+    start_state:
+      ledger:
+        drip_tray:
+          contents:
+            water: 200.0
+    insert:
+      8:
+      - read the display
+      22:
+      - wait 10 seconds
+      23:
+      - press the T2 key 4 times
+      - press the T3 key
+      25:
+      - check the pressure gauge
+      - wait 5 seconds
+      29:
+      - unlock the portafilter
+      - move the 2 cup basket on the top deck
+      - move the blind filter into the basket holder
+      32:
+      - wait 15 seconds
+      33:
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      40:
+      - press the HOT WATER key
+      - wait until the soak tub holds 400 mL of hot water for at most 40 seconds
+      - press the HOT WATER key
+      - move the soak tub back where it was
+      - soak the 2 cup basket in the soak tub for 30 minutes
+      - soak the portafilter in the soak tub for 30 minutes
+      - wait 30 minutes
+      - move the portafilter back where it was
+      - move the 2 cup basket into the basket holder
+      44:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      - pour 150 mL of milk from the milk carton into the jug
+      - swing out the steam wand
+      45:
+      - turn the steam knob to open
+      - wait until the milk is velvety
+      46:
+      - move the jug beside the machine
+      - swing in the steam wand
+      48:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      50:
+      - pour everything from the drip tray into the sink
+      52:
+      - wash the drain grill
+  z0fpWwKoQto:
+    slug: classic_full
+    goal: 'The Linea Classic full tutorial: switching on, the PID temperature, shots and doses (AV), pre-infusion, hot water, the pump pressure, cleaning, soaking, the wand, the tray, the gasket'
+    start_state:
+      device:
+        main_on: false
+        tamped_kpa: 15
+      ledger:
+        portafilter:
+          contents:
+            grounds: 18.0
+          flags:
+            tamped: true
+        drip_tray:
+          contents:
+            water: 200.0
+    insert:
+      2:
+      - wait until the machine is ready
+      8:
+      - slide out the drip tray
+      - slide in the drip tray
+      - close the drain grill
+      9:
+      - press the T2 key twice
+      - press the T3 key
+      - press the T2 key twice
+      10:
+      - press the T2 key twice
+      - press the T3 key
+      14:
+      - wait until the cup holds 60 mL of espresso
+      20:
+      - wait 10 seconds
+      21:
+      - wait 3 seconds
+      25: *id005
+      26:
+      - turn the main switch to 1
+      - press the T2 key
+      - wait until the machine is ready
+      27:
+      - wait 5 seconds
+      31: *id005
+      32:
+      - turn the main switch to 1
+      - press the T2 key
+      - wait until the machine is ready
+      33:
+      - wait 5 seconds
+      36:
+      - wait 3 seconds
+      39:
+      - wait 5 seconds
+      44:
+      - check the pressure gauge
+      - wait 3 seconds
+      47:
+      - unlock the portafilter
+      - move the portafilter on the knock box
+      - knock out the puck
+      - move the portafilter back where it was
+      - move the 2 cup basket on the top deck
+      51:
+      - wait 15 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      - wait 5 seconds
+      - press the BREW switch
+      - wait 15 seconds
+      - press the BREW switch
+      53:
+      - wait 2 seconds
+      - press the BREW switch
+      63:
+      - press the HOT WATER key
+      - wait until the soak tub holds 400 mL of hot water for at most 40 seconds
+      - press the HOT WATER key
+      - move the soak tub back where it was
+      - soak the 2 cup basket in the soak tub for 30 minutes
+      - soak the portafilter in the soak tub for 30 minutes
+      - wait 30 minutes
+      - move the portafilter back where it was
+      - move the 2 cup basket into the basket holder
+      68:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      - wipe the steam wand with the cloth
+      - pour 150 mL of milk from the milk carton into the jug
+      - swing out the steam wand
+      70:
+      - wait 3 seconds
+      72:
+      - swing in the steam wand
+      74:
+      - wait 2 seconds
+      - turn the steam knob to closed
+      75:
+      - slide out the drip tray
+      76:
+      - pour everything from the drip tray into the sink
+      78:
+      - close the drain grill

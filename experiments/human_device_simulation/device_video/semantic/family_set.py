@@ -35,9 +35,9 @@ SLOT_PATTERNS = {
     "substance": r"[a-z ]+?",
     "pourqty": r"(?:up to )?\d+(?:\.\d+)?\s*(?:mL|ml|g|kg|scoops?|tablets?|pucks?)|everything|all|half",
     "manner": r"slowly",
-    "k1": r"(?:the )?(?:1 CUP|2 CUP|POWER|PROGRAM|FILTER SIZE)(?: key)?",       # coffee_manual_coverage batch 4: keys pressed together
-    "k2": r"(?:the )?(?:1 CUP|2 CUP|POWER|PROGRAM|FILTER SIZE)(?: keys?)?",
-    "k3": r"(?:the )?(?:1 CUP|2 CUP|POWER|PROGRAM|FILTER SIZE)(?: keys?)?",
+    "k1": r"(?:the )?(?:1 CUP|2 CUP|POWER|PROGRAM|FILTER SIZE|T1|T2|T3|BREW|HOT WATER)(?: key)?",       # coffee_manual_coverage batch 4: keys pressed together;
+    "k2": r"(?:the )?(?:1 CUP|2 CUP|POWER|PROGRAM|FILTER SIZE|T1|T2|T3|BREW|HOT WATER)(?: keys?)?",     # T1–T3 / BREW / HOT WATER: the Linea station
+    "k3": r"(?:the )?(?:1 CUP|2 CUP|POWER|PROGRAM|FILTER SIZE|T1|T2|T3|BREW|HOT WATER)(?: keys?)?",
 }
 _TOKEN_RE = re.compile(r"<(\w+)>|\(|\)\?")      # a slot, the opening and the closing of an optional group
 

@@ -766,6 +766,44 @@ def cleaning_tool():
     return o
 
 
+# ---- allen_espresso_room (2026-12-03): the Linea Classic S station's blind filter, the espresso cleaning powder and the soaking container
+def blind_filter():
+    """The blind (blank) filter basket for backflushing: the 2-cup basket's size with a solid dark floor, no holes; the cleaning powder
+    dosed into it shows as a pale pile (state effect fx_blind_filter_powder). Origin: bottom centre."""
+    steel = bpy.data.materials.get("prop.steel") or mat("prop.steel", (0.70, 0.70, 0.71), 0.30)
+    h = 0.024
+    prof = [(0.0, 0.0), (BASKET_R - 0.004, 0.0), (BASKET_R, 0.003), (BASKET_R, h), (BASKET_R - 0.001, h), (BASKET_R - 0.001, 0.002), (0.0, 0.002)]
+    o = new_obj("prop.blind_filter", lathe(prof, 40), steel)
+    dark = _mat_cached("prop.blind_floor", (0.12, 0.12, 0.13), 0.7)
+    _child(o, "floor", lathe([(0.0, 0.002), (BASKET_R - 0.0015, 0.002), (BASKET_R - 0.0015, 0.0075), (0.0, 0.0075)], 40), dark)
+    powder = _mat_cached("prop.fx_powder", (0.93, 0.93, 0.89), 0.9)
+    fx_child(o, "fx_blind_filter_powder", column(BASKET_R - 0.004, 0.0075, 0.0115), powder)
+    return o
+
+
+def detergent():
+    """A tub of espresso cleaning powder (white, red lid), r 35 mm, 90 mm tall; a powder stream when tipped. Origin: bottom centre."""
+    white = _mat_cached("prop.tub", (0.94, 0.94, 0.95), 0.4)
+    red = _mat_cached("prop.tub_lid_red", (0.75, 0.12, 0.10), 0.4)
+    o = new_obj("prop.detergent", lathe([(0.0, 0.0), (0.034, 0.0), (0.035, 0.002), (0.035, 0.078), (0.0, 0.078)], 32), white)
+    _child(o, "lid", lathe([(0.0, 0.078), (0.036, 0.078), (0.036, 0.090), (0.0, 0.090)], 32), red)
+    _child(o, "label", lathe([(0.0352, 0.020), (0.0355, 0.020), (0.0355, 0.060), (0.0352, 0.060)], 32), red)
+    powder = _mat_cached("prop.fx_powder", (0.93, 0.93, 0.89), 0.9)
+    stream(o, "detergent", (-0.035, 0.0, 0.090), (-1.0, 0.0, -1.2), length=0.03, r=0.005, material=powder)
+    return o
+
+
+def soak_tub():
+    """A heat-resistant soaking container (grey plastic, r 70 mm, 75 mm tall) with a water fill column and a pour stream. Origin: bottom centre."""
+    grey = _mat_cached("prop.soak_tub", (0.62, 0.64, 0.66), 0.35)
+    prof = [(0.0, 0.0), (0.065, 0.0), (0.069, 0.004), (0.070, 0.075), (0.0675, 0.075), (0.0665, 0.006), (0.0, 0.006)]
+    o = new_obj("prop.soak_tub", lathe(prof, 48), grey)
+    L = liquids()
+    fill_column(o, "soak_tub", 0.065, 0.006, 0.070, L["water"])
+    stream(o, "soak_tub", (-0.069, 0.0, 0.073), (-1.0, 0.0, -1.2), r=0.005, material=L["water"])
+    return o
+
+
 def bbox(o):
     pts = [ob.matrix_world @ Vector(c) for ob in [o] + list(o.children) for c in ob.bound_box]
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
@@ -776,7 +814,8 @@ def bbox_visible(o):
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
 
 
-NEW_GRASPS = {"cloth": {"top": [0.0, 0.0, 0.012]}, "cleaning_disc": {"rim": [0.031, 0.0, 0.021]}, "tablet_tub": {"body": [0.022, 0.0, 0.035]},
+NEW_GRASPS = {"blind_filter": {"rim": [0.0265, 0.0, 0.022]}, "detergent": {"body": [0.035, 0.0, 0.045]}, "soak_tub": {"rim": [0.070, 0.0, 0.070]},   # allen_espresso_room
+              "cloth": {"top": [0.0, 0.0, 0.012]}, "cleaning_disc": {"rim": [0.031, 0.0, 0.021]}, "tablet_tub": {"body": [0.022, 0.0, 0.035]},
               "descaler": {"neck": [0.012, 0.0, 0.165]}, "wdt_tool": {"handle": [0.010, 0.0, 0.075]}, "filter_cartridge": {"top": [0.0, 0.0, 0.089]},
               "filter_cartridge_new": {"top": [0.0, 0.0, 0.089]}, "grinder_brush": {"handle": [0.045, 0.0, 0.013]}, "glass_cup": {"side": [0.035, 0.0, 0.060]},
               "hopper": {"collar": [0.0, -0.061, 0.050]}, "hopper_lid": {"knob": [0.0, 0.0, 0.016]}, "burr": {"ring": [0.030, 0.0, 0.021]},
@@ -801,12 +840,13 @@ def main():
              "basket_single_1": basket("basket_single_1", 0.020, False), "basket_single_2": basket("basket_single_2", 0.024, False),
              "basket_dual_1": basket("basket_dual_1", 0.020, True), "basket_dual_2": basket("basket_dual_2", 0.024, True),
              "razor": razor(), "dosing_funnel": dosing_funnel(), "filter_holder": filter_holder(), "cleaning_tool": cleaning_tool(),
-             "latte_mug": latte_mug(), "takeaway_cup": takeaway_cup()}
+             "latte_mug": latte_mug(), "takeaway_cup": takeaway_cup(),
+             "blind_filter": blind_filter(), "detergent": detergent(), "soak_tub": soak_tub()}      # allen_espresso_room (2026-12-03)
     for k, m in (("bowl", 0.35), ("mug", 0.3), ("paper_stack_desk", 0.5), ("portafilter", 0.45), ("tamper", 0.25), ("jug", 0.30), ("cup", 0.12), ("saucepan", 0.9), ("stockpot", 1.4),
                  ("bean_bag", 0.30), ("dosing_cup", 0.12), ("glass", 0.25), ("ice_bucket", 0.60), ("scoop", 0.08), ("milk_carton", 1.05), ("water_pitcher", 0.55), ("knock_box", 1.20),
                  ("cloth", 0.05), ("cleaning_disc", 0.04), ("tablet_tub", 0.12), ("descaler", 0.55), ("wdt_tool", 0.03), ("filter_cartridge", 0.06), ("filter_cartridge_new", 0.05),
                  ("grinder_brush", 0.03), ("glass_cup", 0.20), ("sink", 6.0), ("hopper", 0.25), ("hopper_lid", 0.05), ("burr", 0.08),
-                 ("basket_single_1", 0.03), ("basket_single_2", 0.035), ("basket_dual_1", 0.035), ("basket_dual_2", 0.04), ("razor", 0.05), ("dosing_funnel", 0.06), ("filter_holder", 0.04), ("cleaning_tool", 0.03), ("latte_mug", 0.30), ("takeaway_cup", 0.05)):
+                 ("basket_single_1", 0.03), ("basket_single_2", 0.035), ("basket_dual_1", 0.035), ("basket_dual_2", 0.04), ("razor", 0.05), ("dosing_funnel", 0.06), ("filter_holder", 0.04), ("cleaning_tool", 0.03), ("latte_mug", 0.30), ("takeaway_cup", 0.05), ("blind_filter", 0.04), ("detergent", 0.45), ("soak_tub", 0.25)):
         props[k]["mass_kg"] = m
     bpy.context.view_layer.update()
     measured = {}

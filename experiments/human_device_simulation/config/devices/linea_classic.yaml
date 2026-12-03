@@ -1,0 +1,852 @@
+# linea_classic device adapter - GENERATED from the measured JSON by `python -m device_video.linea_classic yaml`.
+# Device frame: metres, origin at the shell bbox centre, +Z up, front faces -Y, steam side +X. Keys: 2 mm chrome push buttons (slide +Y,
+# face normal -Y); steam knob / main switch / grind collar: hinges; steam wand: hinge about +Z (negative = swung out); drip tray: slide -Y;
+# drain grill: slide +Z (lifted off). The grinder stands right of the machine as part of the station (its hopper, lid and burr are props).
+device_id: linea_classic
+source_asset: 'procedural (blender/build_linea_classic.py): a La Marzocco Linea Classic S 1-group EE-style espresso machine (plumbed in, no grinder,
+  brew switch, hot water key, half-turn steam knob, main switch, T1/T2/T3 keypad, 7-segment display, two-scale gauge) with a separate on-demand
+  grinder, laid out after the official manual and product page; no manufacturer accuracy claimed (allen_espresso_room, 2026-12-03)'
+scene_blend: /gpfs/scrubbed/jxb1st/human_device/assets/processed/linea_classic/linea_classic.blend
+measured_json: /gpfs/scrubbed/jxb1st/human_device/assets/processed/linea_classic/linea_classic.measured.json
+generated_by: python -m device_video.linea_classic yaml (do not edit numbers by hand)
+units: meters
+frame:
+  front: -Y
+  up: +Z
+  steam_side: +X
+bbox:
+  min:
+  - -0.2475
+  - -0.268
+  - -0.234
+  max:
+  - 0.245
+  - 0.26
+  - 0.234
+placement:
+  bottom_offset_m: 0.234
+parts:
+  body:
+    blender_objects:
+    - dev.linea_classic.object.alcove_back
+    - dev.linea_classic.object.alcove_floor
+    - dev.linea_classic.object.band_print
+    - dev.linea_classic.object.band_seam
+    - dev.linea_classic.object.btn_brew_bezel
+    - dev.linea_classic.object.btn_hot_water_bezel
+    - dev.linea_classic.object.btn_t1_bezel
+    - dev.linea_classic.object.btn_t2_bezel
+    - dev.linea_classic.object.btn_t3_bezel
+    - dev.linea_classic.object.cord
+    - dev.linea_classic.object.deck_rail_back
+    - dev.linea_classic.object.deck_rail_l
+    - dev.linea_classic.object.deck_rail_r
+    - dev.linea_classic.object.display
+    - dev.linea_classic.object.display_bezel
+    - dev.linea_classic.object.drain_line
+    - dev.linea_classic.object.foot_-1_-1
+    - dev.linea_classic.object.foot_-1_1
+    - dev.linea_classic.object.foot_1_-1
+    - dev.linea_classic.object.foot_1_1
+    - dev.linea_classic.object.fork_bar
+    - dev.linea_classic.object.fork_prong_l
+    - dev.linea_classic.object.fork_prong_r
+    - dev.linea_classic.object.gauge_bezel
+    - dev.linea_classic.object.gauge_boiler_needle
+    - dev.linea_classic.object.gauge_face
+    - dev.linea_classic.object.grind_print
+    - dev.linea_classic.object.grinder_base
+    - dev.linea_classic.object.grinder_body
+    - dev.linea_classic.object.grinder_chute
+    - dev.linea_classic.object.grinder_outlet
+    - dev.linea_classic.object.group_collar
+    - dev.linea_classic.object.group_head
+    - dev.linea_classic.object.group_screen
+    - dev.linea_classic.object.hopper_base
+    - dev.linea_classic.object.hot_water_nozzle
+    - dev.linea_classic.object.hot_water_wand
+    - dev.linea_classic.object.keypad_box
+    - dev.linea_classic.object.keypad_print
+    - dev.linea_classic.object.led_brew
+    - dev.linea_classic.object.main_ring
+    - dev.linea_classic.object.shell
+    - dev.linea_classic.object.steam_ring
+    - dev.linea_classic.object.throat_floor
+    - dev.linea_classic.object.top_deck
+    - dev.linea_classic.object.wand_mount
+    - dev.linea_classic.object.water_line
+    joint: null
+    display_pos_m:
+    - 0.105
+    - -0.2611
+    - 0.147
+  btn_hot_water:
+    blender_objects:
+    - dev.linea_classic.btn_hot_water.cap
+    pivot_object: dev.linea_classic.btn_hot_water.pivot.btn_hot_water_slide
+    joint_name: btn_hot_water_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.19
+    - -0.26
+    - 0.147
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.201
+      - -0.268
+      - 0.136
+      max:
+      - -0.179
+      - -0.26
+      - 0.158
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: HOT WATER
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: &id001
+      - 0.0
+      - 0.0
+      - 0.05
+    mechanism_default: contact_dynamics
+  btn_brew:
+    blender_objects:
+    - dev.linea_classic.btn_brew.cap
+    pivot_object: dev.linea_classic.btn_brew.pivot.btn_brew_slide
+    joint_name: btn_brew_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.0
+    - -0.26
+    - 0.147
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.012
+      - -0.268
+      - 0.135
+      max:
+      - 0.012
+      - -0.26
+      - 0.159
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: BREW
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_t1:
+    blender_objects:
+    - dev.linea_classic.btn_t1.cap
+    pivot_object: dev.linea_classic.btn_t1.pivot.btn_t1_slide
+    joint_name: btn_t1_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.232
+    - -0.26
+    - -0.192
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.237
+      - -0.268
+      - -0.197
+      max:
+      - -0.227
+      - -0.26
+      - -0.187
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: T1
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_t2:
+    blender_objects:
+    - dev.linea_classic.btn_t2.cap
+    pivot_object: dev.linea_classic.btn_t2.pivot.btn_t2_slide
+    joint_name: btn_t2_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.21
+    - -0.26
+    - -0.192
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.215
+      - -0.268
+      - -0.197
+      max:
+      - -0.205
+      - -0.26
+      - -0.187
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: T2
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  btn_t3:
+    blender_objects:
+    - dev.linea_classic.btn_t3.cap
+    pivot_object: dev.linea_classic.btn_t3.pivot.btn_t3_slide
+    joint_name: btn_t3_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.188
+    - -0.26
+    - -0.192
+    joint_range_m:
+    - 0.0
+    - 0.002
+    face_bbox:
+      min:
+      - -0.193
+      - -0.268
+      - -0.197
+      max:
+      - -0.183
+      - -0.26
+      - -0.187
+    face_normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    label: T3
+    physics:
+      spring_n_per_m: 800.0
+      damping_n_s_per_m: 3.0
+      mass_kg: 0.006
+      min_travel_m: 0.0014
+      activation_m: 0.0012
+      max_penetration_m: 0.0012
+      negative_offset_m: *id001
+    mechanism_default: contact_dynamics
+  steam_knob:
+    blender_objects:
+    - dev.linea_classic.steam_knob.knob
+    - dev.linea_classic.steam_knob.pointer
+    pivot_object: dev.linea_classic.steam_knob.pivot.steam_knob_turn
+    joint_name: steam_knob_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.2
+    - -0.26
+    - 0.147
+    joint_range_rad:
+    - 0.0
+    - 1.6
+    mechanism_default: assisted_grasp
+  main_switch:
+    blender_objects:
+    - dev.linea_classic.main_switch.knob
+    - dev.linea_classic.main_switch.pointer
+    pivot_object: dev.linea_classic.main_switch.pivot.main_switch_turn
+    joint_name: main_switch_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.2
+    - -0.26
+    - -0.112
+    joint_range_rad:
+    - -1.22
+    - 0.0
+    mechanism_default: assisted_grasp
+  grind_size:
+    blender_objects:
+    - dev.linea_classic.grind_size.collar
+    - dev.linea_classic.grind_size.tab
+    pivot_object: dev.linea_classic.grind_size.pivot.grind_size_turn
+    joint_name: grind_size_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - 0.365
+    - -0.16
+    - 0.122
+    joint_range_rad:
+    - -2.1
+    - 2.1
+    mechanism_default: assisted_grasp
+  gauge_needle:
+    blender_objects:
+    - dev.linea_classic.gauge_needle.hub
+    - dev.linea_classic.gauge_needle.needle
+    pivot_object: dev.linea_classic.gauge_needle.pivot.gauge_needle_turn
+    joint_name: gauge_needle_turn
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 1.0
+    - 0.0
+    joint_pivot_m:
+    - -0.105
+    - -0.263
+    - 0.147
+    joint_range_rad:
+    - 0.0
+    - 2.4
+    mechanism_default: illustrative_effect
+    effect_profile:
+      to: 2.09
+      ramp_s: 2.0
+      mechanism: illustrative_effect
+  steam_wand:
+    blender_objects:
+    - dev.linea_classic.steam_wand.ball
+    - dev.linea_classic.steam_wand.grip
+    - dev.linea_classic.steam_wand.tube
+    pivot_object: dev.linea_classic.steam_wand.pivot.steam_wand_swing
+    joint_name: steam_wand_swing
+    joint_type: hinge
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - 0.19
+    - -0.272
+    - 0.072
+    joint_range_rad:
+    - -1.0
+    - 0.0
+    mechanism_default: assisted_grasp
+  drip_tray:
+    blender_objects:
+    - dev.linea_classic.drip_tray.lip
+    - dev.linea_classic.drip_tray.tray
+    pivot_object: dev.linea_classic.drip_tray.pivot.drip_tray_slide
+    joint_name: drip_tray_slide
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    joint_pivot_m:
+    - 0.02
+    - -0.26
+    - -0.1995
+    joint_range_m:
+    - 0.0
+    - 0.12
+    mechanism_default: assisted_grasp
+  drain_grill:
+    blender_objects:
+    - dev.linea_classic.drain_grill.grill
+    - dev.linea_classic.drain_grill.handle
+    pivot_object: dev.linea_classic.drain_grill.pivot.drain_grill_lift
+    joint_name: drain_grill_lift
+    joint_type: slide
+    joint_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    joint_pivot_m:
+    - 0.02
+    - -0.185
+    - -0.174
+    joint_range_m:
+    - 0.0
+    - 0.04
+    mechanism_default: assisted_grasp
+anchors:
+  btn_hot_water_face:
+    parent_part: body
+    position_m:
+    - -0.19
+    - -0.268
+    - 0.147
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_brew_face:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.268
+    - 0.147
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_t1_face:
+    parent_part: body
+    position_m:
+    - -0.232
+    - -0.268
+    - -0.192
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_t2_face:
+    parent_part: body
+    position_m:
+    - -0.21
+    - -0.268
+    - -0.192
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  btn_t3_face:
+    parent_part: body
+    position_m:
+    - -0.188
+    - -0.268
+    - -0.192
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: index_point
+  steam_knob_grip:
+    parent_part: body
+    position_m:
+    - 0.2
+    - -0.276
+    - 0.147
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+  main_switch_grip:
+    parent_part: body
+    position_m:
+    - -0.2
+    - -0.272
+    - -0.112
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+  grind_size_grip:
+    parent_part: body
+    position_m:
+    - 0.365
+    - -0.267
+    - 0.122
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch_side
+  wand_grip:
+    parent_part: steam_wand
+    position_m:
+    - 0.20294
+    - -0.272
+    - 0.0237
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+  wand_tip_seat:
+    parent_part: steam_wand
+    position_m:
+    - 0.25082
+    - -0.272
+    - -0.15499
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.06
+    grip_template: pinch
+    note: 'the wand''s tip: the cleaning tool works here'
+  gauge_face:
+    parent_part: body
+    position_m:
+    - -0.105
+    - -0.263
+    - 0.147
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    note: 'the two-scale pressure gauge''s face: a camera subject, not a hand target'
+  display_face:
+    parent_part: body
+    position_m:
+    - 0.105
+    - -0.2611
+    - 0.147
+    normal_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    note: 'the digital display: a camera subject (the temperature, OFF, the menu), not a hand target'
+  tray_lip:
+    parent_part: drip_tray
+    position_m:
+    - 0.02
+    - -0.266
+    - -0.186
+    approach_dir_world:
+    - 0.0
+    - -1.0
+    - 0.0
+    approach_distance_m: 0.08
+    grip_template: bar_hook
+  grill_handle:
+    parent_part: drain_grill
+    position_m:
+    - 0.02
+    - -0.246
+    - -0.152
+    approach_dir_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    handle_axis_world:
+    - 0.0
+    - 0.0
+    - 1.0
+    approach_distance_m: 0.08
+    grip_template: knob_grip
+  cradle_rest:
+    parent_part: body
+    position_m:
+    - 0.365
+    - -0.31
+    - -0.155
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  group_locked:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.1925
+    - -0.101
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  cup_place:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.1985
+    - -0.174
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  hot_water_place:
+    parent_part: body
+    position_m:
+    - -0.145
+    - -0.21
+    - -0.174
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  deck_place:
+    parent_part: body
+    position_m:
+    - 0.0
+    - -0.1
+    - 0.225
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  hopper_fill:
+    parent_part: body
+    position_m:
+    - 0.365
+    - -0.16
+    - 0.29
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    on_object: hopper
+  burr_seat:
+    parent_part: body
+    position_m:
+    - 0.365
+    - -0.16
+    - 0.12
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  top_shelf:
+    parent_part: body
+    position_m:
+    - 0.16
+    - -0.17
+    - 0.225
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  deck_end_left:
+    parent_part: body
+    position_m:
+    - -0.16
+    - -0.17
+    - 0.225
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  top_strip:
+    parent_part: body
+    position_m:
+    - 0.0
+    - 0.05
+    - 0.225
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  drain_well:
+    parent_part: body
+    position_m:
+    - 0.02
+    - -0.22
+    - -0.218
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  hopper_seat:
+    parent_part: body
+    position_m:
+    - 0.365
+    - -0.16
+    - 0.15
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    twist_rad: 0.5
+  jug_place:
+    parent_part: body
+    position_m:
+    - 0.2402
+    - -0.30634
+    - -0.234
+    rotation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    note: under the wand tip swung to -0.6 rad
+displays:
+  display:
+    material: linea_display
+    size:
+    - 600
+    - 260
+    color:
+    - 255
+    - 110
+    - 40
+    idle: '93.5'
+    default: true
+fills:
+  fx_tray_fill: 0.03
+illustrative_effects:
+  fx_grind:
+    blender_objects:
+    - dev.linea_classic.object.fx_grind_grounds
+    note: grounds appear in the basket under the grinder's chute while grinding
+  fx_brew:
+    blender_objects:
+    - dev.linea_classic.object.fx_brew_crema_l
+    - dev.linea_classic.object.fx_brew_crema_r
+    - dev.linea_classic.object.fx_brew_stream_l
+    - dev.linea_classic.object.fx_brew_stream_r
+    note: two espresso streams from the spouts; the pump needle rises (effect_profile)
+  fx_steam:
+    blender_objects:
+    - dev.linea_classic.steam_wand.fx_steam_wisp_0
+    - dev.linea_classic.steam_wand.fx_steam_wisp_1
+    note: steam wisps at the wand tip
+  fx_hot_water:
+    blender_objects:
+    - dev.linea_classic.object.fx_hot_water
+    - dev.linea_classic.object.fx_hot_water_splash
+    note: water stream from the hot water wand
+  fx_wand_milk:
+    blender_objects:
+    - dev.linea_classic.steam_wand.fx_wand_milk
+    note: dried milk film on the wand tip after steaming (state effect; wiping clears it)
+  fx_wand_tip:
+    blender_objects:
+    - dev.linea_classic.steam_wand.fx_wand_tip
+    note: the steam wand's tip, shown while screwed on (state effect)
+  fx_led_brew_on:
+    blender_objects:
+    - dev.linea_classic.object.fx_led_brew_on
+    note: the BREW switch's light, lit once the machine is heated (state effect)
+  fx_gauge_boiler_up:
+    blender_objects:
+    - dev.linea_classic.object.fx_gauge_boiler_up
+    note: the boiler needle at 1.3 bar while heated (state effect)
+  fx_tray_fill:
+    blender_objects:
+    - dev.linea_classic.drip_tray.fx_tray_fill
+    note: water level in the drip tray's basin, one column scaled per frame (level effect)
+  display:
+    note: button rings (material linea_classic_display) brighten; the display (linea_display) shows the temperature or the menu
+catalog:
+  open_pose:
+    steam_wand: -0.6
+    drip_tray: 0.05
+  view_dir:
+  - 0.9
+  - -1.2
+  - 0.55
+  parts_view_dir:
+  - 0.35
+  - -1.0
+  - 0.3
+  marker_r: 2.2
+  views:
+  - id: front
+    view_dir:
+    - 0.05
+    - -1.0
+    - 0.15
+    caption: 'front: hot water wand, group head, drip tray and grill, the upper band, the grinder'
+  - id: left
+    view_dir:
+    - -1.2
+    - -0.8
+    - 0.4
+    caption: 'left side: hot water key, gauge, main switch, keypad'
+  - id: right
+    view_dir:
+    - 1.2
+    - -0.8
+    - 0.35
+    open: true
+    caption: 'right side: steam knob, wand swung out, the grinder''s fork'
+  - id: panel
+    view_dir:
+    - 0.0
+    - -1.0
+    - 0.05
+    size:
+    - 1200
+    - 450
+    pad: 1.03
+    caption: 'upper band: HOT WATER, gauge, BREW, display, steam knob'
+    include:
+    - dev.linea_classic.btn_hot_water
+    - dev.linea_classic.btn_brew
+    - dev.linea_classic.object.band_print
+    - dev.linea_classic.object.gauge
+    - dev.linea_classic.gauge_needle
+    - dev.linea_classic.object.display
+    - dev.linea_classic.steam_knob
+    - dev.linea_classic.object.steam_ring
+    - dev.linea_classic.object.led

@@ -1,0 +1,760 @@
+# The Linea Classic S station's action-family set (allen_espresso_room, 2026-12-03): the Breville set (config/families/coffee_machine.yaml,
+# minimal-actions design 2026-10-21) with the Breville-only primitives and aliases removed (the keys, the dials, the tank, the scale, the
+# razor, the WDT tool, the date dial, the wand tip tool) and the Linea's controls added as aliases of press / turn / press_together:
+# the BREW switch, the HOT WATER key, the steam knob, the main switch, T2 (heating), T3 + T2 (OFF), T3 held (the barista menu).
+# Same syntax as the Breville's table: literal words, <slot>, (…)? for optional words; meaning = precondition → effect; view = the default sweep view.
+# Procedures (named lists of these sentences) live in config/procedures/linea_classic.yaml and never reach the parser.
+slot_text:
+  qty: 'an amount with its unit: 120 mL, 18 g, 3 scoops'
+  pourqty: an amount with its unit (120 mL, 18 g, 1 tablet), everything, half, or up to <level> — fill the destination to that level (up to 1000 mL)
+  dur: 'a duration: 3 seconds, 1.5 s, 2 min'
+  cond: 'something the machine can bring about: <container> holds <qty> of <substance> · the shot stops · the grinder stops · the machine is ready · the
+    milk is <texture> · the milk reaches <°C>'
+  manner: slowly — the milk pour at 20 mL/s and 45°; a rosetta forms on a crema shot when the jug holds at least 80 mL of foam
+  pressure: lightly | firmly | with <N> kg
+  size: 'a grind size on the grinder''s collar: a number 1–16, or fine | medium | coarse'
+  k1: 'a keypad key: T1, T2 or T3 (or BREW, HOT WATER)'
+  k2: a second panel key
+  k3: a third panel key
+  seconds: 'a hold time from 0.05 to 10 s: T3 held 3 s or longer opens the barista menu'
+families:
+- id: look_at
+  generic: true
+  view: external
+  meaning: turn head and gaze to an entity; nothing changes
+  examples:
+    accept:
+    - - look at the display
+      - ref: the display
+    - - look at the pressure gauge
+      - ref: the pressure gauge
+    refuse:
+    - read the display
+- id: read
+  generic: false
+  templates:
+  - read <ref>
+  - check <ref>
+  - what does <ref> read
+  slots:
+    ref: readable
+  meaning: '— → nothing changes; the feedback states the reading: the display (the coffee boiler temperature, OFF, the barista menu), the two-scale pressure
+    gauge (boiler / pump), the BREW light, the hopper, the drip tray, the knock box, the jug (milk, foam, °C), a cup (contents, crema, warm)'
+  view: external
+  examples:
+    accept:
+    - - read the display
+      - ref: the display
+    - - check the pressure gauge
+      - ref: the pressure gauge
+    - - what does the brew light read
+      - ref: the brew light
+    refuse:
+    - look at the display
+- id: wait
+  generic: false
+  templates:
+  - wait until <cond> for at most <dur>
+  - wait until <cond>
+  - wait <dur>
+  - wait for <dur>
+  slots:
+    dur: duration
+    cond: condition
+  meaning: time passes and every running process accrues (a shot, the grinder, hot water, steam, the heating after T2); `until` ends exactly when the condition
+    comes true, is refused at once when nothing running can bring it about, and after the cap (60 s unless given)
+  view: external
+  examples:
+    accept:
+    - - wait 3 seconds
+      - dur: 3 seconds
+    - - wait until the machine is ready
+      - cond: the machine is ready
+    - - wait until the latte mug holds 150 mL of hot water for at most 15 seconds
+      - cond: the latte mug holds 150 mL of hot water
+        dur: 15 seconds
+    refuse:
+    - brew for 15 seconds
+- id: press
+  generic: true
+  view: detail
+  meaning: 'push a key (times; held up to 10 s): BREW starts the pump and stops it when pressed again (what comes out follows the basket); HOT WATER starts
+    and stops the hot water wand; T2 starts the heating from OFF; T3 held 3 s opens the barista menu, then T2 / T1 step the pages and T3 enters'
+  examples:
+    accept:
+    - - press the BREW switch
+      - ref: the BREW switch
+    - - hold the T3 key for 3 seconds
+      - ref: the T3 key
+        hold: 3 seconds
+    - - press the T2 key twice
+      - ref: the T2 key
+        times: twice
+    refuse:
+    - tap the jug on the counter
+- id: turn
+  generic: true
+  view: detail
+  meaning: 'turn a knob to a setting: the steam knob (open, half open, closed), the main switch (0, 1), the grinder''s collar (1–16, fine / medium / coarse)'
+  examples:
+    accept:
+    - - turn the steam knob to open
+      - ref: the steam knob
+        to: open
+    - - turn the main switch to 0
+      - ref: the main switch
+        to: '0'
+    - - turn the grind size collar to 7
+      - ref: the grind size collar
+        to: '7'
+    refuse:
+    - turn the machine on
+- id: open
+  generic: true
+  view: detail
+  meaning: swing or slide a part open to a fraction / degrees / cm (steam wand 0–57°, drip tray 0–12 cm, drain grill lifted 0–4 cm)
+  examples:
+    accept:
+    - - swing out the steam wand to 40°
+      - ref: the steam wand
+        frac: 40°
+    - - slide out the drip tray
+      - ref: the drip tray
+    - - open the drain grill
+      - ref: the drain grill
+    refuse:
+    - lock the portafilter into the group head
+- id: close
+  generic: true
+  view: detail
+  meaning: the same toward the closed end
+  examples:
+    accept:
+    - - swing in the steam wand
+      - ref: the steam wand
+    - - slide in the drip tray
+      - ref: the drip tray
+    - - close the drain grill
+      - ref: the drain grill
+    refuse:
+    - swing out the steam wand
+- id: move
+  generic: true
+  view: external
+  meaning: 'pick up, carry and set down an object (back where it was returns it home); the device reacts to what lands: the group head locks the portafilter
+    (a twist), the hopper and burr seat with a twist, a basket seats in the portafilter''s holder'
+  examples:
+    accept:
+    - - move the cup under the group head
+      - obj: the cup
+        rel: under
+        place: the group head
+    - - move the portafilter into the grinder fork
+      - obj: the portafilter
+        rel: into
+        place: the grinder fork
+    - - move the portafilter back where it was
+      - obj: the portafilter
+        back: back where it was
+    - - move the jug under the steam wand
+      - obj: the jug
+        rel: under
+        place: the steam wand
+    refuse:
+    - remove the portafilter
+- id: pour
+  generic: false
+  templates:
+  - pour <pourqty> of <substance> from <src> into <dst>( <manner>)?
+  - pour <pourqty> from <src> into <dst>( <manner>)?
+  - tip <pourqty> of <substance> from <src> into <dst>
+  - tip <pourqty> from <src> into <dst>
+  - pour the <substance> from <src> into <dst>( <manner>)?
+  slots:
+    pourqty: amount
+    substance: substance
+    src: container
+    dst: container
+    manner: manner
+  meaning: 'pick the source up, tip it over the destination for the amount (what fits), set it back: everything, half, an amount, or up to a level; `slowly`
+    is the milk pour (20 mL/s at 45°; a rosetta on a crema shot at ≥ 80 mL of foam); into the sink empties the source; a slid-out drip tray or water tank
+    is tipped where it stands'
+  view: detail
+  examples:
+    accept:
+    - - pour 150 mL of milk from the milk carton into the jug
+      - pourqty: 150 mL
+        substance: milk
+        src: the milk carton
+        dst: the jug
+    - - pour 3 g of detergent from the detergent into the portafilter
+      - pourqty: 3 g
+        substance: detergent
+        src: the detergent
+        dst: the portafilter
+    - - pour everything from the soak tub into the sink
+      - pourqty: everything
+        src: the soak tub
+        dst: the sink
+    refuse:
+    - pour the milk
+- id: add
+  generic: true
+  view: detail
+  meaning: the substance's own container (the scoop for ice) is fetched, poured and set back
+  examples:
+    accept:
+    - - add 3 scoops of ice into the glass
+      - qty: 3 scoops
+        substance: ice
+        dst: the glass
+    - - add 2 scoops of ice into the glass cup
+      - qty: 2 scoops
+        substance: ice
+        dst: the glass cup
+    refuse:
+    - fill the hopper with 120 g of beans
+- id: grind
+  generic: false
+  templates:
+  - grind
+  - grind <qty>
+  - run the grinder
+  - run the grinder for <qty>
+  slots:
+    qty: quantity
+  meaning: 'the portafilter in the grinder''s fork, beans in the hopper → pushed against the fork''s switch: without an amount the grinder''s 18 g dose
+    starts and runs by itself (hands free); with an amount the push is held g / 2 g/s seconds and the grounds accrue meanwhile. A basket merely set in the
+    fork does not grind'
+  view: detail
+  examples:
+    accept:
+    - - grind
+      - {}
+    - - grind 14 g
+      - qty: 14 g
+    - - run the grinder
+      - {}
+    - - run the grinder for 10 g
+      - qty: 10 g
+    refuse:
+    - grind the beans
+- id: tamp
+  generic: false
+  templates:
+  - tamp the grounds <pressure>
+  - press the grounds down <pressure>
+  - tamp <pressure>
+  slots:
+    pressure: pressure
+  meaning: grounds in the basket at the portafilter's home → tamped; full-column puck height 22 − 4·kPa/15 mm, ≥ 15 mm (lightly 5, firmly 15, N kg = N kPa)
+  view: detail
+  examples:
+    accept:
+    - - tamp the grounds firmly
+      - pressure: firmly
+    - - tamp the grounds with 15 kg
+      - pressure: with 15 kg
+    - - press the grounds down lightly
+      - pressure: lightly
+    refuse:
+    - tamp the grounds hard
+- id: knock
+  generic: false
+  templates:
+  - knock out the puck
+  - knock the puck out
+  - bang the portafilter on the knock box
+  - knock the portafilter on the knock box
+  slots: {}
+  meaning: 'the portafilter on the knock box bar with a spent puck → tapped twice: the puck drops into the knock box (count + 1)'
+  view: detail
+  examples:
+    accept:
+    - - knock out the puck
+      - {}
+    - - bang the portafilter on the knock box
+      - {}
+    refuse:
+    - knock out the grounds
+- id: swirl
+  generic: false
+  templates:
+  - swirl <ref>
+  - give <ref> a swirl
+  - swirl the milk
+  slots:
+    ref: container
+  meaning: milk in the jug → swirled where it stands (the foam smooth, the bubbles hidden); a cup or glass holding a drink is swirled the same way (batch
+    6)
+  view: detail
+  examples:
+    accept:
+    - - swirl the jug
+      - ref: the jug
+    - - give the jug a swirl
+      - ref: the jug
+    - - swirl the glass cup
+      - ref: the glass cup
+    refuse:
+    - tap the jug on the counter
+- id: tap
+  generic: false
+  templates:
+  - tap <ref> on the counter
+  - knock <ref> on the counter
+  - tap <ref>
+  slots:
+    ref: container
+  meaning: milk in the jug → tapped twice on the counter (the big bubbles gone); a cup or glass holding a drink is tapped the same way (batch 6)
+  view: detail
+  examples:
+    accept:
+    - - tap the jug on the counter
+      - ref: the jug
+    - - tap the jug
+      - ref: the jug
+    - - tap the glass on the counter
+      - ref: the glass
+    refuse:
+    - tap
+- id: wipe
+  generic: false
+  templates:
+  - wipe down <ref>
+  - wipe <ref>( with the cloth)?
+  - brush the grinder throat( with the grinder brush)?
+  - brush out the grinder
+  slots:
+    ref: surface
+  meaning: 'the cloth over the steam wand (swung in), the hot water wand, the drip tray, the lifted grill, the drain well (the tray slid out), the machine,
+    the counter, the portafilter''s rim and basket (at its home, nothing on it) or the group head''s shower screen (the portafilter out: the group head
+    clean): three strokes, wiped (the wand''s milk film gone); the grinder brush through the throat with the hopper and the upper burr out'
+  view: detail
+  examples:
+    accept:
+    - - wipe the steam wand with the cloth
+      - ref: the steam wand
+    - - wipe down the hot water wand
+      - ref: the hot water wand
+    - - wipe the drain well
+      - ref: the drain well
+    - - brush the grinder throat with the grinder brush
+      - {}
+    refuse:
+    - clean the steam wand
+- id: wash
+  generic: false
+  templates:
+  - wash <ref>( in the sink)?( with the brush)?
+  - scrub <ref>( with the brush)?
+  - wash out <ref>
+  - brush <ref> clean
+  slots:
+    ref: object
+  meaning: 'a prop at its home → set on the wash spot in front of the machine, scrubbed with the brush (three strokes), put back: clean, loose grounds,
+    a spent puck and a milk film washed away; the lifted drain grill or the slid-out, emptied drip tray is scrubbed where it stands'
+  view: detail
+  examples:
+    accept:
+    - - wash the portafilter in the sink
+      - ref: the portafilter
+    - - scrub the blind filter with the brush
+      - ref: the blind filter
+    - - wash the jug
+      - ref: the jug
+    refuse:
+    - wash
+- id: soak
+  generic: false
+  templates:
+  - soak <ref> in <dst> for <dur>
+  - soak <ref> in <dst>
+  - leave <ref> to soak in <dst> for <dur>
+  slots:
+    ref: object
+    dst: container
+    dur: duration
+  meaning: the 2 cup basket, the blind filter or the portafilter into the soak tub (at least 300 mL of hot water and the powder) or the sink → it soaks;
+    lifted out after the time asked (30 minutes by the manual; `wait <minutes>` skips the time with the machine idle) it is clean
+  view: detail
+  examples:
+    accept:
+    - - soak the blind filter in the soak tub for 30 minutes
+      - ref: the blind filter
+        dst: the soak tub
+        dur: 30 minutes
+    - - soak the portafilter in the soak tub
+      - ref: the portafilter
+        dst: the soak tub
+    refuse:
+    - soak the milk
+- id: press_together
+  generic: false
+  templates:
+  - press <k1> and <k2> and <k3> together( for <dur>)?
+  - press <k1> and <k2> together( for <dur>)?
+  - hold <k1> and <k2> and <k3> together for <dur>
+  - hold <k1> and <k2> together for <dur>
+  - press <k1> and <k2> at the same time( for <dur>)?
+  slots:
+    k1: control
+    k2: control
+    k3: control
+    dur: duration
+  meaning: 'two keys pressed at once (held <dur>): T3 and T2 together switch the machine OFF (the display shows OFF); anything else does nothing'
+  view: detail
+  examples:
+    accept:
+    - - press the T3 and T2 keys together
+      - k1: the T3
+        k2: T2 keys
+    - - hold the T3 and T2 keys together for 1 second
+      - k1: the T3
+        k2: T2 keys
+        dur: 1 second
+    refuse:
+    - press the BREW switch and the jug
+- id: serve
+  generic: false
+  templates:
+  - serve <ref> on the serving spot
+  - put <ref> on the serving spot
+  - serve <ref>
+  slots:
+    ref: container
+  meaning: 'the drink''s vessel (a cup, the glass cup, the glass) with something in it, set down on the serving spot at the counter''s front: the drink
+    is done (coffee_sim_realism Task 5)'
+  view: ego
+  examples:
+    accept:
+    - - serve the glass cup
+      - ref: the glass cup
+    - - serve the cup on the serving spot
+      - ref: the cup
+    refuse:
+    - serve
+aliases:
+- id: stop
+  alias_of: press
+  templates:
+  - stop the shot
+  - stop the pour
+  - stop the pump
+  slots: {}
+  computed: true
+  meaning: press the BREW switch while the pump runs; refused when no shot runs
+  examples:
+    accept:
+    - - stop the shot
+      - {}
+    refuse:
+    - press the BREW switch
+- id: set_grind_size
+  alias_of: turn
+  templates:
+  - set the grind size to <size>
+  - set the grind to <size>
+  - set the grinder to <size>
+  slots:
+    size: level
+  args:
+    ref: the grind size collar
+    to: '{size}'
+  meaning: turn the grinder's adjustment collar to that setting
+  examples:
+    accept:
+    - - set the grind size to fine
+      - ref: the grind size collar
+        to: fine
+    - - set the grind size to 7
+      - ref: the grind size collar
+        to: '7'
+    refuse:
+    - set the grind size dial to 7
+- id: lock
+  alias_of: move
+  templates:
+  - lock the portafilter into the group head
+  - lock the portafilter in the group head
+  - lock the portafilter in
+  slots: {}
+  args:
+    obj: the portafilter
+    rel: into
+    place: the group head
+  meaning: move the portafilter into the group head (the twist locks it)
+  examples:
+    accept:
+    - - lock the portafilter into the group head
+      - obj: the portafilter
+        rel: into
+        place: the group head
+    - - lock the portafilter in
+      - obj: the portafilter
+    refuse:
+    - remove the portafilter
+- id: unlock
+  alias_of: move
+  templates:
+  - remove the portafilter( from the group head)?
+  - unlock the portafilter
+  - take the portafilter out of the group head
+  slots: {}
+  computed: true
+  meaning: move the portafilter back where it was (the twist unlocks it); refused unless it is locked in
+  examples:
+    accept:
+    - - remove the portafilter
+      - {}
+    - - unlock the portafilter
+      - {}
+    refuse:
+    - lock the portafilter into the group head
+- id: empty
+  alias_of: pour
+  templates:
+  - empty out <ref> into the sink
+  - empty <ref> into the sink
+  slots:
+    ref: container
+  args:
+    pourqty: everything
+    src: '{ref}'
+    dst: the sink
+  meaning: pour everything from that container into the sink (a drip tray or water tank must be slid out first)
+  examples:
+    accept:
+    - - empty the knock box into the sink
+      - pourqty: everything
+        src: the knock box
+        dst: the sink
+    - - empty out the jug into the sink
+      - src: the jug
+    refuse:
+    - empty the hopper into the bean bag
+- id: swing_out_wand
+  alias_of: open
+  templates:
+  - swing out the steam wand
+  - swing the steam wand out
+  slots: {}
+  args:
+    ref: the steam wand
+    frac: '0.6'
+  meaning: 'open the steam wand to 0.6 of its travel: the steaming position, its tip over the jug''s place'
+  examples:
+    accept:
+    - - swing out the steam wand
+      - ref: the steam wand
+        frac: '0.6'
+    refuse:
+    - swing out the steam wand to 40°
+- id: latte_art
+  alias_of: pour
+  templates:
+  - pour the milk for latte art
+  - pour the milk for a rosetta
+  slots: {}
+  computed: true
+  meaning: pour everything from the jug slowly into the one cup holding a crema shot; refused without one
+  examples:
+    accept:
+    - - pour the milk for latte art
+      - {}
+    refuse:
+    - pour 120 mL of milk from the jug into the glass cup slowly
+- id: start_shot
+  alias_of: press
+  templates:
+  - start the shot
+  - start the pump
+  - start the brew
+  - pull the shot
+  - start brewing
+  slots: {}
+  args:
+    ref: the BREW switch
+  meaning: 'press the BREW switch: the pump runs until it is pressed again'
+  examples:
+    accept:
+    - - start the shot
+      - ref: the BREW switch
+    - - pull the shot
+      - ref: the BREW switch
+    refuse:
+    - stop the shot
+- id: hot_water_on
+  alias_of: press
+  templates:
+  - start the hot water
+  - run the hot water
+  - turn on the hot water
+  - turn the hot water on
+  slots: {}
+  args:
+    ref: the HOT WATER key
+  meaning: 'press the HOT WATER key (a toggle): the hot water wand runs'
+  examples:
+    accept:
+    - - start the hot water
+      - ref: the HOT WATER key
+    - - turn on the hot water
+      - ref: the HOT WATER key
+    refuse:
+    - stop the hot water
+- id: hot_water_off
+  alias_of: press
+  templates:
+  - stop the hot water
+  - turn off the hot water
+  - turn the hot water off
+  slots: {}
+  args:
+    ref: the HOT WATER key
+  meaning: 'press the HOT WATER key again: the hot water stops'
+  examples:
+    accept:
+    - - stop the hot water
+      - ref: the HOT WATER key
+    refuse:
+    - start the hot water
+- id: open_steam
+  alias_of: turn
+  templates:
+  - open the steam valve
+  - open the steam knob
+  - turn on the steam
+  - turn the steam on
+  - open the steam
+  slots: {}
+  args:
+    ref: the steam knob
+    to: open
+  meaning: turn the steam knob to open
+  examples:
+    accept:
+    - - open the steam valve
+      - ref: the steam knob
+        to: open
+    - - turn on the steam
+      - ref: the steam knob
+        to: open
+    refuse:
+    - close the steam valve
+- id: close_steam
+  alias_of: turn
+  templates:
+  - close the steam valve
+  - close the steam knob
+  - turn off the steam
+  - turn the steam off
+  - close the steam
+  slots: {}
+  args:
+    ref: the steam knob
+    to: closed
+  meaning: turn the steam knob back to closed
+  examples:
+    accept:
+    - - close the steam valve
+      - ref: the steam knob
+        to: closed
+    refuse:
+    - open the steam valve
+- id: main_on
+  alias_of: turn
+  templates:
+  - turn the main switch on
+  - turn the main switch to on
+  - switch the mains on
+  - turn the power switch on
+  slots: {}
+  args:
+    ref: the main switch
+    to: '1'
+  meaning: 'turn the main switch to 1: the display shows OFF until T2 starts the heating'
+  examples:
+    accept:
+    - - turn the main switch on
+      - ref: the main switch
+        to: '1'
+    refuse:
+    - turn the main switch to 0
+- id: main_off
+  alias_of: turn
+  templates:
+  - turn the main switch off
+  - turn the main switch to off
+  - switch the mains off
+  - turn the power switch off
+  slots: {}
+  args:
+    ref: the main switch
+    to: '0'
+  meaning: 'turn the main switch to 0: everything off, the display blank'
+  examples:
+    accept:
+    - - turn the main switch off
+      - ref: the main switch
+        to: '0'
+    refuse:
+    - turn the main switch to 1
+- id: heat_up
+  alias_of: press
+  templates:
+  - start the heating
+  - switch on the heating
+  - turn on the heating
+  - start heating the machine
+  - turn the machine on
+  slots: {}
+  args:
+    ref: the T2 key
+  meaning: 'press T2 with the display showing OFF: the heating elements come on (25 s to ready)'
+  examples:
+    accept:
+    - - start the heating
+      - ref: the T2 key
+    - - turn the machine on
+      - ref: the T2 key
+    refuse:
+    - switch the machine off
+- id: switch_off
+  alias_of: press_together
+  templates:
+  - switch the machine off
+  - turn the machine off
+  - put the machine on standby
+  - switch off the machine
+  slots: {}
+  args:
+    k1: the T3
+    k2: T2 keys
+  meaning: 'press T3 and T2 together: the machine goes OFF (the main switch stays at 1)'
+  examples:
+    accept:
+    - - switch the machine off
+      - k1: the T3
+        k2: T2 keys
+    refuse:
+    - turn the main switch off
+- id: open_menu
+  alias_of: press
+  templates:
+  - open the barista menu
+  - enter the barista menu
+  - enter programming
+  - open the menu
+  slots: {}
+  args:
+    ref: the T3 key
+    hold: 3 seconds
+  meaning: 'hold T3 for 3 s: the barista menu opens on the display (PrG)'
+  examples:
+    accept:
+    - - open the barista menu
+      - ref: the T3 key
+        hold: 3 seconds
+    refuse:
+    - press the T3 key

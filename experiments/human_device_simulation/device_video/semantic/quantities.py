@@ -222,6 +222,20 @@ def parse_setting(text, control):
         if t in ("off", "zero", "0", "stop"):
             return Setting(text, "position", 0.0, "off")
         raise ValueError(f"{text!r}: the steam dial takes hot water, off or steam")
+    if control.get("part") == "steam_knob":                              # allen_espresso_room: the Linea's half-turn steam valve
+        if t in ("open", "on", "steam", "fully open", "all the way", "wide open"):
+            return Setting(text, "position", 1.0, "open")
+        if t in ("closed", "off", "shut", "close", "0", "zero", "stop"):
+            return Setting(text, "position", 0.0, "closed")
+        if t in ("half", "halfway", "half open", "half-open", "a quarter"):
+            return Setting(text, "position", 0.5 if t.startswith("half") else 0.25, "half open" if t.startswith("half") else "a quarter open")
+        raise ValueError(f"{text!r}: the steam knob is turned to open, half open or closed")
+    if control.get("part") == "main_switch":                             # … and its rotary main switch (0 / 1)
+        if t in ("1", "one", "on", "i", "position 1"):
+            return Setting(text, "position", 1.0, "1")
+        if t in ("0", "zero", "off", "o", "position 0"):
+            return Setting(text, "position", 0.0, "0")
+        raise ValueError(f"{text!r}: the main switch is turned to 0 or 1")
     if control.get("part") == "grind_size":                              # 1 (finest) … 16 (coarsest) or a word
         if t in GRIND_WORDS:
             v = GRIND_WORDS[t]

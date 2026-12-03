@@ -17,6 +17,7 @@ DEVICE_NAMES = {
     "microwave_robocasa_032": ["microwave", "microwave oven", "oven", "appliance"],
     "induction_range": ["range", "stove", "cooker", "cooktop", "hob", "induction range", "stovetop", "oven", "appliance"],
     "coffee_machine": ["coffee machine", "espresso machine", "machine", "appliance"],
+    "linea_classic": ["espresso machine", "coffee machine", "machine", "linea", "la marzocco", "linea classic", "appliance"],   # allen_espresso_room (2026-12-03)
     "printer_generic": ["printer", "appliance"],
 }
 PART_NAMES = {   # adapter part name → words (the device name + " door" etc. are added automatically)
@@ -27,6 +28,15 @@ PART_NAMES = {   # adapter part name → words (the device name + " door" etc. a
     "grind_amount": ["grind amount dial", "grind amount knob", "grind amount", "dial", "knob"],
     "grind_size": ["grind size dial", "grind size knob", "grind size", "dial", "knob"],
     "steam_dial": ["steam dial", "steam knob", "dial", "knob"],
+    # allen_espresso_room (2026-12-03): the Linea Classic S station's controls and parts
+    "steam_knob": ["steam knob", "steam valve", "steam dial", "steam tap", "knob", "valve", "dial"],
+    "main_switch": ["main switch", "power switch", "main power switch", "switch", "mains switch"],
+    "drain_grill": ["drain grill", "drip tray grill", "tray grill", "grill", "grate", "drain tray grill", "drip tray grate"],
+    "btn_brew": ["brew switch", "brew paddle", "coffee switch", "group switch", "brew key", "brew", "paddle", "brew button", "manual brew switch"],
+    "btn_hot_water": ["hot water button", "hot water switch", "hot water key", "tea water button", "hot water"],
+    "btn_t1": ["t1", "t1 key", "t1 button", "back key", "back button", "first keypad key"],
+    "btn_t2": ["t2", "t2 key", "t2 button", "forward key", "forward button", "second keypad key"],
+    "btn_t3": ["t3", "t3 key", "t3 button", "enter key", "enter button", "third keypad key"],
     "start_button": ["start", "start button", "start key", "button", "key"],
     "stop_button": ["stop", "stop button", "stop key", "button", "key"], "ok_button": ["ok", "ok button", "ok key", "button", "key"],
 }
@@ -63,6 +73,10 @@ PROP_NAMES = {
     "dosing_funnel": ["dosing funnel", "funnel", "dosing ring"],
     "filter_holder": ["water filter holder", "filter cartridge holder", "cartridge holder", "filter cup", "holder"],   # batch 3 ("filter holder" and "handle" are the portafilter's words)
     "cleaning_tool": ["cleaning tool", "wand tool", "spanner", "pin tool", "tip tool"],   # batch 5
+    # allen_espresso_room (2026-12-03): the Linea station's blind filter basket, the cleaning powder and the soaking container
+    "blind_filter": ["blind filter", "blind basket", "blind filter basket", "blank basket", "backflush basket", "blind insert", "cleaning basket"],
+    "detergent": ["detergent", "cleaning powder", "espresso cleaner", "cleaning product", "espresso cleaning product", "cleaner", "detergent tub", "group cleaner", "powder"],
+    "soak_tub": ["soak tub", "soaking tub", "container", "soaking container", "heat-resistant container", "tub", "soak container", "bowl", "basin tub"],
 }
 REGION_NAMES = {
     "zone_fl": ["front-left zone", "front left zone", "zone", "burner", "hob", "cooking zone", "ring", "element"],
@@ -88,6 +102,17 @@ REGION_NAMES = {
     "knock_rest": ["on the knock box", "on the knockbox", "the bar of the knock box"],      # the object itself is grounded as knock_box; a move maps it to this place
     "basket_seat": ["basket seat", "basket holder", "in the portafilter"], "funnel_seat": ["portafilter rim", "rim of the portafilter"],   # coffee_manual_coverage batch 1
     "paper_stack_place": ["paper tray", "tray", "tray well", "in the tray", "paper well"],
+    # allen_espresso_room (2026-12-03)
+    "drain_well": ["drain well", "drain", "tray well", "tray recess", "under the drip tray", "drain collector well"],
+    "soak_tub_in": ["into the soak tub", "in the soak tub", "into the container", "in the container", "into the tub", "in the tub"],
+}
+DEVICE_EXTRA_NAMES = {   # device → part / region → more words (a device's own vocabulary; the other devices' prompts stay byte-identical)
+    "linea_classic": {   # allen_espresso_room (2026-12-03): the grinder's collar and fork, the hot water wand, the basket holder
+        "grind_size": ["grind size collar", "collar", "grind collar", "adjustment collar", "grind adjustment"],
+        "cradle_rest": ["grinder fork", "fork", "portafilter fork", "grinder holder"],
+        "hot_water_place": ["under the hot water wand", "hot water wand", "under the tea wand", "under the hot water nozzle", "hot water nozzle"],
+        "basket_seat": ["into the basket holder", "into the portafilter's basket holder"],
+    },
 }
 INSIDE_REGION = {   # device → the region "into <device>" means (its single loading place)
     "microwave_v2": "cavity_place", "microwave_robocasa_032": "cavity_place", "printer_generic": "paper_stack_place",
@@ -205,7 +230,7 @@ class SceneGraph:
             anchor = sorted(anchors, key=lambda a: ("push" in a, a))[0]
             pos = self._anchor_pos(anchor)
             is_key = part.get("face_bbox") is not None and part.get("physics") is not None
-            is_knob = part["joint_type"] == "hinge" and (name.startswith("knob_") or name in ("dial", "timer_knob", "grind_amount", "grind_size", "steam_dial"))
+            is_knob = part["joint_type"] == "hinge" and (name.startswith("knob_") or name in ("dial", "timer_knob", "grind_amount", "grind_size", "steam_dial", "steam_knob", "main_switch"))
             if is_key:
                 label = part.get("label") or name.replace("key_", "").replace("btn_", "").replace("_button", "").replace("_", " ")
                 names = ["key", "button"] + _words_from_label(label) + [label.lower() + " key", label.lower() + " button"]
@@ -214,7 +239,7 @@ class SceneGraph:
                 self._add(id=name, kind="control", names=names, pos=pos, device=P, label=label, anchor=anchor, part=name, control=ctrl)
             elif is_knob:
                 label = part.get("label")
-                names = ["knob", "dial", "control"] + PART_NAMES.get(name, [])
+                names = ["knob", "dial", "control"] + PART_NAMES.get(name, []) + DEVICE_EXTRA_NAMES.get(P, {}).get(name, [])
                 if label:
                     zone_words = label.lower().replace(" zone", "")
                     names += [label.lower() + " knob", label.lower().replace("-", " ") + " knob", zone_words + " knob", zone_words.replace("-", " ") + " knob",
@@ -247,7 +272,7 @@ class SceneGraph:
         for aname, a in self.anchors.items():
             if aname.startswith("prop_home.") or a.get("grip_template") or "rotation_wxyz" not in a:
                 continue
-            names = REGION_NAMES.get(aname, [aname.replace("_", " ")])
+            names = REGION_NAMES.get(aname, [aname.replace("_", " ")]) + DEVICE_EXTRA_NAMES.get(P, {}).get(aname, [])
             sc_anchor = (self.sc.get("anchors") or {}).get(aname, {})
             if sc_anchor.get("hidden"):                                   # an executor-only point (the scoop's dip in the bucket): no region, no place
                 continue

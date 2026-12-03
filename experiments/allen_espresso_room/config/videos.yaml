@@ -1,0 +1,19 @@
+# Real Linea Classic / Classic S videos the simulation is checked against (allen_espresso_room, 2026-12-03). Public YouTube videos found
+# on 2026-12-03 by searching YouTube's results page; the page embeds them (never re-hosts). `group` = the manual's section; `official` = La
+# Marzocco's own channel; `model` = the machine in the video (Classic S = ours; Classic / PB / EE differ in the panel, not in the bar work).
+videos:
+  - {id: _yJBJ1HI27c, title: "The Linea Classic S Full Tutorial", channel: La Marzocco, duration: "6:27", group: tutorial, official: true, model: Classic S}
+  - {id: z0fpWwKoQto, title: "The Linea Classic Full Tutorial", channel: La Marzocco, duration: "7:15", group: tutorial, official: true, model: Classic}
+  - {id: wBaOxqUkQ_k, title: "Linea Classic S: Tutorial on the Barista Menu", channel: La Marzocco, duration: "1:18", group: settings, official: true, model: Classic S}
+  - {id: pUqou-7u9u0, title: "Linea Classic S: Tutorial on cleaning groups", channel: La Marzocco, duration: "0:47", group: cleaning, official: true, model: Classic S}
+  - {id: OECs0QQdfDU, title: "Linea Classic: Tutorial on cleaning the groups", channel: La Marzocco, duration: "0:54", group: cleaning, official: true, model: Classic}
+  - {id: vguDWC6ns8k, title: "Linea Classic S: Tutorial on the pump pressure setting", channel: La Marzocco, duration: "0:39", group: settings, official: true, model: Classic S}
+  - {id: 5X8NrR5NRxg, title: "La Marzocco Linea EE 1 Group", channel: Jun Chon, duration: "1:48", group: espresso, official: false, model: Linea EE 1 group}
+  - {id: shnLE0wWw-M, title: "La Marzocco Linea EE Semi-Auto Espresso Machine Overview", channel: Voltage Coffee Supply, duration: "1:04", group: overview, official: false, model: Linea EE}
+  - {id: jPzoy-wWwXY, title: "How to make a Cappuccino with La Marzocco Linea", channel: Pumphouse Coffee Roasters, duration: "4:41", group: milk, official: false, model: Linea}
+  - {id: bk7fBPCLIDA, title: "La Marzocco Linea Classic S full tutorial: how to make a good flat white", channel: Artisan espresso, duration: "1:43", group: milk, official: false, model: Classic S}
+  - {id: PXMrv3xW8d8, title: "Linea Classic S: Tutorial on backflush cleaning", channel: Artisan espresso, duration: "0:34", group: cleaning, official: false, model: Classic S}
+  - {id: 8iLvME66SCw, title: "Cara Menggunakan La Marzocco Linea Classic S (tutorial)", channel: Coffeenatics, duration: "1:46", group: tutorial, official: false, model: Classic S}
+  - {id: TU94OUy-40Y, title: "La Marzocco Backflushing", channel: AllegroCoffeeCompany, duration: "2:41", group: cleaning, official: false, model: Linea}
+  - {id: azGCZvbUY20, title: "Linea PB: Tutorial on removing and cleaning the drain tray", channel: La Marzocco, duration: "0:50", group: cleaning, official: true, model: Linea PB}
+  - {id: zWN7oSNyJtY, title: "How to turn on/off pre infusion Linea Classic S", channel: Andy kakape Tv, duration: "3:03", group: settings, official: false, model: Classic S}

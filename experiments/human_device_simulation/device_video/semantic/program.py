@@ -29,7 +29,11 @@ def load_program(path):
             raise KeyError(f"program {path}: missing {key!r}")
     initial_state_of(prog)                                                  # a malformed start state fails at load
     from device_video.semantic.procedures import expand_actions, load_procedures
-    procs = load_procedures(prog["scene"]) if any(isinstance(a, dict) and "proc" in a for a in prog["actions"]) else {}
+    if any(isinstance(a, dict) and "proc" in a for a in prog["actions"]):
+        from device_video import scene as scene_mod
+        procs = load_procedures(scene_mod.load(prog["scene"])[1]["device_id"])   # the procedures are the device's (a scene may be named otherwise)
+    else:
+        procs = {}
     prog["actions"], prog["provenance"] = expand_actions(prog["actions"], procs)
     return prog
 

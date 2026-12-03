@@ -612,7 +612,7 @@ class CoffeeExpander(Expander):
         self._check(self.logic.check_wash(pid))
         strokes = self.WASH_STROKE["strokes"]
         if e.kind == "part":
-            anchor, place = self.WASH_PART_SITES[pid]
+            anchor, place = getattr(self.logic, "WASH_PART_SITES", self.WASH_PART_SITES)[pid]
             fx = self.logic.on_wash(pid)
             self._use_tool("grinder_brush", anchor, "stroke", {**place, **self.WASH_STROKE}, strokes * 0.5, res, hand=req.hand, state_fx=fx or None)
             res.feedback = f"scrubbed {pid} with grinder_brush ({strokes} strokes) where it stands and put the brush back"
@@ -673,7 +673,8 @@ class CoffeeExpander(Expander):
             fx = self.logic.press_state_fx() if hasattr(self.logic, "press_state_fx") else []
             if fx:
                 step["state_fx"] = fx
-            self._emit(self._display(step, {}))
+            changes = self.logic._scale_display() if e is order[-1] and hasattr(self.logic, "_scale_display") else {}   # the combination's display change
+            self._emit(self._display(step, changes))
             self._release(hand, e, name)
             self.state.remember("press", e)
         res.hand = hands[-1]
@@ -723,12 +724,19 @@ class CoffeeExpander(Expander):
              "machine": ("machine", "deck_place", {"axis": [1.0, 0.0, 0.0], "above_m": 0.005, "shift_xy_m": [0.030, 0.005]}),
              "counter": ("counter", "counter_wipe", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0}),
              "portafilter": ("portafilter", "tamp_on_basket", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0}),          # batch 6: the rim and the basket, dried
-             "group": ("group_head", "group_locked", {"axis": [1.0, 0.0, 0.0], "above_m": 0.045})}                  # the shower screen (the portafilter's basket-top height)
+             "group": ("group_head", "group_locked", {"axis": [1.0, 0.0, 0.0], "above_m": 0.045}),                  # the shower screen (the portafilter's basket-top height)
+             # allen_espresso_room (2026-12-03): the Linea station's hot water wand, the drain well under the slid-out tray, the lifted grill
+             "hot_water_wand": ("hot_water_wand", "hot_water_place", {"axis": [0.0, 0.0, 1.0], "above_m": 0.070, "length_m": 0.05}),
+             "drain_well": ("drain_well", "drain_well", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0}),
+             "grill": ("drain_grill", "grill_handle", {"axis": [1.0, 0.0, 0.0], "above_m": 0.0, "shift_xy_m": [0.0, 0.05]})}
     WIPE_SITES = {"steam wand": _WIPE["wand"], "wand": _WIPE["wand"], "drip tray": _WIPE["tray"], "tray": _WIPE["tray"],
                   "machine": _WIPE["machine"], "coffee machine": _WIPE["machine"], "counter": _WIPE["counter"],
                   "portafilter": _WIPE["portafilter"], "portafilter rim": _WIPE["portafilter"], "rim": _WIPE["portafilter"], "basket": _WIPE["portafilter"],
                   "filter basket": _WIPE["portafilter"], "2 cup basket": _WIPE["portafilter"], "1 cup basket": _WIPE["portafilter"], "portafilter dry": _WIPE["portafilter"],
-                  "basket dry": _WIPE["portafilter"], "group head": _WIPE["group"], "shower screen": _WIPE["group"], "group": _WIPE["group"]}
+                  "basket dry": _WIPE["portafilter"], "group head": _WIPE["group"], "shower screen": _WIPE["group"], "group": _WIPE["group"],
+                  "hot water wand": _WIPE["hot_water_wand"], "hot water nozzle": _WIPE["hot_water_wand"], "hot-water wand": _WIPE["hot_water_wand"],
+                  "hot water spout": _WIPE["hot_water_wand"], "tea wand": _WIPE["hot_water_wand"], "drain well": _WIPE["drain_well"], "drain": _WIPE["drain_well"],
+                  "tray well": _WIPE["drain_well"], "drain grill": _WIPE["grill"], "grill": _WIPE["grill"], "tray grill": _WIPE["grill"], "grate": _WIPE["grill"]}
     # wipe <surface> → (logic target, the anchor, the stroke's axis / placement). The cloth's working end is its underside = its origin
     # (whole-plan review, Critical 1 / 2): wand_wipe is the stroke's centre beside the wand (the tip + 2 cm up its axis, 7 cm toward the
     # person: the flat 12 cm cloth's +Y edge 3 mm off the milk film, never through the wand), the stroke runs up and down the wand's
@@ -812,6 +820,8 @@ class CoffeeExpander(Expander):
         if phrase not in self.WIPE_SITES:
             raise ValueError(f"cannot wipe {req.args['ref']!r}: the cloth wipes the steam wand, the drip tray, the machine, the counter, the portafilter or the group head")
         target, anchor, place = self.WIPE_SITES[phrase]
+        if target == "steam_wand" and getattr(self.logic, "WAND_AXIS", None):    # allen_espresso_room: the Linea's wand leans the other way
+            place = {**place, "axis": list(self.logic.WAND_AXIS)}
         if target == "steam_wand" and self.logic.parts_open.get("steam_wand", 0.0) > 0.05:
             raise _Reject("precondition_failed", "swing steam_wand in first")
         self._check(self.logic.check_wipe(target))

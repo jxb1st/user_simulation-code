@@ -1,0 +1,229 @@
+# The Linea Classic S station's procedure library (allen_espresso_room, 2026-12-03): named lists of primitive / alias sentences of
+# config/families/linea_classic.yaml with {param} substitution, expanded when a program is loaded (device_video/semantic/procedures.py).
+# words = the sentence the task document prints; example_args = one value per param, used to parse every step at load.
+procedures:
+- id: pull_shot
+  params:
+    cup: container
+  words: pull a double shot into {cup}
+  example_args:
+    cup: the cup
+  steps:
+  - press the BREW switch
+  - wait until {cup} holds 60 mL of espresso
+  - press the BREW switch
+- id: brew_to
+  params:
+    cup: container
+    qty: quantity
+  words: brew {qty} of espresso into {cup}
+  example_args:
+    cup: the cup
+    qty: 40 mL
+  steps:
+  - press the BREW switch
+  - wait until {cup} holds {qty} of espresso
+  - press the BREW switch
+- id: brew_for
+  params:
+    dur: duration
+  words: run the pump for {dur}
+  example_args:
+    dur: 20 seconds
+  steps:
+  - press the BREW switch
+  - wait {dur}
+  - press the BREW switch
+- id: hot_water
+  params:
+    cup: container
+    qty: quantity
+  words: dispense {qty} of hot water into {cup}
+  example_args:
+    cup: the latte mug
+    qty: 150 mL
+  steps:
+  - move {cup} under the hot water wand
+  - press the HOT WATER key
+  - wait until {cup} holds {qty} of hot water
+  - press the HOT WATER key
+- id: preheat
+  params:
+    cup: container
+  words: preheat {cup}
+  example_args:
+    cup: the cup
+  steps:
+  - move {cup} under the hot water wand
+  - press the HOT WATER key
+  - wait 4 seconds
+  - press the HOT WATER key
+  - pour everything from {cup} into the sink
+  - move {cup} back where it was
+- id: rinse
+  params:
+    container: container
+  words: rinse {container} under the hot water wand
+  example_args:
+    container: the jug
+  steps:
+  - move {container} under the hot water wand
+  - press the HOT WATER key
+  - wait 3 seconds
+  - press the HOT WATER key
+  - pour everything from {container} into the sink
+  - move {container} back where it was
+- id: rinse_portafilter
+  params: {}
+  words: rinse the portafilter under the hot water wand
+  example_args: {}
+  steps:
+  - move the portafilter under the hot water wand
+  - press the HOT WATER key
+  - wait 3 seconds
+  - press the HOT WATER key
+  - move the portafilter back where it was
+- id: purge_group
+  params:
+    dur: duration
+  words: purge the group head for {dur}
+  example_args:
+    dur: 3 seconds
+  steps:
+  - press the BREW switch
+  - wait {dur}
+  - press the BREW switch
+- id: steam
+  params:
+    dur: duration
+  words: steam the milk for {dur}
+  example_args:
+    dur: 8 seconds
+  steps:
+  - swing out the steam wand
+  - move the jug under the steam wand
+  - turn the steam knob to open
+  - wait {dur}
+  - turn the steam knob to closed
+  - move the jug beside the machine
+- id: steam_until
+  params:
+    texture: texture
+  words: steam the milk until {texture}
+  example_args:
+    texture: velvety
+  steps:
+  - swing out the steam wand
+  - move the jug under the steam wand
+  - turn the steam knob to open
+  - wait until the milk is {texture}
+  - turn the steam knob to closed
+  - move the jug beside the machine
+- id: steam_to
+  params:
+    celsius: level
+  words: steam the milk to {celsius}
+  example_args:
+    celsius: 65 °C
+  steps:
+  - swing out the steam wand
+  - move the jug under the steam wand
+  - turn the steam knob to open
+  - wait until the milk reaches {celsius}
+  - turn the steam knob to closed
+  - move the jug beside the machine
+- id: purge_wand
+  params:
+    dur: duration
+  words: purge the steam wand for {dur}
+  example_args:
+    dur: 2 seconds
+  steps:
+  - turn the steam knob to open
+  - wait {dur}
+  - turn the steam knob to closed
+- id: wipe_wand
+  params: {}
+  words: wipe the steam wand
+  example_args: {}
+  steps:
+  - swing in the steam wand
+  - wipe the steam wand with the cloth
+- id: knock_out
+  params: {}
+  words: knock out the puck
+  example_args: {}
+  steps:
+  - move the portafilter on the knock box
+  - knock out the puck
+  - move the portafilter back where it was
+- id: fill_hopper
+  params:
+    qty: quantity
+  words: fill the hopper with {qty} of beans
+  example_args:
+    qty: 100 g
+  steps:
+  - move the hopper lid on the top deck
+  - pour {qty} of beans from the bean bag into the hopper
+  - move the hopper lid back where it was
+- id: empty_tray
+  params: {}
+  words: empty the drip tray into the sink
+  example_args: {}
+  steps:
+  - open the drain grill
+  - slide out the drip tray
+  - pour everything from the drip tray into the sink
+  - slide in the drip tray
+  - close the drain grill
+- id: blind_filter_in
+  params: {}
+  words: the blind filter into the portafilter, the portafilter locked in
+  example_args: {}
+  steps:
+  - move the 2 cup basket on the top deck
+  - move the blind filter into the basket holder
+  - lock the portafilter into the group head
+- id: blind_filter_out
+  params: {}
+  words: the portafilter unlocked, the blind filter out, the 2 cup basket back
+  example_args: {}
+  steps:
+  - unlock the portafilter
+  - move the blind filter back where it was
+  - move the 2 cup basket into the basket holder
+- id: backflush_run
+  params:
+    dur: duration
+  words: one backflush run of {dur}
+  example_args:
+    dur: 15 seconds
+  steps:
+  - press the BREW switch
+  - wait {dur}
+  - press the BREW switch
+  - wait 5 seconds
+- id: switch_on
+  params: {}
+  words: switch the machine on and wait until it is ready
+  example_args: {}
+  steps:
+  - turn the main switch to 1
+  - press the T2 key
+  - wait until the machine is ready
+- id: set_temperature
+  params:
+    steps: level
+  words: raise the coffee temperature by {steps} steps in the barista menu
+  example_args:
+    steps: '2'
+  steps:
+  - hold the T3 key for 3 seconds
+  - press the T2 key
+  - press the T3 key
+  - press the T2 key {steps} times
+  - press the T3 key
+  - press the T2 key
+  - press the T2 key
+  - press the T3 key

@@ -630,6 +630,8 @@ class CoffeeMachineLogic(DeviceLogic):
     # coffee_manual_coverage batches 5–6: the wand tip and the cleaning tool; the burr well
     BURR_WELL_G = 4.0                                                     # grounds left in the burr well after a grind: the grinder runs them out with the hopper empty
     PANEL_KEYS = ("1 cup", "2 cup", "program", "filter size")             # keys that do nothing while the power is off
+    WATER_ROW = "water_tank"                                              # the ledger row the pump draws from (allen_espresso_room: the Linea's water line)
+    LOOK_IDLE, LOOK_PROGRAM = "btn_power_face", "btn_one_cup_face"        # where an idle / programming wait looks
     STATE_FX_OWNERS = ("device", "steam_wand", "burr")                    # state effects that belong to no ledger row (lights, the wand's milk film,
                                                                           # the grounds dust on the upper burr while the grinder needs cleaning)
     # coffee family set plan Task 9: cleaning (design rows 29–35)
@@ -794,7 +796,7 @@ class CoffeeMachineLogic(DeviceLogic):
         return self.ledger.amount("knock_box", "puck")
 
     def tank_ml(self):
-        return self.ledger.amount("water_tank")
+        return self.ledger.amount(self.WATER_ROW)
 
     def water_ml(self, cid):
         """Water in a vessel: poured (`water`) and from the hot-water outlet (`hot_water`)."""
@@ -1507,7 +1509,7 @@ class CoffeeMachineLogic(DeviceLogic):
                     ml = self._run_rate() * run_dt
                     if sh["target_ml"] is not None:
                         ml = min(ml, sh["target_ml"] - sh["mL"])
-                    ml = min(ml, self.ledger.amount("water_tank", "water"))
+                    ml = min(ml, self.ledger.amount(self.WATER_ROW, "water"))
                     if ml > 0:
                         if kind == "blind":                               # pumped against the blind disc: nothing comes out until the run ends
                             sh["mL"] += ml
@@ -1517,16 +1519,16 @@ class CoffeeMachineLogic(DeviceLogic):
                             got = self.ledger.add(dest, substance, ml)
                             if got < ml - 1e-9 and dest != "drip_tray":   # a full cup overflows into the drip tray
                                 got += self.ledger.add("drip_tray", substance, ml - got)
-                            self.ledger.remove("water_tank", "water", ml)   # pumped: what neither vessel took ran over the tray's rim
+                            self.ledger.remove(self.WATER_ROW, "water", ml)   # pumped: what neither vessel took ran over the tray's rim
                             self.overflow_ml += ml - got
                             sh["mL"] += got
                             sh["into"].add(dest)
-                            touched += [dest, "water_tank"]
+                            touched += [dest, self.WATER_ROW]
                             if dest == "drip_tray":
                                 subject = "tray_lip"                      # the camera frames the water landing in the tray, not the gaze
                 effects += (["fx_brew"] if kind in ("espresso", "untamped", "spent", "water") else []) + ["gauge_needle", "display"]
                 look = "cup_place"
-                if (sh["target_ml"] is not None and sh["mL"] >= sh["target_ml"] - 1e-6) or self.ledger.amount("water_tank", "water") <= 1e-9:
+                if (sh["target_ml"] is not None and sh["mL"] >= sh["target_ml"] - 1e-6) or self.ledger.amount(self.WATER_ROW, "water") <= 1e-9:
                     shot_note = self._finish_shot(stopped=False)          # done, or the tank ran dry (the verdict says how far it got)
                     touched += sorted(sh["into"]) + ["portafilter", "drip_tray"]
                 else:
@@ -1536,7 +1538,7 @@ class CoffeeMachineLogic(DeviceLogic):
                 got = self._tank_to_tray(cy["ml"] * dt / cy["s"])
                 cy["t_s"] += dt
                 cy["ml_done"] += got
-                touched += ["drip_tray", "water_tank"]
+                touched += ["drip_tray", self.WATER_ROW]
                 effects += cy["effects"]
                 look, subject = "cup_place", cy["subject"]
                 if cy["t_s"] >= cy["s"] - 1e-9:
@@ -1546,7 +1548,7 @@ class CoffeeMachineLogic(DeviceLogic):
             if pos == "hot water":
                 dest = self._prop_at("hot_water_place")
                 dest = dest if dest is not None and self.ledger.has(dest) else "drip_tray"
-                ml = min(self.HOT_WATER_MLS * dt, self.ledger.amount("water_tank", "water"))
+                ml = min(self.HOT_WATER_MLS * dt, self.ledger.amount(self.WATER_ROW, "water"))
                 if ml > 0:
                     if dest in self.DRAINS:                               # Task 9: the water runs through the basket into the drip tray
                         got = self.ledger.add("drip_tray", "water", ml)
@@ -1557,11 +1559,11 @@ class CoffeeMachineLogic(DeviceLogic):
                         if got < ml - 1e-9 and dest != "drip_tray":           # what the vessel cannot hold runs over into the drip tray
                             got += self.ledger.add("drip_tray", "water", ml - got)
                             touched.append("drip_tray")
-                    self.ledger.remove("water_tank", "water", ml)         # pumped: what the tray could not take ran over its rim
+                    self.ledger.remove(self.WATER_ROW, "water", ml)         # pumped: what the tray could not take ran over its rim
                     self.overflow_ml += ml - got
                     over_total += ml - got
                     notes_hot += ml
-                    touched += [dest, "water_tank"]
+                    touched += [dest, self.WATER_ROW]
                     if dest != "drip_tray":
                         self.hot_in[dest] = self.hot_in.get(dest, 0.0) + got
                         if dest in self.CUPS and self.hot_in[dest] >= self.HOT_WARM_ML - 1e-9:
@@ -1610,10 +1612,10 @@ class CoffeeMachineLogic(DeviceLogic):
                 self.recording["t_s"] += dt                               # program mode counts per chunk (wait until the key has run <qty> reads it)
             if self.programming:
                 effects += ["display", "gauge_needle"]
-                look = look or "btn_one_cup_face"
+                look = look or self.LOOK_PROGRAM
             elif self.power and not effects:
                 effects.append("display")
-                look = "btn_power_face"
+                look = self.LOOK_IDLE
             seen, uniq = set(), []
             for e in effects:
                 if e not in seen:
@@ -2100,14 +2102,14 @@ class CoffeeMachineLogic(DeviceLogic):
     def _tank_to_tray(self, ml):
         """`ml` of what the tank holds (water, with descaler in it) pumped into the drip tray in proportion; what the tray took (the rest ran
         over its rim: overflow_ml). Tank + tray + overflow is conserved."""
-        tot = self.ledger.amount("water_tank")
+        tot = self.ledger.amount(self.WATER_ROW)
         take = min(ml, tot)
         got = 0.0
         if take <= 1e-12:
             return 0.0
-        for s, v in list(self.ledger.contents["water_tank"].items()):
+        for s, v in list(self.ledger.contents[self.WATER_ROW].items()):
             part = take * v / tot
-            self.ledger.remove("water_tank", s, part)
+            self.ledger.remove(self.WATER_ROW, s, part)
             got += self.ledger.add("drip_tray", s, part)
         self.overflow_ml += take - got
         return got
@@ -2530,5 +2532,8 @@ class MicrowaveRobocasaLogic(DeviceLogic):
 
 
 def make_logic(dev):
+    if dev["device_id"] == "linea_classic":                               # allen_espresso_room (2026-12-03): the Linea Classic S station
+        from device_video.semantic.linea_logic import LineaClassicLogic
+        return LineaClassicLogic(dev)
     return {"microwave_v2": MicrowaveV2Logic, "induction_range": InductionRangeLogic, "coffee_machine": CoffeeMachineLogic,
             "printer_generic": PrinterLogic, "microwave_robocasa_032": MicrowaveRobocasaLogic}.get(dev["device_id"], DeviceLogic)(dev)
