@@ -269,7 +269,8 @@ def device_action_space(graph, logic):
         from device_video.semantic.ledger import SUBSTANCE_WORDS
         cnames = {e.id: display_name(graph, e) for e in objects}
         cnames.update({"hopper": "hopper", "water_tank": "water tank", "drip_tray": "drip tray"})
-        containers = ", ".join(f"the {cnames.get(c, c.replace('_', ' '))} ({ledger.words(c)})" for c in ledger.unit if c != "knock_box")
+        absent = frozenset(getattr(logic, "absent", ()))                       # cup variants not on the counter (coffee_sim_realism Task 6)
+        containers = ", ".join(f"the {cnames.get(c, c.replace('_', ' '))} ({ledger.words(c)})" for c in ledger.unit if c != "knock_box" and c not in absent)
         from device_video.semantic.families import SUBSTANCE_SOURCE
         subs = [s for s in SUBSTANCE_WORDS if s != "puck" and (s in SUBSTANCE_SOURCE or any(s in c for c in ledger.contents.values()))]
         add("pour", True, {"<substance>": ", ".join(SUBSTANCE_WORDS[s] for s in subs), "<container>": containers})
@@ -314,7 +315,7 @@ def device_action_space(graph, logic):
             "references": {"keys_by_row": key_rows, "knobs": knob_list,
                            "parts": [{"name": display_name(graph, e), "travel": _travel(e), "blocked": blocked.get(e.id)} for e in parts],
                            "places": places, "objects": objs, "forms": reference_forms(key_rows, knobs, containers=ledger is not None),
-                           "containers": ([{"name": cnames.get(c, c.replace("_", " ")), "holds": ledger.words(c)} for c in ledger.unit if c != "knock_box"]
+                           "containers": ([{"name": cnames.get(c, c.replace("_", " ")), "holds": ledger.words(c)} for c in ledger.unit if c != "knock_box" and c not in absent]
                                           if ledger is not None else [])},
             "rules": rules}
 

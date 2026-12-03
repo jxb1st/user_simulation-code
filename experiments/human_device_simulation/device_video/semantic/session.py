@@ -39,8 +39,9 @@ class Session:
             raise ValueError(f"grounding must be one of {GROUNDING_MODES}, got {grounding!r}")
         self.scene = scene
         self.seed = int(seed)
-        self.graph = SceneGraph(scene)
+        self.graph = SceneGraph(scene, variants=(initial_state or {}).get("variants"))   # cup variants (coffee_sim_realism Task 6)
         self.logic = make_logic(self.graph.dev)
+        self.logic.absent = frozenset(self.graph.absent_props)             # cup variants not on the counter (condition phrases: "the cup")
         self.state = State.initial(self.graph, self.logic)
         self.ex = expander_for(self.graph, self.state, self.logic)
         self.grounding = grounding
@@ -61,7 +62,7 @@ class Session:
         if self.initial_state:
             if "device" in self.initial_state:                               # the logic's own fields first: lights, dirty wand, … (plan 2 Task 5)
                 self.logic.apply_start_state(self.initial_state["device"])
-            rows = {k: v for k, v in self.initial_state.items() if k not in ("at", "device", "ledger")}
+            rows = {k: v for k, v in self.initial_state.items() if k not in ("at", "device", "ledger", "variants")}
             nested = self.initial_state.get("ledger") or {}
             both = sorted(set(rows) & set(nested))
             if both:
@@ -198,7 +199,11 @@ class Session:
         seq = {"sequence_id": program_id, "seed": self.seed, "scene": self.scene, "device": self.graph.device_key, "control_hz": 100,
                "settle_s": 0.15, "semantic": True}
         if self.initial_at:
-            seq["initial_at"] = dict(self.initial_at)                         # the executor starts these props at these places
+            seq["initial_at"] = dict(self.initial_at)
+        if self.graph.absent_props:                                        # cup variants not on the counter: the bake hides them
+            seq["absent_props"] = list(self.graph.absent_props)
+        if getattr(self.logic, "roast", "medium") != "medium":             # the beans' roast: the bake colours the beans (medium = as built)
+            seq["roast"] = self.logic.roast                         # the executor starts these props at these places
         if self.initial_state:
             seq["initial_state_words"] = self.initial_words
         seq["steps"] = self.ex.steps
@@ -219,6 +224,10 @@ class Session:
                "settle_s": 0.15, "semantic": True}
         if self.initial_at:
             seq["initial_at"] = dict(self.initial_at)
+        if self.graph.absent_props:                                        # cup variants not on the counter: the bake hides them
+            seq["absent_props"] = list(self.graph.absent_props)
+        if getattr(self.logic, "roast", "medium") != "medium":             # the beans' roast: the bake colours the beans (medium = as built)
+            seq["roast"] = self.logic.roast
         if self.initial_state:
             seq["initial_state_words"] = self.initial_words
         seq["steps"] = list(self.ex.steps) + self.ex.plan_idle_steps(tail_s, "tail_idle")

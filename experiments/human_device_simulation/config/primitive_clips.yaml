@@ -243,3 +243,13 @@ clips:
   sentences:
   - clear the steam wand tip with the pin
   note: The tool's pin is worked through the tip's holes; the blocked wand is clear.
+- id: serve
+  view: ego
+  start_state:
+    ledger:
+      glass_cup:
+        contents: {espresso: 60}
+        flags: {crema: true}
+  sentences:
+  - serve the glass cup
+  note: The finished drink is set down on the serving spot at the counter's front, in the first-person view.

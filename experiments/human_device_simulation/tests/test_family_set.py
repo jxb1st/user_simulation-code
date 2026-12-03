@@ -4,7 +4,7 @@ import pytest
 from device_video.semantic import family_set as FS
 
 PRIMITIVES = ["look_at", "read", "wait", "press", "turn", "open", "close", "move", "pour", "add",
-              "grind", "distribute", "tamp", "knock", "swirl", "tap", "wipe", "trim", "wash", "soak", "date_dial", "press_together", "unscrew_tip", "screw_tip", "clear_tip"]
+              "grind", "distribute", "tamp", "knock", "swirl", "tap", "wipe", "trim", "wash", "soak", "date_dial", "press_together", "unscrew_tip", "screw_tip", "clear_tip", "serve"]
 ALIASES = ["power", "select_filter", "tare", "stop", "set_dose", "set_grind_size", "lock", "unlock", "dose", "empty", "swing_out_wand", "latte_art"]
 COMPUTED = {"power", "select_filter", "stop", "unlock", "latte_art"}
 

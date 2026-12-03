@@ -26,6 +26,8 @@ props:                                            # config/props.yaml entries on
   - {id: tamper, position_xy_m: [0.42, 0.10], yaw_rad: 0.0}
   - {id: dosing_cup, position_xy_m: [0.22, 0.26], yaw_rad: 0.0}       # right of the machine, behind the wand's arc, left of the scale (a left-side home put its right-hand pick out of reach)
   - {id: cup, position_xy_m: [-0.25, 0.10], yaw_rad: 0.0}             # handle at +X
+  - {id: latte_mug, position_xy_m: [-0.25, 0.10], yaw_rad: 0.0, variant_of: cup}       # coffee_sim_realism Task 6: cup variants share the cup's home;
+  - {id: takeaway_cup, position_xy_m: [-0.25, 0.10], yaw_rad: 0.0, variant_of: cup}    # a program's start_state.variants picks one (default: the cup)
   - {id: glass, position_xy_m: [-0.34, 0.10], yaw_rad: 0.0}
   - {id: jug, position_xy_m: [0.46, 0.22], yaw_rad: 0.0}              # handle at +X (2026-10-18: 0.50 -> 0.46, the handle grasp was 0.93 of the right arm)
   - {id: milk_carton, position_xy_m: [0.60, 0.17], yaw_rad: 3.141592653589793}   # front right, grasp side toward the machine: clear of the detail camera's line to the scale (C2 frames)
@@ -67,6 +69,8 @@ anchors:                                          # scene-level place anchors (w
   cup_in: {position_m: [-0.25, 0.10, 0.905], on_object: cup}                  # a small prop dropped into the cup (soaking)
   glass_in: {position_m: [-0.34, 0.10, 0.905], on_object: glass}
   glass_cup_in: {position_m: [0.305, 0.225, 0.905], on_object: glass_cup}
+  serve_spot: {position_m: [0.10, 0.04, 0.90]}      # coffee_sim_realism Task 5 (2026-12-02): the serving spot on the counter's front, in front of the
+                                                     # person and clear of the drip tray (y 0.127) and the wash spot: every drink task ends with the cup here
   jug_down: {position_m: [0.38, 0.17, 0.90]}         # (2026-10-14: moved from 0.40/0.12, which overlapped the tamper at 0.42/0.10) where the jug is set down after steaming: nearer than its home (the IK wrist missed by 13 mm at 0.44/0.15 and 29 mm at the home spot)
   knock_rest: {position_m: [0.46, 0.360, 1.00], on_object: knock_box}        # portafilter origin resting on the knock box bar (bar top at 0.112 above the counter; ring bottom 14 mm above the origin)
   bucket_dip: {position_m: [-0.495, 0.115, 0.96], on_object: ice_bucket, hidden: true}   # scoop dip point inside the bucket (not a place a move can end)
@@ -97,6 +101,9 @@ cameras:
   # above the counter: the machine's front, the group, the wand and the right-hand props fill the frame, the person's right arm
   # enters from the left. A fourth camera beside the other three (the first-person view stays the training view).
   front: {position_m: [1.3, -0.7, 1.62], look_at_m: [0.1, 0.1, 1.02], lens_mm: 35}
+  # top (2026-12-02, coffee_sim_realism): a fixed camera high over the counter's front edge looking down at the vessels' insides (fills,
+  # foam caps, crema) for check frames; not a training view
+  top: {position_m: [0.15, 0.12, 1.95], look_at_m: [0.14, 0.2, 0.95], lens_mm: 35}
   # first-person camera (2026-10-21): tracks the gaze stream (device_video.motion.ego_look_track); 28 mm after check frames at 22 / 28 / 35
   # (results/human_device_simulation/figures/ego_lens_sheet.png): the hand and the key / glass / cup ≈ 1.3× the 22 mm size, the panel and
   # the counter still in frame; rest_look_m = the machine's front between the hopper seat and the panel (−50° from the eyes: the grinder, the

@@ -277,6 +277,16 @@ families:
       accept: [["clear the steam wand tip with the pin", {}], ["unblock the steam wand tip", {}]]
       refuse: ["clear the jug"]
 
+  - id: serve
+    generic: false
+    templates: ["serve <ref> on the serving spot", "put <ref> on the serving spot", "serve <ref>"]
+    slots: {ref: container}
+    meaning: "the drink's vessel (a cup, the glass cup, the glass) with something in it, set down on the serving spot at the counter's front: the drink is done (coffee_sim_realism Task 5)"
+    view: ego
+    examples:
+      accept: [["serve the glass cup", {"ref": "the glass cup"}], ["serve the cup on the serving spot", {"ref": "the cup"}]]
+      refuse: ["serve"]
+
 # Aliases: one primitive sentence under another name. `args` = the primitive's arguments as text with {slot} substitution;
 # `computed: true` = CoffeeExpander.ALIASES[id] builds the primitive request from the state (and may refuse, or accept as a no-op).
 aliases:

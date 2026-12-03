@@ -33,6 +33,7 @@ actions:
 - pour the milk for latte art
 - swirl the glass cup
 - move the glass cup back where it was
+- serve the glass cup on the serving spot   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: cortado
   words: 30 mL of espresso and 50 mL of milk in the glass cup

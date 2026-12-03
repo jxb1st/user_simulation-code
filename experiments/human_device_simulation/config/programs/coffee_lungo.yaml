@@ -30,6 +30,7 @@ actions:
   args:
     key: 2 CUP
 - move the glass cup back where it was
+- serve the glass cup on the serving spot   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: espresso
   words: 90 mL espresso in the glass cup

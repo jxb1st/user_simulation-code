@@ -48,7 +48,7 @@ def test_scene_anchor_resolves():
     a = r["device"]["anchors_world"]
     assert "tamp_on_basket" in a and "prop_home.portafilter" in a and "cup_place" in a
     assert abs(a["tamp_on_basket"]["position"][2] - 0.945) < 1e-6
-    assert {p["id"] for p in sc["props"]} == {"portafilter", "tamper", "cup", "jug", "dosing_cup", "glass", "milk_carton", "water_pitcher", "ice_bucket", "scoop", "bean_bag", "knock_box",   # the station (2026-10-18)
+    assert {p["id"] for p in sc["props"]} == {"latte_mug", "takeaway_cup", "portafilter", "tamper", "cup", "jug", "dosing_cup", "glass", "milk_carton", "water_pitcher", "ice_bucket", "scoop", "bean_bag", "knock_box",   # the station (2026-10-18)
                                               "cloth", "cleaning_disc", "tablet_tub", "descaler", "wdt_tool", "filter_cartridge", "filter_cartridge_new", "grinder_brush",
                                               "glass_cup", "sink", "hopper", "hopper_lid", "burr",
                                               "basket_single_1", "basket_single_2", "razor", "dosing_funnel", "filter_holder", "cleaning_tool"}   # coffee_manual_coverage batch 1                                      # plan 2 Task 4: 25 props

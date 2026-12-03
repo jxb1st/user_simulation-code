@@ -23,7 +23,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from blender_args import parse_script_args  # noqa: E402
-from device_video.fx import fill_materials, level_keys, state_fx_keys  # noqa: E402
+from device_video.fx import fill_colour_keys, fill_materials, level_keys, merge_effect_intervals, state_fx_keys  # noqa: E402
 
 
 def main():
@@ -47,6 +47,26 @@ def main():
     controls = json.loads(Path(a.controls_json).read_text())
     rig = bpy.data.objects[bm["armature_object"]]
     hz = meta["meta"]["control_hz"]
+    ROAST_RGB = {"light": (0.42, 0.26, 0.13), "medium": (0.22, 0.12, 0.06), "dark": (0.12, 0.06, 0.03)}
+    roast = meta["meta"].get("roast")
+    if roast:                                                                # the beans' roast colours every bean material (Task 6)
+        for mname in ("prop.fx_beans",):
+            m = bpy.data.materials.get(mname)
+            if m is not None and m.use_nodes and "Principled BSDF" in m.node_tree.nodes:
+                m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*ROAST_RGB[roast], 1.0)
+                print(f"[bake_run] beans: {roast} roast → {mname}")
+    for pid in meta["meta"].get("absent_props", []):                       # cup variants not on the counter in this program (Task 6)
+        root_obj = bpy.data.objects.get(f"prop.{pid}")
+        if root_obj is None:
+            raise KeyError(f"absent prop {pid}: no prop.{pid} object in the scene")
+        todo = [root_obj]
+        while todo:
+            o = todo.pop()
+            o.hide_render = o.hide_viewport = True
+            o.keyframe_insert("hide_render", frame=0)
+            o.keyframe_insert("hide_viewport", frame=0)
+            todo += list(o.children)
+        print(f"[bake_run] absent prop {pid}: hidden with its children")
 
     # 1. Measured device motion → pivots (physics-owned channels)
     baked_parts = {}
@@ -82,6 +102,7 @@ def main():
     effects = [e for e in meta["events"] if e.get("type") == "effect"]
     cavity = scene_info["anchors_world"].get("cavity_place")
     light_obj = None
+    effects = merge_effect_intervals(effects, fps)                            # a chunked shot's fx_brew as one interval (coffee_sim_realism Task 4)
     for e in effects:
         if e["id"] == "interior_light" and cavity is not None:
             if light_obj is None:
@@ -178,15 +199,26 @@ def main():
                     if fc.data_path in ("scale", "location") and fc.array_index == 2:
                         for kp in fc.keyframe_points:
                             kp.interpolation = "LINEAR"
-        for fid, mat_name in fill_materials(level_events).items():        # the fill renders as the substance it first receives
-            if mat_name not in bpy.data.materials:
-                raise KeyError(f"fill {fid}: no material {mat_name!r} in the scene (add it to build_props.liquids)")
+        for fid, ckeys in fill_colour_keys(level_events, fps).items():      # the fill is coloured by what it holds (coffee_sim_realism Task 1)
             for name in lk:
                 if re.search(rf"\.{re.escape(fid)}(\.|$)", name):
                     o = bpy.data.objects[name]
                     for i in range(len(o.data.materials)):
-                        o.data.materials[i] = bpy.data.materials[mat_name]
-                    print(f"[bake_run] fill {name}: material {mat_name}")
+                        m = o.data.materials[i].copy()                      # one material per fill mesh: its colour is keyed per run
+                        m.name = f"{name}.mix"
+                        o.data.materials[i] = m
+                        b = m.node_tree.nodes["Principled BSDF"]
+                        for f, rgb, alpha in ckeys:
+                            b.inputs["Base Color"].default_value = (*rgb, 1.0)
+                            b.inputs["Base Color"].keyframe_insert("default_value", frame=f)
+                            b.inputs["Alpha"].default_value = alpha
+                            b.inputs["Alpha"].keyframe_insert("default_value", frame=f)
+                        if any(k[2] < 1.0 for k in ckeys):
+                            m.blend_method = "BLEND"
+                        for fc in m.node_tree.animation_data.action.fcurves:
+                            for kp in fc.keyframe_points:
+                                kp.interpolation = "LINEAR"
+                    print(f"[bake_run] fill {name}: colour keys {[(f, tuple(round(c, 2) for c in rgb)) for f, rgb, _ in ckeys]}")
         print(f"[bake_run] level effects: {len(level_events)} events → {len(lk)} meshes")
 
     # 2b. Display states (authored illustrative effect): every display material gets one extra emission texture per state,

@@ -32,6 +32,7 @@ PART_NAMES = {   # adapter part name → words (the device name + " door" etc. a
 }
 PROP_NAMES = {
     "bowl": ["bowl"], "mug": ["mug", "cup"], "cup": ["cup", "espresso cup"], "jug": ["jug", "milk jug", "pitcher"],
+    "latte_mug": ["latte mug", "mug", "cup", "big cup", "ceramic mug"], "takeaway_cup": ["takeaway cup", "paper cup", "to-go cup", "take-away cup", "cup"],   # cup variants (Task 6)
     "saucepan": ["saucepan", "sauce pan", "pan", "pot", "small pot"], "stockpot": ["stockpot", "stock pot", "pot", "big pot", "large pot"],
     "portafilter": ["portafilter", "filter holder", "handle"], "tamper": ["tamper"],
     "paper_stack_desk": ["paper stack", "stack of paper", "paper", "stack", "sheets"], "kettle": ["kettle"],
@@ -72,6 +73,7 @@ REGION_NAMES = {
     "cavity_place_right": ["right side of the turntable", "right of the turntable"],
     "cup_place": ["drip tray", "under the group head", "under the spout", "under the spouts"],
     "jug_place": ["under the steam wand", "under the wand", "steaming position"], "jug_down": ["counter beside the machine", "beside the machine"],
+    "serve_spot": ["serving spot", "the serving spot", "front of the counter", "counter in front", "serving place"],   # coffee_sim_realism Task 5
     "cradle_rest": ["grinder cradle", "cradle", "grinder"], "group_locked": ["group head", "group", "brew head"], "tamp_on_basket": ["basket", "portafilter basket"],
     "hot_water_place": ["under the hot water outlet", "under the hot-water outlet", "hot water outlet", "hot-water outlet", "hot water spout", "under the hot water spout"],
     "scale_place": ["on the scale", "scale", "scale pan", "scales"], "deck_place": ["on the top deck", "top deck", "cup warmer", "warming tray", "top of the machine", "cup-warming deck"],
@@ -131,7 +133,10 @@ def _words_from_label(label):
 class SceneGraph:
     """Entities of one scene with frames: device axes (front/up/right), the actor's position, facing and right axis."""
 
-    def __init__(self, scene_name, scene_info=None):
+    def __init__(self, scene_name, scene_info=None, variants=None):
+        """`variants`: {group: prop id} — of the props that share a home (`variant_of: group` in the scene yaml; the group's own prop is
+        its default) only the chosen one is in the graph; the others are listed in `absent_props` and hidden by the bake
+        (coffee_sim_realism Task 6, 2026-12-02)."""
         self.sc, self.dev = scene_mod.load(scene_name)
         self.scene_name = scene_name
         self.scene_id = self.sc["scene_id"]
@@ -153,6 +158,19 @@ class SceneGraph:
         self.shoulders = {"left": np.asarray(scene_info["shoulder_L_world"], float), "right": np.asarray(scene_info["shoulder_R_world"], float)}
         self.anchors = scene_info["anchors_world"]
         self.props_cfg = yaml.safe_load((CONFIG_DIR / "props.yaml").read_text())["props"]
+        groups = {}
+        for pid, p in scene_info.get("props_world", {}).items():
+            if p.get("variant_of"):
+                groups.setdefault(p["variant_of"], []).append(pid)
+        chosen = {}
+        for g, v in dict(variants or {}).items():
+            if g not in groups:
+                raise KeyError(f"variants: no group {g!r} in the scene (groups: {', '.join(sorted(groups)) or 'none'})")
+            if v != g and v not in groups[g]:
+                raise KeyError(f"variants: {v!r} is not a {g} variant (one of {', '.join([g] + groups[g])})")
+            chosen[g] = v
+        self.variants = {g: chosen.get(g, g) for g in groups}
+        self.absent_props = sorted(pid for g, ids in groups.items() for pid in [g] + ids if pid != self.variants[g])
         self.entities = []
         self._build()
         self.by_id = {e.id: e for e in self.entities}
@@ -241,6 +259,8 @@ class SceneGraph:
                   extra={"support": True, "half_size": [sup["size_m"][0] / 2, sup["size_m"][1] / 2], "top": sup["top_z_m"]})
         # objects (props)
         for pid, p in self.info.get("props_world", {}).items():
+            if pid in self.absent_props:                                     # a cup variant not on the counter in this program
+                continue
             spec = self.props_cfg[pid]
             size = np.asarray(spec["bbox"]["max"]) - np.asarray(spec["bbox"]["min"])
             self._add(id=pid, kind="object", names=PROP_NAMES.get(pid, [pid.replace("_", " ")]) + ["object", "thing", "item"],
@@ -249,7 +269,7 @@ class SceneGraph:
                              "mass_kg": float(spec.get("mass_kg", 0.0)),
                              "container": pid in ("bowl", "mug", "cup", "jug", "saucepan", "stockpot", "kettle", "bean_bag", "dosing_cup", "glass",
                                                   "ice_bucket", "milk_carton", "water_pitcher", "knock_box", "portafilter",
-                                                  "glass_cup", "sink", "hopper", "tablet_tub", "descaler")})
+                                                  "glass_cup", "sink", "hopper", "tablet_tub", "descaler", "latte_mug", "takeaway_cup")})
 
     def _grid(self):
         """Panel rows (by height) and columns (by lateral position) of the controls of the device, in the device frame."""

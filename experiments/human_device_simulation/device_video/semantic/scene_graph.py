@@ -69,7 +69,10 @@ def build(graph, state, logic, t):
             nodes[e.id] = {"kind": e.kind, "attrs": {}}
     L = logic.ledger
     if L is not None:
+        absent = getattr(logic, "absent", ())                                 # cup variants not on the counter: no node (coffee_sim_realism Task 6)
         for cid in L.unit:
+            if cid in absent:
+                continue
             node = nodes.setdefault(cid, {"kind": "container", "attrs": {}})
             node["attrs"].update({"unit": L.unit[cid], "capacity": L.capacity[cid], "total": L.total(cid)})
             node["attrs"].update({flag: bool(v) for flag, v in L.flags[cid].items()})

@@ -4,28 +4,31 @@
 program_id: coffee_hot_water_tea
 scene: coffee_machine
 seed: 37
-goal: Fill the cup with 200 mL of hot water for tea
+goal: Fill the mug with 200 mL of hot water for tea
 corpus:
   row: 15
   tier: drink
   rendered: false
+start_state:
+  variants: {cup: latte_mug}   # coffee_sim_realism Task 6: this drink in the the mug
 actions:
 - proc: hot_water
   args:
-    cup: the cup
+    cup: the mug
     qty: 200 mL
-- move the cup back where it was
+- move the mug back where it was
+- serve the mug   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: tea_water
-  words: 200 mL of hot water in the cup, cup home
+  words: 200 mL of hot water in the mug, served
   when: end
   all:
-  - node: cup
+  - node: latte_mug
     attr: water_ml
     min: 199.5
-  - node: cup
+  - node: latte_mug
     attr: water_ml
     max: 200.5
   - edge: at
-    from: cup
-    to: home
+    from: latte_mug
+    to: serve_spot

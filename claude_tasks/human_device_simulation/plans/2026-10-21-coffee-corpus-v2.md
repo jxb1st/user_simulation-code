@@ -110,3 +110,9 @@ holds 2 CUP + POWER 5 s, program_shot ends in the temperature mode (PROGRAM + PO
 Batches 5–6: `unscrew_tip` / `clear_tip` / `screw_tip` in purge_wipe_wand, end_of_day and weekly (which also wipe the group head);
 distribute_tamp, lungo, ristretto and espresso_double wipe the portafilter after tamping; latte, cappuccino and iced_latte tap the glass,
 flat_white and cortado swirl it; empty_hopper runs the grinder empty afterwards. 25 primitives, 567 sentences.
+
+## 2026-12-02 — coffee_sim_realism: the drinks end served
+- 26th primitive `serve <ref>` (forms "serve the glass cup", "serve the cup on the serving spot", "put <ref> on the serving spot"): the
+  drink's vessel set down on the new scene anchor `serve_spot` (counter front, in front of the person). Every drink task (15) ends
+  with it; the two end sub-goals that said "cup home" now say served. Corpus after: 582 sentences, 40/40 tasks, entropy 0.758
+  (0.7425 when the ending was a plain `move` — the reason for the primitive). One more primitive clip (`serve`, ego view) to bake.

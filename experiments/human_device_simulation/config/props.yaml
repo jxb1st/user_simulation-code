@@ -35,28 +35,28 @@ props:
     mass_kg: 0.45
     bbox: {min: [-0.034, -0.153, 0.0], max: [0.034, 0.034, 0.045]}   # handle toward -Y; bottomless since 2026-10-18 (origin 14 mm under the ring)
     grasps:
-      handle: {position_m: [0.0, -0.094, 0.030], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 1.0, 0.0]}
+      handle: {position_m: [0.0, -0.094, 0.030], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 1.0, 0.0], radius_m: 0.013}
     place_contact: bottom_centre
   tamper:
     object: prop.tamper
     mass_kg: 0.25
     bbox: {min: [-0.0265, -0.0265, 0.0], max: [0.0265, 0.0265, 0.09]}
     grasps:
-      knob: {position_m: [0.0, 0.0, 0.070], grip_template: knob_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 0.0, 1.0]}
+      knob: {position_m: [0.0, 0.0, 0.070], grip_template: knob_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.016}
     place_contact: bottom_centre
   jug:
     object: prop.jug
     mass_kg: 0.30
     bbox: {min: [-0.044, -0.044, 0.0], max: [0.0724, 0.044, 0.1]}
     grasps:
-      handle: {position_m: [0.066, 0.0, 0.052], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      handle: {position_m: [0.066, 0.0, 0.052], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.004}
     place_contact: bottom_centre
   cup:
     object: prop.cup
     mass_kg: 0.12
     bbox: {min: [-0.0315, -0.0315, 0.0], max: [0.044, 0.0315, 0.065]}
     grasps:
-      handle: {position_m: [0.040, 0.0, 0.034], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      handle: {position_m: [0.040, 0.0, 0.034], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.004}
     place_contact: bottom_centre
   # --- coffee station props (2026-10-18): bean bag, dosing cup, glass, ice bucket + scoop, milk carton, water pitcher, knock box
   bean_bag:
@@ -64,7 +64,7 @@ props:
     mass_kg: 0.30
     bbox: {min: [-0.052, -0.032, 0.0], max: [0.052, 0.032, 0.191]}
     grasps:
-      body: {position_m: [0.050, 0.0, 0.090], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      body: {position_m: [0.050, 0.0, 0.090], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.05}
     place_contact: bottom_centre
   dosing_cup:
     object: prop.dosing_cup
@@ -78,35 +78,35 @@ props:
     mass_kg: 0.25
     bbox: {min: [-0.038, -0.038, 0.0], max: [0.038, 0.038, 0.120]}
     grasps:
-      body: {position_m: [0.038, 0.0, 0.060], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      body: {position_m: [0.038, 0.0, 0.060], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.038}
     place_contact: bottom_centre
   ice_bucket:
     object: prop.ice_bucket
     mass_kg: 0.60
     bbox: {min: [-0.065, -0.065, 0.0], max: [0.097, 0.065, 0.130]}
     grasps:
-      handle: {position_m: [0.090, 0.0, 0.090], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      handle: {position_m: [0.090, 0.0, 0.090], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.005}
     place_contact: bottom_centre
   scoop:
     object: prop.scoop
     mass_kg: 0.08
     bbox: {min: [-0.025, -0.025, 0.0], max: [0.145, 0.025, 0.030]}
     grasps:
-      handle: {position_m: [0.100, 0.0, 0.022], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [1.0, 0.0, 0.0]}
+      handle: {position_m: [0.100, 0.0, 0.022], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [1.0, 0.0, 0.0], radius_m: 0.006}
     place_contact: bottom_centre
   milk_carton:
     object: prop.milk_carton
     mass_kg: 1.05
     bbox: {min: [-0.037, -0.035, 0.0], max: [0.035, 0.035, 0.215]}
     grasps:
-      body: {position_m: [0.035, 0.0, 0.095], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      body: {position_m: [0.035, 0.0, 0.095], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.035}
     place_contact: bottom_centre
   water_pitcher:
     object: prop.water_pitcher
     mass_kg: 0.55
     bbox: {min: [-0.065, -0.065, 0.0], max: [0.097, 0.065, 0.200]}
     grasps:
-      handle: {position_m: [0.090, 0.0, 0.120], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      handle: {position_m: [0.090, 0.0, 0.120], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.006}
     place_contact: bottom_centre
   knock_box:
     object: prop.knock_box
@@ -172,12 +172,40 @@ props:
     grasps:
       handle: {position_m: [0.045, 0.0, 0.013], grip_template: bar_grip, approach_dir: [0.0, 0.0, 1.0], handle_axis: [-1.0, 0.0, 0.0]}
     place_contact: bottom_centre
+  latte_mug:                                 # coffee_sim_realism Task 6 (2026-12-02): a cup variant (start_state.variants: {cup: latte_mug})
+    object: prop.latte_mug
+    mass_kg: 0.3
+    bbox:
+      min: [-0.042, -0.042, 0.0]
+      max: [0.064, 0.042, 0.095]
+    grasps:
+      handle:
+        radius_m: 0.005
+        position_m: [0.058, 0.0, 0.048]
+        grip_template: handle_wrap
+        approach_dir: [1.0, 0.0, 0.0]
+        handle_axis: [0.0, 0.0, 1.0]
+    place_contact: bottom_centre
+  takeaway_cup:                              # a cup variant: a tapered paper cup with a sleeve
+    object: prop.takeaway_cup
+    mass_kg: 0.05
+    bbox:
+      min: [-0.045, -0.045, 0.0]
+      max: [0.045, 0.045, 0.11]
+    grasps:
+      side:
+        radius_m: 0.042
+        position_m: [0.042, 0.0, 0.055]
+        grip_template: handle_wrap
+        approach_dir: [1.0, 0.0, 0.0]
+        handle_axis: [0.0, 0.0, 1.0]
+    place_contact: bottom_centre
   glass_cup:
     object: prop.glass_cup
     mass_kg: 0.20
     bbox: {min: [-0.035, -0.035, 0.0], max: [0.035, 0.035, 0.120]}
     grasps:
-      side: {position_m: [0.035, 0.0, 0.060], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}
+      side: {position_m: [0.035, 0.0, 0.060], grip_template: handle_wrap, approach_dir: [1.0, 0.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.035}
     place_contact: bottom_centre
   sink:
     object: prop.sink
@@ -189,7 +217,7 @@ props:
     mass_kg: 0.25
     bbox: {min: [-0.064, -0.064, 0.0], max: [0.064, 0.064, 0.140]}       # home: seated on the grinder (device anchor hopper_seat)
     grasps:
-      collar: {position_m: [0.0, -0.061, 0.050], grip_template: handle_wrap, approach_dir: [0.0, -1.0, 0.0], handle_axis: [0.0, 0.0, 1.0]}   # the body just above the twist collar, from the front
+      collar: {position_m: [0.0, -0.061, 0.050], grip_template: handle_wrap, approach_dir: [0.0, -1.0, 0.0], handle_axis: [0.0, 0.0, 1.0], radius_m: 0.06}   # the body just above the twist collar, from the front
     place_contact: bottom_centre
   hopper_lid:
     object: prop.hopper_lid

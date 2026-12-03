@@ -102,10 +102,12 @@ def resolve_for_blender(sc, dev):
                   "approach_dir": _l(rotate(pquat, g["approach_dir"]))}
             if "handle_axis" in g:
                 gw["handle_axis"] = _l(rotate(pquat, g["handle_axis"]))
+            if "radius_m" in g:
+                gw["radius_m"] = float(g["radius_m"])                      # the handle / body radius: the wrap grip's curl (Task 7)
             grasps[gname] = gw
         props.append({"id": placement["id"], "object": spec["object"], "world_pos": _l(ppos), "world_quat": _l(pquat),
                       "mass_kg": spec["mass_kg"], "bbox": spec["bbox"], "grasps_world": grasps,
-                      "place_contact": spec.get("place_contact", "bottom_centre")})
+                      "place_contact": spec.get("place_contact", "bottom_centre"), "variant_of": placement.get("variant_of")})
         # the prop's starting spot is a place anchor too (put it back where it came from)
         anchors[f"prop_home.{placement['id']}"] = {"name": f"prop_home.{placement['id']}", "parent_part": None,
                                                    "position": _l(ppos), "rotation_wxyz": _l(pquat), "grip_template": None,

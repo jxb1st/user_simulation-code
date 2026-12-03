@@ -411,6 +411,24 @@ def _motion_tap(p, n, motion_s):
     return _segment_path([np.zeros(3)] + [up, np.zeros(3)] * int(p["taps"]), n), np.zeros(n)
 
 
+WRAP_GRIPS = ("handle_wrap", "bar_grip", "bar_hook", "knob_grip", "palm_wrap")   # grips whose fingers wrap what they hold
+
+
+def wrap_curl_scale(grasp):
+    """How much more (a thin handle) or less (a wide body) than the template the fingers curl for a wrap grip: 1.25 − 10·radius_m in
+    [0.8, 1.2] (4 mm → 1.2, 20 mm → 1.05, 38 mm → 0.87); 1.0 without a radius or for a non-wrap grip (coffee_sim_realism Task 7)."""
+    if not grasp or grasp.get("radius_m") is None or grasp.get("grip_template") not in WRAP_GRIPS:
+        return 1.0
+    return float(np.clip(1.25 - 10.0 * float(grasp["radius_m"]), 0.8, 1.2))
+
+
+def grip_curl(grips, name, grasp=None):
+    """(curl per finger in [0, 1], thumb abduction) of grip template `name`, the curl scaled by the grasp's radius for wrap grips."""
+    g = grips[name]
+    curl = np.array([g["curl"][f] for f in FINGERS], float) * (wrap_curl_scale(grasp) if name in WRAP_GRIPS else 1.0)
+    return np.clip(curl, 0.0, 1.0), float(g["thumb_abduction_rad"])
+
+
 SUB_MOTIONS = {"stroke": _motion_stroke, "stir": _motion_circle, "press_down": _motion_press_down, "twist": _motion_twist,
                "swirl": _motion_circle, "tap": _motion_tap}
 
@@ -585,15 +603,15 @@ class _Compiler:
         self.own.update({f"device.{name}": np.zeros(n, dtype=np.int8) for name in self.tracks})
         self.own.update({f"prop.{pid}": np.zeros(n, dtype=np.int8) for pid in self.props})
         self.attached = {}                       # prop id -> {"side", "offset_pos", "offset_quat"}
+        self.active_grasp = {"L": None, "R": None}   # the grasp each hand holds a prop by (its radius scales the wrap grip's curl; Task 7)
         self.events = []
 
     # ---- helpers
     def idx(self, time_s):
         return int(round(time_s * self.hz))
 
-    def grip_vec(self, name):
-        g = self.grips[name]
-        return np.array([g["curl"][f] for f in FINGERS], float), float(g["thumb_abduction_rad"])
+    def grip_vec(self, name, grasp=None):
+        return grip_curl(self.grips, name, grasp)
 
     def anchor(self, name):
         """Anchor in its current world pose (follows the part's current track value if the anchor sits on a jointed part)."""
@@ -662,12 +680,13 @@ class _Compiler:
         if pt is not None:
             self.pitch[side][i:] = pt
 
-    def move_hand(self, side, i0, i1, pos_goal, quat_goal, grip_name, root_goal, pitch_goal, path=None):
-        """Min-jerk transition of the hand channels over [i0, i1]; `path` overrides the straight line."""
+    def move_hand(self, side, i0, i1, pos_goal, quat_goal, grip_name, root_goal, pitch_goal, path=None, grasp=None):
+        """Min-jerk transition of the hand channels over [i0, i1]; `path` overrides the straight line. The finger curl of a wrap grip
+        follows the grasp's radius (`grasp`, else the hand's active grasp while it holds a prop; coffee_sim_realism Task 7)."""
         p0, q0 = self.hand_pos[side][i0].copy(), self.hand_quat[side][i0].copy()
         c0, ab0 = self.curl[side][i0].copy(), self.abd[side][i0]
         r0, pt0 = self.root[side][i0].copy(), self.pitch[side][i0]
-        c_goal, ab_goal = self.grip_vec(grip_name)
+        c_goal, ab_goal = self.grip_vec(grip_name, grasp if grasp is not None else self.active_grasp.get(side))
         k = np.arange(i0, i1 + 1)
         u = min_jerk((k - i0) / max(1, i1 - i0))
         self.hand_pos[side][k] = path if path is not None else p0 + (pos_goal - p0) * u[:, None]
@@ -837,6 +856,7 @@ class _Compiler:
         ev.update({"part": part, "joint_from": q_from, "joint_to": q_to, "grip": grip})
 
     def _attach_prop(self, side, prop_id, grasp_name, t, i):
+        self.active_grasp[side] = self.prop_grasp(prop_id, grasp_name)        # Task 7: the wrap grip's curl follows this grasp's radius
         g = self.prop_grasp(prop_id, grasp_name)
         pos_goal, quat_goal = self.hand_goal(side, g, g["grip_template"], np.asarray(g["position"], float))
         if np.linalg.norm(self.hand_pos[side][i] - pos_goal) > ATTACH_PROXIMITY_M:
@@ -852,6 +872,8 @@ class _Compiler:
                             "offset_in_hand": {"pos": off_pos.round(6).tolist(), "quat": np.round(off_quat, 6).tolist()}})
 
     def _detach_prop(self, prop_id, t, i):
+        if prop_id in self.attached:
+            self.active_grasp[self.attached[prop_id]["side"]] = None
         self.attached.pop(prop_id, None)
         self.props[prop_id][i + 1:] = self.props[prop_id][i]
         self.events.append({"type": "detach", "t": t, "prop": prop_id, "mechanism": "assisted_grasp",
@@ -890,7 +912,7 @@ class _Compiler:
         self.move_hand(side, i0, i_r, pos_s, quat_s, "open", root_s, pitch_s)
         pos_g, quat_g = self.hand_goal(side, g, grip, contact)
         root_g, pitch_g, _ = self.lean_for(side, pos_g)
-        self.move_hand(side, i_r, i_g, pos_g, quat_g, grip, root_g, pitch_g)
+        self.move_hand(side, i_r, i_g, pos_g, quat_g, grip, root_g, pitch_g, grasp=g)
         self._attach_prop(side, prop_id, grasp_name, self.t[i_g], i_g)
         # transport: lift, (go to the device front if the place point is inside the device), enter, lower
         place_anchor = self.anchor(s["place"])
@@ -1090,7 +1112,7 @@ class _Compiler:
         self.move_hand(side, i0, i_r, pos_s, quat_s, "open", root_s, pitch_s)
         pos_g, quat_g = self.hand_goal(side, g, grip, contact)
         root_g, pitch_g, _ = self.lean_for(side, pos_g)
-        self.move_hand(side, i_r, i_g, pos_g, quat_g, grip, root_g, pitch_g)
+        self.move_hand(side, i_r, i_g, pos_g, quat_g, grip, root_g, pitch_g, grasp=g)
         self._attach_prop(side, prop_id, grasp_name, self.t[i_g], i_g)
         return {"g": g, "grip": grip, "appr": appr, "contact": contact, "quat": quat_g, "root": root_g, "pitch": pitch_g, "i_g": i_g,
                 "hand": self.hand_pos[side][i_g].copy(), "pose": self.props[prop_id][i_g].copy(), "off": self.attached[prop_id]}
@@ -1275,7 +1297,7 @@ class _Compiler:
                 t0, t1 = (ev["t_pour0"], ev["t_pour1"]) if "t_pour0" in ev else (ev["t_motion0"], ev.get("t_level1", ev["t_motion1"])) if "t_motion0" in ev else (s["t_start"], s["t_end"])
                 self.events.append({"type": "level", "id": lv["id"], "t0": float(t0), "t1": float(t1), "v0": float(lv["v0"]), "v1": float(lv["v1"]),
                                     "capacity": float(lv["capacity"]), "height_m": float(lv["height_m"]), "carries": list(lv.get("carries", [])),
-                                    "substance": lv.get("substance"),
+                                    "substance": lv.get("substance"), "mix": dict(lv.get("mix") or {}),   # the fill's colour (fx.fill_colour_keys)
                                     "mechanism": "illustrative_effect"})
             if s["action"] not in ("pick_place", "pour"):
                 self._follow_props(i0, i1)
@@ -1303,7 +1325,7 @@ class _Compiler:
             cam_pos, cam_look = subject_track(self.steps, self._subject_pos, cam_cfg, self.t)
         ego_cfg = (self.scene.get("camera_config") or {}).get("ego") or {}
         ego_look = ego_look_track(self.steps, self._ego_subject_pos, self.t, rest=ego_cfg.get("rest_look_m"), fallback=self.look)
-        meta = {"sequence_id": self.seq["sequence_id"], "seed": self.seq.get("seed"), "control_hz": self.hz,
+        meta = {"sequence_id": self.seq["sequence_id"], "seed": self.seq.get("seed"), "control_hz": self.hz, "absent_props": list(self.seq.get("absent_props") or []), "roast": self.seq.get("roast"),
                 "scene_id": self.scene["scene_id"], "device_id": self.device["device_id"],
                 "arm_length_R_m": float(self.scene["arm_length_R_m"]), "arm_length_L_m": float(self.scene.get("arm_length_L_m", 0.0)),
                 "reach_fraction": float(self.scene.get("reach_fraction", REACH_FRACTION)),

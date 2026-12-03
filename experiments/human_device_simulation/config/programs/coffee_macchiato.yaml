@@ -34,6 +34,7 @@ actions:
 - proc: wipe_wand
 - pour 20 mL of milk from the jug into the glass cup slowly
 - move the glass cup back where it was
+- serve the glass cup   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: macchiato
   words: 20 mL of milk on 30 mL of espresso

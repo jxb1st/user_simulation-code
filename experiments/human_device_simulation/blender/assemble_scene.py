@@ -301,7 +301,7 @@ def main():
             "props_world": {p["id"]: {"object": p["object"], "world_pos": list(prop_objs[p["id"]].matrix_world.translation),
                                       "world_quat": list(prop_objs[p["id"]].matrix_world.to_quaternion()),
                                       "grasps_world": p["grasps_world"], "bbox": p["bbox"], "mass_kg": p["mass_kg"],
-                                      "place_contact": p["place_contact"]} for p in r.get("props", [])},
+                                      "place_contact": p["place_contact"], "variant_of": p.get("variant_of")} for p in r.get("props", [])},
             "ego_camera_world_matrix_rest": [list(row) for row in ego.matrix_world],
             "shoulder_R_world": list(rig.matrix_world @ rig.pose.bones[rig_json["R"]["upperarm"][0]].head),
             "hand_target_R_world_rest": list(hand.matrix_world.translation),

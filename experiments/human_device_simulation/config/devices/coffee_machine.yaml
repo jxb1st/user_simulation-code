@@ -856,16 +856,20 @@ illustrative_effects:
     note: grounds appear in the cradle basket while grinding
   fx_brew:
     blender_objects:
+    - dev.coffee_machine.object.fx_brew_crema_l
+    - dev.coffee_machine.object.fx_brew_crema_r
     - dev.coffee_machine.object.fx_brew_stream_l
     - dev.coffee_machine.object.fx_brew_stream_r
     note: two espresso streams from the spouts; the gauge needle rises (effect_profile)
   fx_steam:
     blender_objects:
-    - dev.coffee_machine.steam_wand.fx_steam_cone
+    - dev.coffee_machine.steam_wand.fx_steam_wisp_0
+    - dev.coffee_machine.steam_wand.fx_steam_wisp_1
     note: steam cone at the wand tip
   fx_hot_water:
     blender_objects:
     - dev.coffee_machine.object.fx_hot_water
+    - dev.coffee_machine.object.fx_hot_water_splash
     note: water stream from the hot-water outlet
   fx_tank_fill:
     blender_objects:

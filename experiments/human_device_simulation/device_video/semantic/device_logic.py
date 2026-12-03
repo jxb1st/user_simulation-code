@@ -549,6 +549,8 @@ class CoffeeMachineLogic(DeviceLogic):
         "ice_bucket": {"unit": "g", "capacity": 250.0, "start": {"ice": 250.0}},
         # plan 2 Task 4: the glass cup, the sink (what is poured into it disappears from view: it holds unboundedly), the cleaning supplies
         "glass_cup": {"unit": "mL", "capacity": 300.0, "start": {}, "flags": {"crema": False}},
+        "latte_mug": {"unit": "mL", "capacity": 320.0, "start": {}, "flags": {"crema": False}},    # cup variants (coffee_sim_realism Task 6)
+        "takeaway_cup": {"unit": "mL", "capacity": 350.0, "start": {}, "flags": {"crema": False}},
         "sink": {"unit": "mL", "capacity": 1e6, "start": {}},
         "tablet_tub": {"unit": "tablet", "capacity": 10.0, "start": {"tablet": 10.0}},
         "descaler": {"unit": "mL", "capacity": 500.0, "start": {"descaler": 500.0}},
@@ -556,15 +558,20 @@ class CoffeeMachineLogic(DeviceLogic):
     PLACE_CONTAINER = {"hopper_fill": "hopper", "tank_fill": "water_tank"}      # device places that are containers
     # continuous fills (2026-10-19): one scalable mesh per container, driven by `level` events (device_video.fx.level_keys)
     FILL = {"cup": "fx_cup_fill", "glass": "fx_glass_fill", "jug": "fx_jug_fill", "water_tank": "fx_tank_fill", "water_pitcher": "fx_water_pitcher_fill", "hopper": "fx_hopper_fill",
-            "glass_cup": "fx_glass_cup_fill", "portafilter": "fx_portafilter_grounds",   # fx_hopper_fill is the hopper prop's since plan 2 Task 4;
+            "glass_cup": "fx_glass_cup_fill", "latte_mug": "fx_latte_mug_fill", "takeaway_cup": "fx_takeaway_cup_fill", "portafilter": "fx_portafilter_grounds",   # fx_hopper_fill is the hopper prop's since plan 2 Task 4;
             "dosing_cup": "fx_dosing_cup_grounds", "drip_tray": "fx_tray_fill"}   # the portafilter's grounds column is full at 22 g, the dosing cup's at
                                                                     # 25 g; the drip tray's water column (a device mesh) at 500 mL (plan 3 Task 1)
-    CARRIES = {"jug": ["fx_jug_foam"], "cup": ["fx_cup_crema", "fx_cup_milk"], "glass_cup": ["fx_glass_cup_crema", "fx_glass_cup_milk", "fx_glass_cup_rosetta"]}   # caps that ride on the fill surface
+    CARRIES = {"jug": ["fx_jug_foam"], "cup": ["fx_cup_crema", "fx_cup_milk", "fx_cup_foam_thick"],
+               "glass_cup": ["fx_glass_cup_crema", "fx_glass_cup_milk", "fx_glass_cup_foam_thick", "fx_glass_cup_rosetta"],
+               "latte_mug": ["fx_latte_mug_crema", "fx_latte_mug_milk", "fx_latte_mug_foam_thick"],
+               "takeaway_cup": ["fx_takeaway_cup_crema", "fx_takeaway_cup_milk", "fx_takeaway_cup_foam_thick"]}   # caps that ride on the fill surface
+    FOAM_THICK_ML = 60.0                                                  # foam poured into a cup from here on shows the thick dome (a cappuccino: 120 mL of foam
+                                                                          # in 150 mL of milk, 100 mL poured → 80; velvety milk gives 53, microfoam 33)
     _fill_heights = None
     CONTAINER_WORDS = {"hopper": "the hopper", "water_tank": "the water tank", "drip_tray": "the drip tray"}   # props keep their id: the session names them ("the cup")
     display_ids = ("scale",)
     # plan 2 Task 5: the state the coffee families change and the corpus sub-goals test (names fixed in 2026-10-19-coffee-corpus.md)
-    CUPS = ("cup", "glass_cup", "glass")                                  # vessels a drink goes into: espresso / milk / water / ice, crema, rosetta, warm
+    CUPS = ("cup", "glass_cup", "glass", "latte_mug", "takeaway_cup")                                  # vessels a drink goes into: espresso / milk / water / ice, crema, rosetta, warm
     CLEANABLE = ("portafilter", "jug", "dosing_cup") + CUPS               # rows with a `clean` attribute (rinse sets it, a shot or milk dirties it;
                                                                           # the dosing cup: Task 9 review ruling, design row 30)
     FILTERS = ("single", "double")                                        # the filter basket (single / double wall)
@@ -649,7 +656,8 @@ class CoffeeMachineLogic(DeviceLogic):
                     "filter_age": "count", "clean_light": "bool", "descale_light": "bool", "grinder_clean": "bool", "backflush_cycles": "count",
                     "tamped_kpa": "number", "distributed": "bool", "trimmed": "bool", "milk_temp_c": "number", "foam_ml": "number", "swirled": "bool", "tapped": "bool",
                     "heating_left_s": "number", "temp_offset_f": "number", "wand_blocked": "bool", "burr_well_g": "number",
-                    "warm": "cups", "rosetta": "cups", "clean": "clean"}  # `start_state.device` keys → value kind
+                    "warm": "cups", "rosetta": "cups", "clean": "clean", "roast": "roast"}  # `start_state.device` keys → value kind
+    ROASTS = ("light", "medium", "dark")                                    # the beans' roast: the bake colours the beans (coffee_sim_realism Task 6)
     START_DERIVED = {"tray_ml": "ledger.drip_tray", "knock_box_pucks": "ledger.knock_box", "tank_ml": "ledger.water_tank", "beans_g": "ledger.hopper",
                      "grounds_g": "ledger.portafilter or ledger.dosing_cup", "puck": "ledger.portafilter.flags", "locked": "at: {portafilter: group_locked}",
                      "hopper_on": "at.hopper", "burr_on": "at.burr", "cartridge": "at.filter_cartridge / at.filter_cartridge_new",
@@ -697,7 +705,9 @@ class CoffeeMachineLogic(DeviceLogic):
         self.tamped_kpa = 0.0                     # the tamp pressure on the portafilter's grounds (the attribute is 0 while not tamped)
         self.distributed = False                  # the grounds in the portafilter were distributed (WDT)
         self.milk_temp_c = 4.0                    # the milk in the jug: temperature, foam, swirled / tapped
+        self.roast = "medium"                     # the beans' roast (start_state.device.roast; the bake colours the beans by it)
         self.foam_ml = 0.0
+        self.foam_in = {}                         # CUPS → mL of foam a pour carried in (coffee_sim_realism Task 3: the cap it shows)
         self.swirled = False
         self.tapped = False
         self.warm = set()                         # CUPS that were preheated
@@ -867,6 +877,11 @@ class CoffeeMachineLogic(DeviceLogic):
             if k not in self.START_FIELDS:
                 raise KeyError(f"start_state.device: unknown key {k!r}; valid: {', '.join(sorted(self.START_FIELDS))}")
             kind = self.START_FIELDS[k]
+            if kind == "roast":
+                if v not in self.ROASTS:
+                    raise ValueError(f"start_state.device.roast must be one of {', '.join(self.ROASTS)}, got {v!r}")
+                self.roast = v
+                continue
             if kind == "bool":
                 if type(v) is not bool:
                     raise ValueError(f"start_state.device.{k} must be true or false, got {v!r}")
@@ -1308,13 +1323,21 @@ class CoffeeMachineLogic(DeviceLogic):
         c = {k: v for k, v in self.ledger.contents[cid].items() if k not in self.NOT_FILL and v > 1e-9}
         return max(c, key=c.get) if c else None
 
+    def fill_mix(self, cid):
+        """What the fill holds, as volume fractions (NOT_FILL left out): {"water": 0.667, "espresso": 0.333} for an americano; {} when
+        empty. The bake colours the fill from it (fx.fill_colour), so a latte reads beige and an americano brown, not black or blue
+        (coffee_sim_realism Task 1, 2026-12-02)."""
+        c = {k: float(v) for k, v in self.ledger.contents[cid].items() if k not in self.NOT_FILL and v > 1e-9}
+        tot = sum(c.values())
+        return {k: round(v / tot, 3) for k, v in c.items()} if tot > 1e-9 else {}
+
     def level_entry(self, cid, v0, v1):
         fid = self.FILL[cid]
         heights = self.fill_heights(self.dev)
         if fid not in heights:
             raise KeyError(f"{fid}: no fill height in the props measured JSON or the device yaml (rebuild the assets)")
         return {"id": fid, "v0": round(float(v0), 3), "v1": round(float(v1), 3), "capacity": float(self.ledger.capacity[cid]),
-                "height_m": heights[fid], "carries": list(self.CARRIES.get(cid, [])), "substance": self.substance_of(cid)}
+                "height_m": heights[fid], "carries": list(self.CARRIES.get(cid, [])), "substance": self.substance_of(cid), "mix": self.fill_mix(cid)}
 
     def level_entries(self, before, after=None):
         """Entries for every fill container whose liquid changed between two snapshots (after = now when omitted)."""
@@ -1329,17 +1352,16 @@ class CoffeeMachineLogic(DeviceLogic):
     def state_fx_for(self, cid):
         L = self.ledger
         ids = set()
-        if cid == "cup":
-            if L.flag("cup", "crema") and L.amount("cup", "milk") <= 0:
-                ids.add("fx_cup_crema")
-            if L.amount("cup", "milk") > 0:
-                ids.add("fx_cup_milk")
-        elif cid == "glass_cup":                                          # the shot's crema (Task 7), the milk cap and the rosetta on it (Task 8)
-            if L.flag("glass_cup", "crema") and L.amount("glass_cup", "milk") <= 0:
-                ids.add("fx_glass_cup_crema")
-            if L.amount("glass_cup", "milk") > 0:
-                ids.add("fx_glass_cup_milk")
-                if "glass_cup" in self.rosetta:
+        if cid in self.CUPS and cid != "glass":                           # the shot's crema (Task 7), the milk film and the rosetta on it (Task 8),
+            if L.amount(cid, "milk") <= 1e-9:                             # a thick foam dome when the pour carried ≥ FOAM_THICK_ML of foam in
+                self.foam_in.pop(cid, None)                               # (coffee_sim_realism Task 3: a cappuccino, not a latte)
+            if L.flag(cid, "crema") and L.amount(cid, "milk") <= 0:
+                ids.add(f"fx_{cid}_crema")
+            if L.amount(cid, "milk") > 0:
+                ids.add(f"fx_{cid}_milk")
+                if self.foam_in.get(cid, 0.0) >= self.FOAM_THICK_ML - 1e-9:
+                    ids.add(f"fx_{cid}_foam_thick")
+                if cid == "glass_cup" and cid in self.rosetta:
                     ids.add("fx_glass_cup_rosetta")                       # the cup and the glass have no decal mesh (props.measured.json)
         elif cid == "glass":
             ids |= {f"fx_glass_icecube{j}" for j in range(1, min(3, self.ice_scoops("glass")) + 1)}
@@ -1410,7 +1432,10 @@ class CoffeeMachineLogic(DeviceLogic):
         else:
             moved = self.ledger.transfer(src, dst, substance, amount)
         if src == "jug" and substance == "milk" and jug_milk > 0:
-            self._jug_poured(self.ledger.amount("jug", "milk") / jug_milk)
+            frac_left = self.ledger.amount("jug", "milk") / jug_milk
+            if dst in self.CUPS:
+                self.foam_in[dst] = self.foam_in.get(dst, 0.0) + self.foam_ml * (1.0 - frac_left)   # the pour takes its share of the foam
+            self._jug_poured(frac_left)
         for cid in self.CUPS:
             if (dst == cid and substance == "milk") or self.ledger.amount(cid, "espresso") <= 0:
                 self.ledger.set_flag(cid, "crema", False)                 # milk on the shot, or the espresso poured out, takes the crema with it
@@ -2123,10 +2148,17 @@ class CoffeeMachineLogic(DeviceLogic):
                 "knock box": "prop_home.knock_box", "jug": None, "cup": None, "glass": None, "glass cup": None, "dosing cup": None,
                 "portafilter": None, "display": "btn_power_face"}
 
+    CUP_PHRASES = {"mug": "latte_mug", "latte mug": "latte_mug", "big cup": "latte_mug", "ceramic mug": "latte_mug", "paper cup": "takeaway_cup",
+                   "to-go cup": "takeaway_cup", "takeaway cup": "takeaway_cup", "take-away cup": "takeaway_cup"}   # cup variants (coffee_sim_realism Task 6)
+    absent = frozenset()                                                   # props not on the counter in this program (Session sets it: cup variants)
+
     def _cid_of_phrase(self, phrase):
-        """A container phrase of a condition ("the glass cup", "the water tank") → its ledger row id; ValueError when there is none."""
+        """A container phrase of a condition ("the glass cup", "the water tank") → its ledger row id; ValueError when there is none.
+        "the mug" / "the paper cup" name the cup variants; "the cup" is whichever cup variant stands on the counter."""
         name = re.sub(r"^(?:the|a|an)\s+", "", " ".join(str(phrase).lower().split()))
-        cid = name.replace(" ", "_")
+        cid = self.CUP_PHRASES.get(name, name.replace(" ", "_"))
+        if cid == "cup" and "cup" in self.absent:
+            cid = next((c for c in ("latte_mug", "takeaway_cup") if c not in self.absent), "cup")
         if cid == "new_filter_cartridge" or not self.ledger.has(cid):
             raise ValueError(f"{phrase!r} is not a container of this scene ({', '.join(self.container_words(c) for c in self.ledger.unit)})")
         return cid

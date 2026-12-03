@@ -17,7 +17,7 @@ from device_video.semantic.families import FAMILIES
 from device_video.semantic.session import Session
 
 
-START_BLOCKS = ("device", "ledger", "at")
+START_BLOCKS = ("device", "ledger", "at", "variants")
 
 
 def load_program(path):

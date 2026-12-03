@@ -59,7 +59,7 @@ def test_bean_to_cup_ends_with_a_dialled_in_double_shot():
     assert L.amount("glass_cup", "espresso") == pytest.approx(60.0) and L.flag("glass_cup", "crema")
     assert L.amount("hopper", "beans") == pytest.approx(180.0 - 16.0) and L.amount("bean_bag", "beans") == pytest.approx(250.0 - 120.0)
     assert L.amount("portafilter", "grounds") == pytest.approx(16.0) and L.flag("portafilter", "puck") and L.amount("dosing_cup") == 0
-    assert s.logic.grind_size() == pytest.approx(7.0) and s.logic.dose_g() == pytest.approx(16.0) and s.state.obj_at["glass_cup"] == "prop_home.glass_cup"
+    assert s.logic.grind_size() == pytest.approx(7.0) and s.logic.dose_g() == pytest.approx(16.0) and s.state.obj_at["glass_cup"] == "serve_spot"
 
 
 @needs_scenes

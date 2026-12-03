@@ -36,6 +36,7 @@ actions:
   args:
     key: 2 CUP
 - move the glass cup back where it was
+- serve the glass cup   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: hopper
   words: hopper holds 180 g of beans

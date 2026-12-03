@@ -24,6 +24,7 @@ actions:
 - look at the glass cup
 - wait until the shot stops
 - move the glass cup back where it was
+- serve the glass cup   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: tamped
   words: grounds tamped
@@ -40,7 +41,7 @@ subgoals:
     attr: locked
     is: true
 - id: espresso
-  words: 30 mL espresso in the glass cup with crema, cup home
+  words: 30 mL espresso in the glass cup with crema, served
   when: end
   all:
   - node: glass_cup
@@ -54,4 +55,4 @@ subgoals:
     is: true
   - edge: at
     from: glass_cup
-    to: home
+    to: serve_spot

@@ -131,6 +131,64 @@ def liquids():
             "descaler": _mat_cached("prop.fx_descaler", (0.92, 0.82, 0.45), 0.1, Alpha=0.6), "tablet": _mat_cached("prop.fx_tablet", (0.95, 0.95, 0.97), 0.6)}
 
 
+def foam_material(name="prop.fx_foam_textured"):
+    """Milk foam (coffee_sim_realism Task 3): off-white, rough, with a fine noise bump so the surface reads as bubbles, not paint."""
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = mat(name, (0.98, 0.97, 0.93), 0.85)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Subsurface Weight"].default_value = 0.15
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 900.0
+    nz.inputs["Detail"].default_value = 4.0
+    nz.inputs["Roughness"].default_value = 0.7
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.35
+    bump.inputs["Distance"].default_value = 0.0008
+    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    tint = nt.nodes.new("ShaderNodeMix")
+    tint.data_type = "RGBA"
+    tint.inputs[0].default_value = 0.12
+    tint.inputs[6].default_value = (0.98, 0.97, 0.93, 1.0)
+    tint.inputs[7].default_value = (0.90, 0.86, 0.78, 1.0)
+    nz2 = nt.nodes.new("ShaderNodeTexNoise")
+    nz2.inputs["Scale"].default_value = 300.0
+    nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
+    nt.links.new(nz2.outputs["Fac"], tint.inputs[0])
+    nt.links.new(tint.outputs[2], b.inputs["Base Color"])
+    return m
+
+
+def crema_material(name="prop.fx_crema_textured"):
+    """The crema layer (coffee_sim_realism Task 4): the foam material in crema brown, a finer bump."""
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = foam_material(name)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    for n in nt.nodes:
+        if n.bl_idname == "ShaderNodeMix":
+            n.inputs[6].default_value = (0.55, 0.33, 0.14, 1.0)
+            n.inputs[7].default_value = (0.42, 0.24, 0.10, 1.0)
+        elif n.bl_idname == "ShaderNodeBump":
+            n.inputs["Strength"].default_value = 0.2
+    b.inputs["Roughness"].default_value = 0.6
+    b.inputs["Subsurface Weight"].default_value = 0.0
+    return m
+
+
+def dome(r, z0, z1, segments=40):
+    """A foam dome: a flat disc at z0 rising to a rounded top at z1 (coffee_sim_realism Task 3)."""
+    h = z1 - z0
+    return lathe([(0.0, z0), (r, z0), (r, z0 + 0.35 * h), (0.82 * r, z0 + 0.72 * h), (0.5 * r, z0 + 0.93 * h), (0.0, z1)], segments)
+
+
 def lathe(profile_rz, segments=48):
     """Revolve a (r, z) polyline about Z (bmesh spin)."""
     bm = bmesh.new()
@@ -253,7 +311,7 @@ def jug():
     h.parent = o
     L = liquids()
     fill_column(o, "jug", 0.036, 0.006, 0.090, L["milk"])
-    fx_child(o, "fx_jug_foam", column(0.036, 0.080, 0.096), L["foam"])
+    fx_child(o, "fx_jug_foam", column(0.036, 0.080, 0.096), foam_material())
     stream(o, "jug", (-0.040, 0.0, 0.100), (-1.0, 0.0, -1.2), material=L["milk"])
     return o
 
@@ -275,8 +333,9 @@ def cup():
     h.parent = o
     L = liquids()
     fill_column(o, "cup", 0.026, 0.006, 0.056, L["espresso"])
-    fx_child(o, "fx_cup_crema", column(0.0265, 0.050, 0.058), L["crema"])
-    fx_child(o, "fx_cup_milk", column(0.0265, 0.036, 0.060), L["milk"])
+    fx_child(o, "fx_cup_crema", column(0.0265, 0.050, 0.058), crema_material())
+    fx_child(o, "fx_cup_milk", column(0.0265, 0.050, 0.058), L["milk"])              # the milk film on a latte (the fill below is beige: fx.fill_colour)
+    fx_child(o, "fx_cup_foam_thick", dome(0.0265, 0.050, 0.070), foam_material())     # a cappuccino's dome, 1.2 cm over the fill (coffee_sim_realism Task 3)
     stream(o, "cup", (-0.030, 0.0, 0.062), (-1.0, 0.0, -1.2), r=0.003, material=L["espresso"])
     return o
 
@@ -523,6 +582,47 @@ def grinder_brush():
     return o
 
 
+def latte_mug():
+    """Ceramic latte mug (r 42 mm, 95 mm; a cup variant, coffee_sim_realism Task 6) with a handle at +X. Origin: bottom centre."""
+    white = mat("prop.latte_mug", (0.94, 0.93, 0.90), 0.3)
+    prof = [(0.0, 0.0), (0.037, 0.0), (0.040, 0.004), (0.042, 0.092), (0.0425, 0.095), (0.0395, 0.095), (0.038, 0.090), (0.0365, 0.006), (0.0, 0.006)]
+    o = new_obj("prop.latte_mug", lathe(prof, 40), white)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.005, radius2=0.005, depth=0.046)
+    bmesh.ops.translate(bm, vec=(0.060, 0, 0.048), verts=bm.verts)
+    for dz, L in ((0.070, 0.022), (0.026, 0.022)):
+        res = bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.005, radius2=0.005, depth=L)
+        vs = res["verts"]
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, "Y"), verts=vs)
+        bmesh.ops.translate(bm, vec=(0.050, 0, dz), verts=vs)
+    h = new_obj("prop.latte_mug.handle", bm, white)
+    h.parent = o
+    L = liquids()
+    fill_column(o, "latte_mug", 0.0365, 0.006, 0.086, L["espresso"])
+    fx_child(o, "fx_latte_mug_crema", column(0.037, 0.080, 0.088), crema_material())
+    fx_child(o, "fx_latte_mug_milk", column(0.037, 0.080, 0.088), L["milk"])
+    fx_child(o, "fx_latte_mug_foam_thick", dome(0.037, 0.080, 0.102), foam_material())
+    stream(o, "latte_mug", (-0.041, 0.0, 0.092), (-1.0, 0.0, -1.2), r=0.004, material=L["espresso"])
+    return o
+
+
+def takeaway_cup():
+    """Paper takeaway cup (r 32 → 45 mm, 110 mm; a cup variant, coffee_sim_realism Task 6) with a brown sleeve. Origin: bottom centre."""
+    paper = mat("prop.takeaway_cup", (0.93, 0.90, 0.85), 0.6)
+    sleeve = mat("prop.takeaway_cup.sleeve", (0.45, 0.30, 0.18), 0.8)
+    prof = [(0.0, 0.0), (0.030, 0.0), (0.032, 0.003), (0.0445, 0.108), (0.0455, 0.110), (0.0435, 0.110), (0.0425, 0.106), (0.0305, 0.006), (0.0, 0.006)]
+    o = new_obj("prop.takeaway_cup", lathe(prof, 40), paper)
+    sl = new_obj("prop.takeaway_cup.sleeve", lathe([(0.0355, 0.030), (0.0375, 0.030), (0.0425, 0.072), (0.0405, 0.072), (0.0355, 0.030)], 40), sleeve)
+    sl.parent = o
+    L = liquids()
+    fill_column(o, "takeaway_cup", 0.0300, 0.006, 0.100, L["espresso"])
+    fx_child(o, "fx_takeaway_cup_crema", column(0.040, 0.096, 0.104), crema_material())
+    fx_child(o, "fx_takeaway_cup_milk", column(0.040, 0.096, 0.104), L["milk"])
+    fx_child(o, "fx_takeaway_cup_foam_thick", dome(0.040, 0.096, 0.118), foam_material())
+    stream(o, "takeaway_cup", (-0.044, 0.0, 0.108), (-1.0, 0.0, -1.2), r=0.004, material=L["espresso"])
+    return o
+
+
 def glass_cup():
     """Tall clear glass cup (r 35 mm, 120 mm; latte / americano): refraction-free glass, one scalable fill, crema / milk caps and a
     rosetta decal riding on the surface, a pour stream at -X. Origin: bottom centre."""
@@ -531,15 +631,16 @@ def glass_cup():
     o = new_obj("prop.glass_cup", lathe(prof, 40), g)
     L = liquids()
     fill_column(o, "glass_cup", 0.0295, 0.012, 0.110, L["espresso"])
-    fx_child(o, "fx_glass_cup_crema", column(0.0298, 0.105, 0.113), L["crema"])
-    fx_child(o, "fx_glass_cup_milk", column(0.0298, 0.094, 0.114), L["milk"])
+    fx_child(o, "fx_glass_cup_crema", column(0.0298, 0.105, 0.113), crema_material())
+    fx_child(o, "fx_glass_cup_milk", column(0.0298, 0.105, 0.114), L["milk"])            # the milk film on a latte
+    fx_child(o, "fx_glass_cup_foam_thick", dome(0.0298, 0.105, 0.128), foam_material())  # a cappuccino's dome (coffee_sim_realism Task 3)
     bm = bmesh.new()                                                         # rosetta: a white leaf (flattened disc) with a stem on the surface
     bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=0.016, radius2=0.016, depth=0.001)
     bmesh.ops.scale(bm, vec=(0.75, 1.0, 1.0), verts=bm.verts)
     res = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(0.002, 0.024, 0.001), verts=res["verts"])
     bmesh.ops.translate(bm, vec=(0.0, -0.010, 0.0), verts=res["verts"])
     bmesh.ops.translate(bm, vec=(0.0, 0.0, 0.1146), verts=bm.verts)
-    fx_child(o, "fx_glass_cup_rosetta", bm, L["foam"])
+    fx_child(o, "fx_glass_cup_rosetta", bm, foam_material())
     stream(o, "glass_cup", (-0.035, 0.0, 0.120), (-1.0, 0.0, -1.2), r=0.004, material=L["espresso"])
     return o
 
@@ -699,12 +800,13 @@ def main():
              "grinder_brush": grinder_brush(), "glass_cup": glass_cup(), "sink": sink(), "hopper": hopper(), "hopper_lid": hopper_lid(), "burr": burr(),
              "basket_single_1": basket("basket_single_1", 0.020, False), "basket_single_2": basket("basket_single_2", 0.024, False),
              "basket_dual_1": basket("basket_dual_1", 0.020, True), "basket_dual_2": basket("basket_dual_2", 0.024, True),
-             "razor": razor(), "dosing_funnel": dosing_funnel(), "filter_holder": filter_holder(), "cleaning_tool": cleaning_tool()}
+             "razor": razor(), "dosing_funnel": dosing_funnel(), "filter_holder": filter_holder(), "cleaning_tool": cleaning_tool(),
+             "latte_mug": latte_mug(), "takeaway_cup": takeaway_cup()}
     for k, m in (("bowl", 0.35), ("mug", 0.3), ("paper_stack_desk", 0.5), ("portafilter", 0.45), ("tamper", 0.25), ("jug", 0.30), ("cup", 0.12), ("saucepan", 0.9), ("stockpot", 1.4),
                  ("bean_bag", 0.30), ("dosing_cup", 0.12), ("glass", 0.25), ("ice_bucket", 0.60), ("scoop", 0.08), ("milk_carton", 1.05), ("water_pitcher", 0.55), ("knock_box", 1.20),
                  ("cloth", 0.05), ("cleaning_disc", 0.04), ("tablet_tub", 0.12), ("descaler", 0.55), ("wdt_tool", 0.03), ("filter_cartridge", 0.06), ("filter_cartridge_new", 0.05),
                  ("grinder_brush", 0.03), ("glass_cup", 0.20), ("sink", 6.0), ("hopper", 0.25), ("hopper_lid", 0.05), ("burr", 0.08),
-                 ("basket_single_1", 0.03), ("basket_single_2", 0.035), ("basket_dual_1", 0.035), ("basket_dual_2", 0.04), ("razor", 0.05), ("dosing_funnel", 0.06), ("filter_holder", 0.04), ("cleaning_tool", 0.03)):
+                 ("basket_single_1", 0.03), ("basket_single_2", 0.035), ("basket_dual_1", 0.035), ("basket_dual_2", 0.04), ("razor", 0.05), ("dosing_funnel", 0.06), ("filter_holder", 0.04), ("cleaning_tool", 0.03), ("latte_mug", 0.30), ("takeaway_cup", 0.05)):
         props[k]["mass_kg"] = m
     bpy.context.view_layer.update()
     measured = {}

@@ -26,6 +26,7 @@ actions:
 - pour the espresso from the glass cup into the glass
 - pour 100 mL of water from the water pitcher into the glass
 - move the glass back where it was
+- serve the glass   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: ice
   words: ice in the glass

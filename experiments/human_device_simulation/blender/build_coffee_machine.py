@@ -33,7 +33,22 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blender_args import parse_script_args  # noqa: E402
 from procgeo import (principled, label_material, emissive_image_material, box, labelled_box, cylinder, annulus, cut_box,  # noqa: E402
-                     cut_cylinder, new_empty, make_pivot, world_bbox, face_bbox, set_parent_keep_world)
+                     cut_cylinder, new_empty, make_pivot, world_bbox, face_bbox, set_parent_keep_world, quad, steam_material)
+
+def _tapered(name, r_top, r_bottom, depth, center, material, parent):
+    """A vertical stream thicker at the top (coffee_sim_realism Task 4)."""
+    import bmesh
+    from procgeo import _new_mesh_object
+
+    def build(bm):
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=r_bottom, radius2=r_top, depth=depth)
+
+    o = _new_mesh_object(name, build, material)
+    o.location = center
+    if parent is not None:
+        set_parent_keep_world(o, parent)
+    return o
+
 
 def clear_glass(name, rgb=(0.95, 0.97, 1.0), rough=0.02):
     """build_props.glass_mat reproduced for the device (the two build scripts share no module): a Transparent BSDF (camera rays
@@ -235,15 +250,21 @@ def main():
     annulus(P + "object.group_collar", GROUP_R + 0.006, GROUP_R, 0.010, (0.0, ALCOVE_Y - 0.005, GROUP_Z), steel_dark, axis="Y", parent=root)
     cylinder(P + "object.hot_water_outlet", 0.005, 0.040, (0.075, ALCOVE_Y - 0.030, ALCOVE_Z1 - 0.020), chrome, parent=root, vertices=16)
     hw_top, hw_bot = ALCOVE_Z1 - 0.040, GRID_Z
-    fxw = cylinder(P + "object.fx_hot_water", 0.002, hw_top - hw_bot, (0.075, ALCOVE_Y - 0.030, (hw_top + hw_bot) / 2), water, parent=root, vertices=10)
+    fxw = cylinder(P + "object.fx_hot_water", 0.0025, hw_top - hw_bot, (0.075, ALCOVE_Y - 0.030, (hw_top + hw_bot) / 2), water, parent=root, vertices=12)
     fxw.hide_render = fxw.hide_viewport = True
+    fxsp = cylinder(P + "object.fx_hot_water_splash", 0.014, 0.0015, (0.075, ALCOVE_Y - 0.030, hw_bot + 0.001), water, parent=root, vertices=24)   # coffee_sim_realism
+    fxsp.hide_render = fxsp.hide_viewport = True                                                                                          # Task 4: the stream lands in a splash
     hot_water_place = (0.075, ALCOVE_Y - 0.030, GRID_Z)
     group_locked = (0.0, gy, GROUP_Z - GROUP_R - 0.045 + 0.0)                 # portafilter origin when locked (basket top = group bottom)
     cup_place = (0.0, gy - 0.006, GRID_Z)
-    for sx in (-1, 1):
-        st = cylinder(P + f"object.fx_brew_stream_{'l' if sx < 0 else 'r'}", 0.0018, (group_locked[2] - cup_place[2] - 0.062), (sx * 0.010, gy - 0.006, (group_locked[2] + cup_place[2] + 0.062) / 2),
-                      coffee, parent=root, vertices=10)
+    crema = principled("cm_crema_stream", (0.55, 0.33, 0.14), rough=0.5, coat=0.2)                      # coffee_sim_realism Task 4: the first centimetre
+    for sx in (-1, 1):                                                                               # of each stream is crema-coloured and the
+        side = 'l' if sx < 0 else 'r'                                                                # stream tapers toward the cup
+        length = group_locked[2] - cup_place[2] - 0.062
+        st = _tapered(P + f"object.fx_brew_stream_{side}", 0.0022, 0.0014, length, (sx * 0.010, gy - 0.006, (group_locked[2] + cup_place[2] + 0.062) / 2), coffee, root)
         st.hide_render = st.hide_viewport = True
+        tip = cylinder(P + f"object.fx_brew_crema_{side}", 0.0024, 0.010, (sx * 0.010, gy - 0.006, group_locked[2] - 0.062 - 0.005), crema, parent=root, vertices=10)
+        tip.hide_render = tip.hide_viewport = True
     tp = make_pivot(P + "drip_tray.pivot.drip_tray_slide", (0.0, FRONT, BOT + TRAY_H / 2), (0, -1, 0), "drip_tray_slide", "slide", (0.0, 0.12), root)
     tray = box(P + "drip_tray.tray", (W - 0.020, TRAY_D, TRAY_H), (0.0, FRONT + TRAY_D / 2, BOT + TRAY_H / 2), plastic, bevel=0.004, parent=tp)
     cut_box(tray, (W - 0.036, TRAY_D - 0.016, TRAY_H), (0.0, FRONT + TRAY_D / 2, BOT + TRAY_H / 2 + 0.010))
@@ -302,9 +323,10 @@ def main():
     tip = (wp[0] + 0.028 + math.sin(tilt) * L, wp[1], wp[2] - math.cos(tilt) * L)
     fxtip = cylinder(P + "steam_wand.fx_wand_tip", 0.004, 0.012, (tip[0] + math.sin(tilt) * 0.006, tip[1], tip[2] - math.cos(tilt) * 0.006), chrome, parent=wand_piv, vertices=12)
     fxtip.hide_render = fxtip.hide_viewport = True                            # coffee_manual_coverage batch 5: the tip is a state effect, shown while screwed on
-    fxs = cylinder(P + "steam_wand.fx_steam_cone", 0.004, 0.050, (tip[0] + math.sin(tilt) * 0.030, tip[1], tip[2] - math.cos(tilt) * 0.030), steam, parent=wand_piv, vertices=16)
-    fxs.rotation_euler = (0.0, tilt, 0.0); fxs.scale = (1.0, 1.0, 1.0)
-    fxs.hide_render = fxs.hide_viewport = True
+    steam_wisp = steam_material("cm_steam_wisp")                             # coffee_sim_realism Task 2 (2026-12-02): two crossed wisp quads rising
+    for k, yaw in enumerate((0.0, math.pi / 2)):                               # from the tip replace the translucent cone (fx_steam_cone)
+        w = quad(P + f"steam_wand.fx_steam_wisp_{k}", 0.09, 0.24, (tip[0] + math.sin(tilt) * 0.004, tip[1], tip[2] - math.cos(tilt) * 0.004), steam_wisp, yaw_rad=yaw, parent=wand_piv)
+        w.hide_render = w.hide_viewport = True
     fxm = cylinder(P + "steam_wand.fx_wand_milk", 0.0068, 0.030, (tip[0] - math.sin(tilt) * 0.012, tip[1], tip[2] + math.cos(tilt) * 0.012), milk_film,
                    parent=wand_piv, vertices=16)                                # dried milk film on the last 3 cm of the tube (state effect, wiped off)
     fxm.rotation_euler = (0.0, tilt, 0.0)

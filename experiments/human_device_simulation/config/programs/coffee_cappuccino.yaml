@@ -4,11 +4,13 @@
 program_id: coffee_cappuccino
 scene: coffee_machine
 seed: 37
-goal: 'Make a cappuccino in the glass cup: thick foam on a double shot'
+goal: 'Make a cappuccino in the mug: thick foam on a double shot'
 corpus:
   row: 10
   tier: drink
   rendered: true
+start_state:
+  variants: {cup: latte_mug}   # coffee_sim_realism Task 6: this drink in the the mug
 actions:
 - pour 120 mL of milk from the milk carton into the jug
 - bring the portafilter into the grinder cradle
@@ -18,7 +20,7 @@ actions:
 - stir the grounds with the WDT tool
 - press the grounds down firmly
 - lock the portafilter in
-- carry the glass cup under the group head
+- carry the mug under the group head
 - push the 2 CUP key
 - read the steam light
 - proc: steam_until
@@ -31,9 +33,10 @@ actions:
 - proc: wipe_wand
 - give the jug a swirl
 - knock the jug on the counter
-- pour 100 mL of milk from the jug into the glass cup slowly
-- tap the glass cup on the counter
-- move the glass cup back where it was
+- pour 100 mL of milk from the jug into the mug slowly
+- tap the mug on the counter
+- move the mug back where it was
+- serve the mug   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: foamed
   words: thick foam in the jug
@@ -46,12 +49,12 @@ subgoals:
     attr: foam_ml
     min: 100
 - id: cappuccino
-  words: 100 mL of milk in the glass cup
+  words: 100 mL of milk in the mug
   when: end
   all:
-  - node: glass_cup
+  - node: latte_mug
     attr: milk_ml
     min: 99.5
-  - node: glass_cup
+  - node: latte_mug
     attr: milk_ml
     max: 100.5

@@ -293,3 +293,69 @@ def face_bbox(obj, normal_axis="-Y"):
     centre[i] = lo[i] if normal_axis[0] == "-" else hi[i]
     return {"min": list(lo), "max": list(hi), "face_center": centre,
             "normal": [(-1.0 if normal_axis[0] == "-" else 1.0) if k == i else 0.0 for k in range(3)]}
+
+
+def quad(name, width, height, center, material, yaw_rad=0.0, parent=None):
+    """A vertical quad (local XZ plane, normal ±Y) `width` × `height`, its bottom centre at world `center`, turned `yaw_rad` about Z;
+    its Generated texture coordinates run 0 → 1 up its height (coffee_sim_realism Task 2: the steam wisps)."""
+    import bmesh
+
+    def build(bm):
+        v = [bm.verts.new((x, 0.0, z)) for x, z in ((-width / 2, 0.0), (width / 2, 0.0), (width / 2, height), (-width / 2, height))]
+        bm.faces.new(v)
+
+    o = _new_mesh_object(name, build, material, smooth_angle_deg=0)
+    o.location = center
+    o.rotation_euler = (0.0, 0.0, yaw_rad)
+    if parent is not None:
+        set_parent_keep_world(o, parent)
+    return o
+
+
+def steam_material(name, rise_per_frame=0.012, scale=5.0, opacity=0.7):
+    """Wisps of steam (coffee_sim_realism Task 2): white, roughness 1, alpha = noise (scrolled upward by a driver on `frame`) × a hump
+    over the quad's height (nothing at the foot and the top edge), capped at `opacity`; no shadow. A transparent plane: no volume,
+    no render cost to speak of."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+    b.inputs["Roughness"].default_value = 1.0
+    b.inputs["Specular IOR Level"].default_value = 0.0
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = scale
+    nz.inputs["Detail"].default_value = 3.0
+    nz.inputs["Roughness"].default_value = 0.55
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.40
+    ramp.color_ramp.elements[1].position = 0.62
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    fade = nt.nodes.new("ShaderNodeValToRGB")
+    fade.color_ramp.elements[0].position, fade.color_ramp.elements[0].color = 0.0, (0.0, 0.0, 0.0, 1.0)
+    fade.color_ramp.elements[1].position, fade.color_ramp.elements[1].color = 1.0, (0.0, 0.0, 0.0, 1.0)
+    for pos in (0.12, 0.55):
+        e = fade.color_ramp.elements.new(pos)
+        e.color = (1.0, 1.0, 1.0, 1.0)
+    nt.links.new(sep.outputs["Z"], fade.inputs["Fac"])
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    nt.links.new(ramp.outputs["Color"], mul.inputs[0])
+    nt.links.new(fade.outputs["Color"], mul.inputs[1])
+    cap = nt.nodes.new("ShaderNodeMath")
+    cap.operation = "MULTIPLY"
+    cap.inputs[1].default_value = opacity
+    nt.links.new(mul.outputs["Value"], cap.inputs[0])
+    nt.links.new(cap.outputs["Value"], b.inputs["Alpha"])
+    m.surface_render_method = "DITHERED"
+    if hasattr(m, "use_transparent_shadow"):
+        m.use_transparent_shadow = True
+    fc = mp.inputs["Location"].driver_add("default_value", 2)                # the noise rises with the frame
+    fc.driver.expression = f"-frame * {rise_per_frame}"
+    return m

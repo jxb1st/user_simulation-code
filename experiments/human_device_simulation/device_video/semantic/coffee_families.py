@@ -787,6 +787,16 @@ class CoffeeExpander(Expander):
         self._use_tool("cleaning_tool", "wand_tip_seat", "twist", {"angle_rad": self.TIP_TWIST_RAD, "above_m": 0.0}, 1.2, res, hand=req.hand or "left", state_fx=fx or None)
         res.feedback = "screwed the steam wand's tip back on with cleaning_tool and put the tool back"
 
+    def fam_serve(self, req, res):
+        """serve <vessel>: the drink's vessel set down on the serving spot at the counter's front (coffee_sim_realism Task 5, 2026-12-02)."""
+        e = self.ground(req.args["ref"], ("object",), res, "target")
+        if e.id not in self.logic.CUPS:
+            raise _Reject("precondition_failed", f"{e.id} is not a drink's vessel (a cup, the glass cup or the glass)")
+        if self.logic.ledger.amount(e.id) <= 1e-9:
+            raise _Reject("precondition_failed", f"{e.id} is empty: nothing to serve")
+        self._move_to(e, "serve_spot", res)
+        res.feedback = f"served {e.id}: set down on the serving spot"
+
     def fam_clear_tip(self, req, res):
         self._check(self.logic.check_tip("clear"))
         self.logic.on_tip_cleared()

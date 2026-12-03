@@ -27,6 +27,7 @@ actions:
 - pour the espresso from the glass cup into the glass
 - tap the glass on the counter
 - move the glass back where it was
+- serve the glass on the serving spot   # coffee_sim_realism Task 5: the drink ends served on the counter's front
 subgoals:
 - id: ice_milk
   words: ice and 150 mL of milk in the glass
