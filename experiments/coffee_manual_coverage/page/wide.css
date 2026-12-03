@@ -117,3 +117,6 @@ table.results td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .vid ol.steps li .ours.ran { color: #2f6b3a; }
 .vid .sim .views button { font: inherit; font-size: 0.85rem; color: var(--ink-2, #5f5b55); background: none; border: 1px solid var(--rule, #dad7d0); border-radius: 3px; padding: 0 0.4rem; margin: 0 0.15rem; cursor: pointer; }
 .vid .sim .views button.on { color: var(--accent, #4b2e83); border-color: var(--accent, #4b2e83); }
+.vid ol.steps li[data-real] { cursor: pointer; }
+.vid ol.steps li[data-real]:hover { background: var(--paper-2, #f3f1ec); }
+.vid ol.steps li.now, .vid ol.steps li.now:hover { background: var(--accent-soft, #ece7f4); }

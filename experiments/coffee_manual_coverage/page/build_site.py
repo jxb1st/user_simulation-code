@@ -198,10 +198,10 @@ def video_block(v):
         if i in spans:
             t0, t1 = spans[i]
             sim_t = f"<span class=\"t sim\"><a href=\"#v-{v['id']}\" data-seek=\"{t0:.2f}\" title=\"our video at this step\">{mmss(t0)}</a></span>"
-            data = f" data-t0=\"{t0:.2f}\" data-t1=\"{t1:.2f}\""
+            data = f" data-real=\"{secs(t)}\" data-t0=\"{t0:.2f}\" data-t1=\"{t1:.2f}\""
         else:
-            sim_t, data = "<span class=\"t sim\"></span>", ""
-        items.append(f"<li{data}><span class=\"mark {st}\">{MARK[st]}</span><span class=\"t\"><a href=\"{link}\">{esc(t)}</a></span>{sim_t}"
+            sim_t, data = "<span class=\"t sim\"></span>", f" data-real=\"{secs(t)}\""
+        items.append(f"<li{data} title=\"play both videos from this step\"><span class=\"mark {st}\">{MARK[st]}</span><span class=\"t\"><a href=\"{link}\" data-real=\"{secs(t)}\" title=\"the real video at this step\">{esc(t)}</a></span>{sim_t}"
                      f"<span>{esc(s['action'])} — {esc(s['object'])}{(' · ' + esc(extra)) if extra else ''}{esc(ind)}{ours}</span></li>")
     dur = f" · {v['duration']}" if v.get("duration") else ""
     ran = ""
@@ -224,7 +224,7 @@ def video_block(v):
       <p class="meta">{len(v['steps'])} steps · <span class="mark covered">✓</span> {c['covered']} · <span class="mark mechanism">≈</span> {c['mechanism']} · <span class="mark gap">✗</span> {c['gap']} · <span class="mark out">–</span> {c['out']} · coverage {(c['covered'] + c['mechanism']) / denom:.0%}{ran}</p>
       <div class="pair">
         <figure class="embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{esc(v['title'])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="yt-{v['id']}" src="https://www.youtube-nocookie.com/embed/{v['id']}?enablejsapi=1&amp;origin=https://jxb1st.github.io" title="{esc(v['title'])}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           <figcaption>{esc(v['channel'])}{dur} · <a href="https://www.youtube.com/watch?v={v['id']}">on YouTube</a></figcaption>
         </figure>
         {ours_fig}
@@ -244,7 +244,7 @@ def videos_section(videos):
         parts += [video_block(v) for v in vs]
     return f"""  <section class="exp-section" id="videos">
     <h2>The videos</h2>
-    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the first-person camera, with the fixed external camera behind the person's left shoulder as the alternative). Each step list was written by a vision model from the video and checked against the manual; the first timestamp opens the real video at that step, the second our video, and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
+    <p class="legend">{len(videos)} public YouTube videos of the Barista Express, embedded from YouTube (left), each beside our simulation re-enacting it (right: the program of our sentences under each step, baked and rendered from the first-person camera, with the fixed external camera behind the person's left shoulder as the alternative). Each step list was written by a vision model from the video and checked against the manual; click a step to play both videos from it (the first timestamp plays the real video alone, the second ours), and the step being re-enacted is highlighted while our video plays. {legend()[len('<p class="legend">'):-4]}</p>
 {chr(10).join(parts)}
   </section>"""
 
@@ -257,14 +257,45 @@ def fill(s, stats):
 
 PLAYER_JS = """  <script>
   (function () {
+    // The real video's embed is driven through the YouTube IFrame API (loaded once); a player is made for a block on its first use.
+    var ytReady = false, pending = [];
+    window.onYouTubeIframeAPIReady = function () { ytReady = true; pending.forEach(function (f) { f(); }); pending = []; };
+    var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+    window.__players = {};
+    function withReal(art, fn) {
+      var iframe = art.querySelector('figure.embed iframe'); if (!iframe) return;
+      var p = window.__players[iframe.id];
+      if (p && p.ready) { fn(p.player); return; }
+      var go = function () {
+        if (!p) {
+          p = window.__players[iframe.id] = {ready: false, queue: []};
+          p.player = new YT.Player(iframe, {events: {onReady: function () { p.ready = true; p.queue.forEach(function (g) { g(p.player); }); p.queue = []; }}});
+        }
+        p.queue.push(fn);
+      };
+      if (ytReady) go(); else pending.push(go);
+    }
     document.querySelectorAll('article.vid').forEach(function (art) {
-      var videos = Array.prototype.slice.call(art.querySelectorAll('figure.sim video')); if (!videos.length) return;
-      var video = videos.filter(function (v) { return !v.hidden; })[0] || videos[0];
+      var videos = Array.prototype.slice.call(art.querySelectorAll('figure.sim video'));
+      var video = videos.filter(function (v) { return !v.hidden; })[0] || videos[0] || null;
       var rows = Array.prototype.slice.call(art.querySelectorAll('ol.steps li[data-t0]'));
+      function seekSim(t) { if (!video) return; video.currentTime = t; video.play(); }
+      function seekReal(t) { withReal(art, function (pl) { pl.seekTo(t, true); pl.playVideo(); }); }
       art.querySelectorAll('a[data-seek]').forEach(function (a) {
-        a.addEventListener('click', function (e) { e.preventDefault(); video.currentTime = parseFloat(a.dataset.seek); video.play(); });
+        a.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); seekSim(parseFloat(a.dataset.seek)); });
+      });
+      art.querySelectorAll('a[data-real]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); seekReal(parseFloat(a.dataset.real)); });
+      });
+      art.querySelectorAll('ol.steps li[data-real]').forEach(function (li) {     // a click on the step itself: both videos from this step
+        li.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          seekReal(parseFloat(li.dataset.real));
+          if (li.dataset.t0) seekSim(parseFloat(li.dataset.t0));
+        });
       });
       function follow() {
+        if (!video) return;
         var t = video.currentTime, now = null;
         rows.forEach(function (li, k) {
           var t0 = parseFloat(li.dataset.t0), t1 = k + 1 < rows.length ? parseFloat(rows[k + 1].dataset.t0) : parseFloat(li.dataset.t1) + 1;
@@ -283,7 +314,7 @@ PLAYER_JS = """  <script>
       });
     });
   })();
-  </script>"""   # follows our video: highlights the step whose span holds the current time; a sim timestamp seeks
+  </script>"""   # a click on a step plays both videos from it; the timestamps play one; the step highlight follows our video   # follows our video: highlights the step whose span holds the current time; a sim timestamp seeks
 
 
 def main():
