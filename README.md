@@ -22,7 +22,7 @@ export PYTHONPATH=experiments/human_device_simulation:experiments/coffee_user_si
 
 Each experiment's `README.md` is its entry point: what it does, the folder layout, the commands that were run, the tests.
 
-**Running it elsewhere.** The code was written for one cluster. Paths under `/gpfs/...` (Blender binary, conda environments, fonts,
+**Running it elsewhere.** Step by step in `SETUP.md`. The code was written for one cluster. Paths under `/gpfs/...` (Blender binary, conda environments, fonts,
 scratch storage, the dataset copy) sit in `config/*.yaml`, `setup/*.sh` and `submit_jobs/*.slurm`; `grep -rn /gpfs/` lists every one.
 Needed: Python 3.11 with `experiments/human_device_simulation/requirements.txt` (MuJoCo 3.5, numpy, scipy, pyyaml, pillow, pytest) plus
 `google-genai` for the Gemini agents (the key is read from `GOOGLE_API_KEY` or `~/.config/gemini/api_key`, never stored in the code);
