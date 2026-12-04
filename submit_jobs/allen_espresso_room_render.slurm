@@ -1,6 +1,6 @@
 #!/bin/bash
 # Render the allen_espresso_room runs (manual tasks and re-enacted videos): the external view at 10 fps (every 3rd frame of the 30 fps bake, preview quality) through
-# coffee_user_simulation's strided renderer (resumable: frames on disk are kept), one run per array task on a full H200 (≈ 1–2.5 h each).
+# coffee_user_simulation's strided renderer (resumable: frames on disk are kept), one run per array task on a full H200 (≈ 3.4 s a frame: 20 min – 7 h each, real_classic_full the longest).
 # Submit from the repo root after the bakes: sbatch --dependency=afterok:<bake job id> submit_jobs/allen_espresso_room_render.slurm
 #   the first-person view: sbatch --export=ALL,VIEWS=ego submit_jobs/allen_espresso_room_render.slurm
 #SBATCH --job-name=allen_espresso_room_render
@@ -10,7 +10,7 @@
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=04:00:00
+#SBATCH --time=08:00:00
 #SBATCH --array=0-34
 #SBATCH --output=slurm_logs/%x-%A_%a.out
 #SBATCH --error=slurm_logs/%x-%A_%a.err

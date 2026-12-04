@@ -1,0 +1,22 @@
+{
+ "slug": "allen_espresso_room",
+ "title": "The Allen School espresso room: a Linea Classic S station, its manual and real videos in our user simulation",
+ "date": "2026-12-04",
+ "status": "completed",
+ "summary": "The espresso room of the Allen School has a La Marzocco Linea Classic S 1-group EE (semi-automatic, plumbed in) and a separate grinder. We rebuilt that station as a sixth device of our user-simulation engine and measured it the way we measured the home machine: the official operating manual (20 user tasks, every one written as a program of our sentences and run on the CPU) and 15 public how-to videos of the Linea Classic / Classic S split into 354 physical steps, each mapped by hand to our action space. 81% of the steps are covered or done by a different mechanism; the 65 that are not fall into 7 kinds (the AV model's keypad functions and the technician's repairs). Every video was re-enacted as a program and every program baked and rendered from the first-person camera (the training view) and a front close-up camera.",
+ "stats": [
+  "20 manual tasks",
+  "15 videos",
+  "354 steps",
+  "81% covered"
+ ],
+ "tags": [
+  "espresso machine",
+  "La Marzocco",
+  "coverage",
+  "manual",
+  "real videos",
+  "user simulation",
+  "simulator"
+ ]
+}

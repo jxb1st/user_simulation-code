@@ -251,6 +251,7 @@ def main():
              fingertip_goal_L=z["fingertip_L_goal"], hand_target_goal_L=z["hand_L_pos"], **rec)
     scene.frame_set(0)
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     err = np.linalg.norm(rec["index_tip"] - z["fingertip_R_goal"], axis=1)
     print(f"[bake_targets] {n} control samples, {n_frames} video frames; index tip vs goal: mean {err.mean()*1e3:.2f} mm, "

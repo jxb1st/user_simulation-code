@@ -128,6 +128,7 @@ def main():
     bm["deforming_meshes"] = [o.name for o in bpy.data.objects if o.type == "MESH"]
 
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     Path(a.rig_json).parent.mkdir(parents=True, exist_ok=True)
     Path(a.rig_json).write_text(json.dumps(bm, indent=1))

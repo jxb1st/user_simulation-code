@@ -345,6 +345,8 @@ class LineaClassicLogic(CoffeeMachineLogic):
     def state_fx_for(self, cid):
         if cid == "device":
             return {"fx_led_brew_on", "fx_gauge_boiler_up"} if self.ready else set()
+        if cid == "drip_tray":                                            # no Empty Me! float on the Linea's tray
+            return set()
         ids = super().state_fx_for(cid)
         if cid == "portafilter" and self.basket() == "blind_filter" and self.ledger.amount("portafilter", "detergent") > 1e-9:
             ids.add("fx_blind_filter_powder")

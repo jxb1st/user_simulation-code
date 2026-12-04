@@ -191,6 +191,7 @@ def main():
             for b in chain:
                 rig.pose.bones[b].rotation_mode = "XYZ"
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     Path(a.controls_json).write_text(json.dumps(out, indent=1))
     print("[rig_ik] arm poles:", {s: (out["arm"][s]["pole_angle_deg"], out["arm"][s]["pole_residual_m"]) for s in "LR"})

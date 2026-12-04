@@ -1,0 +1,34 @@
+slug: allen_espresso_room
+title: "The Allen School espresso room: a Linea Classic S station, its manual and real videos in our user simulation"
+date: "2026-12-04"
+date_words: "4 December 2026"
+simulator_state: "3 December 2026: the Linea Classic S station as a sixth device (a plumbed-in 1-group EE machine with a brew switch, a hot water key, a half-turn steam knob, a main switch, the T1/T2/T3 keypad and a display; a separate grinder with a fork), the blind filter, the cleaning powder and the soaking container"
+header_spans: ["{n_tasks} manual tasks", "{n_videos} real videos", "{n_steps} steps"]
+finding: >-
+  The espresso room of the Allen School has a La Marzocco Linea Classic S 1-group EE (semi-automatic, plumbed in) and a separate grinder.
+  We rebuilt that station as a sixth device of our user-simulation engine and measured it the way we measured the home machine: the official
+  operating manual ({n_tasks} user tasks, every one written as a program of our sentences and run on the CPU) and {n_videos} public how-to videos of the
+  Linea Classic / Classic S split into {n_steps} physical steps, each mapped by hand to our action space. {pct_steps} of the steps are covered or done by a
+  different mechanism; the {n_gap} that are not fall into {n_gaps} kinds (the AV model's keypad functions and the technician's repairs). Every video was
+  re-enacted as a program and every program baked and rendered from the first-person camera (the training view) and a front close-up camera.
+stats: ["{n_tasks} manual tasks", "{n_videos} videos", "{n_steps} steps", "{pct_steps} covered"]
+tags: ["espresso machine", "La Marzocco", "coverage", "manual", "real videos", "user simulation", "simulator"]
+manual_url: "https://lamarzoccousa.com/documents/linea-classic-s-manual/"
+station_text: >-
+  The machine is modelled after the Linea Classic S 1-group EE from the official manual, quick start guide and product page (49 × 58.5 × 44.4 cm, 41 kg;
+  coffee boiler 1.8 L, steam boiler 3.5 L): a brew switch per group that starts and stops the pump, a hot water key, a half-turn steam valve, a main
+  switch (0 / 1), the T1 / T2 / T3 programming keypad on the electronics box under the front, a 7-segment display (the coffee boiler temperature, OFF,
+  the barista menu PrG / Cb / tC / AP / End) and a two-scale pressure gauge. It is plumbed in (no tank) and has no grinder: an on-demand grinder with a
+  portafilter fork stands right of it. The room's counter, sink and accessories are laid out by common sense until photographs of the room arrive.
+station_figures: [["station_front.png", "the station from the front close-up camera (CPU check render of the assembled scene)"], ["station_top.png", "the counter from above"]]
+station_table:
+  - ["BREW switch", "a toggle over the group: press to start the pump, press again to stop (espresso from tamped grounds, water through the open group, a dump against the blind filter)"]
+  - ["HOT WATER key", "a toggle: the hot water wand on the left runs at 15 mL/s into what stands under it"]
+  - ["steam knob", "a quarter turn opens it here (the real valve opens in a half turn); steam foams the milk in the jug under the wand"]
+  - ["main switch", "0 / 1; at 1 the display shows OFF until T2 starts the heating (25 s to ready: the BREW light and the boiler needle at 1.3 bar)"]
+  - ["T1 / T2 / T3", "T2 heating from OFF; T3 + T2 together OFF; T3 held 3 s the barista menu (PrG, Cb on/oFF, tC ±0.5 °C, AP on/oFF, End)"]
+  - ["display", "the coffee boiler temperature (93.5 by default, climbing while heating), OFF, the menu pages, blank at main switch 0"]
+  - ["gauge", "boiler scale 0–3 bar (1.3 when heated), pump scale 0–16 bar (9 during a shot or a blind run)"]
+  - ["drip tray and grill", "the grill lifts off (its knob), the tray slides out; both scrubbed where they stand; the drain well under the tray wiped"]
+  - ["grinder", "the portafilter in the fork pushed against the switch grinds 18 g; the collar under the hopper sets the grind size 1–16"]
+  - ["blind filter, cleaning powder, soak tub", "the blind filter seats in the portafilter like a basket; powder is poured into it (a backflush: three runs until the water is clear) or into the tub for a 30-minute soak"]

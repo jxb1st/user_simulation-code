@@ -152,10 +152,10 @@ def write_yaml(measured_path, out_path):
     for kid, k in m["keys"].items():
         anchors[f"btn_{kid}_face"] = {"parent_part": "body", "position_m": _r(k["face"]["face_center"]), "normal_world": _r(k["face"]["normal"]),
                                       "approach_distance_m": 0.06, "grip_template": "index_point"}
-    for a, g, grip in (("steam_knob_grip", "steam_knob_face", "pinch"), ("main_switch_grip", "main_switch_face", "pinch"),
-                       ("grind_size_grip", "grind_size_face", "pinch_side")):
-        anchors[a] = {"parent_part": "body", "position_m": _r(ng[g]["center"]), "normal_world": _r(ng[g]["normal"]), "approach_distance_m": 0.06,
-                      "grip_template": grip}
+    for a, g, grip, part in (("steam_knob_grip", "steam_knob_face", "pinch", "steam_knob"), ("main_switch_grip", "main_switch_face", "pinch", "main_switch"),
+                             ("grind_size_grip", "grind_size_face", "pinch_side", "grind_size")):
+        anchors[a] = {"parent_part": part, "position_m": _r(ng[g]["center"]), "normal_world": _r(ng[g]["normal"]), "approach_distance_m": 0.06,
+                      "grip_template": grip}        # on the part: the collar's tab moves with the joint, so a reach after a turn finds it (bake 560713)
     anchors["wand_grip"] = {"parent_part": "steam_wand", "position_m": _r(ng["wand_grip"]["center"]), "normal_world": [0.0, -1.0, 0.0],
                             "approach_distance_m": 0.06, "grip_template": "pinch"}
     anchors["wand_tip_seat"] = {"parent_part": "steam_wand", "position_m": _r(ng["wand_tip_rest"]["center"]), "normal_world": [0.0, -1.0, 0.0],

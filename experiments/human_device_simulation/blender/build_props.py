@@ -876,6 +876,7 @@ def main():
     measured["fx_objects"] = sorted(FX)
     measured["fills"] = dict(FILL_HEIGHTS)
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     Path(a.measured).write_text(json.dumps(measured, indent=1))
     print("[build_props] " + ", ".join(f"{k}: {[round(h - l, 3) for l, h in zip(v['bbox_min'], v['bbox_max'])]}" for k, v in measured.items() if isinstance(v, dict) and "bbox_min" in v)

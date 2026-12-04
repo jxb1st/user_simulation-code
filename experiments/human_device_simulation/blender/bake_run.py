@@ -12,6 +12,7 @@ joint values, and the right-hand fingertip positions. Physics state at control r
 """
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -307,6 +308,14 @@ def main():
               "bones": bones, "controls": ctrl_names, "cameras": cam_names, "joints": {k: scene_info["pivots_world"][k]["joint_type"] for k in pivot_names},
               "physics_owned_parts": list(baked_parts), "physics_state": "physics/<part>/state.npz at control rate"}
     (run_dir / "trajectory_schema.json").write_text(json.dumps(schema, indent=1))
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
+    # Textures by absolute path (2026-12-03): every save resolves symlinks, so the relative paths of scene_targets.blend are relative to
+    # the run's real directory; a blend opened through another path (the runs symlink on scrubbed) would resolve them lexically and
+    # render the human pink. Absolute paths render from any path.
+    base = os.path.dirname(os.path.realpath(bpy.data.filepath))
+    for im in bpy.data.images:
+        if im.filepath.startswith("//"):
+            im.filepath = os.path.normpath(os.path.join(base, im.filepath[2:]))
     bpy.ops.wm.save_as_mainfile(filepath=str((run_dir / "scene.blend").resolve()))
     print(f"[bake_run] trajectory: {n_frames} frames, {len(bones)} bones, joints {list(pivot_names)}; saved scene.blend")
 

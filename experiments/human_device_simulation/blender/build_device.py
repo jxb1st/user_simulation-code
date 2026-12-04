@@ -198,6 +198,7 @@ def main():
     measured["overall_bbox"] = {"min": all_min, "max": all_max,
                                 "size": [hi - lo for lo, hi in zip(all_min, all_max)]}
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     Path(a.measured).write_text(json.dumps(measured, indent=1))
     print(f"[build_device] {len(empties)} bodies, {len(pivots)} pivots, bbox size {measured['overall_bbox']['size']}")

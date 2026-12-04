@@ -56,6 +56,8 @@ def test_generated_yaml(tmp_path):
               "hopper_fill", "top_shelf", "deck_place", "deck_end_left", "drain_well", "display_face", "gauge_face", "steam_knob_grip", "main_switch_grip", "grind_size_grip"):
         assert a in dev["anchors"], a
     assert dev["anchors"]["grill_handle"]["handle_axis_world"] == [0.0, 0.0, 1.0] and dev["anchors"]["grill_handle"]["grip_template"] == "knob_grip"
+    for a, part in (("grind_size_grip", "grind_size"), ("steam_knob_grip", "steam_knob"), ("main_switch_grip", "main_switch")):
+        assert dev["anchors"][a]["parent_part"] == part, a                                  # bake 560713: the collar's tab moves with the joint
     assert dev["displays"]["display"]["material"] == "linea_display" and dev["displays"]["display"]["default"] is True
     assert {"fx_brew", "fx_hot_water", "fx_steam", "fx_grind", "fx_led_brew_on", "fx_gauge_boiler_up", "fx_tray_fill", "fx_wand_milk", "fx_wand_tip"} <= set(dev["illustrative_effects"])
     assert dev["bbox"]["min"][0] > -0.26 and dev["bbox"]["max"][0] < 0.26                 # the station's bbox is the machine body (the grinder stays out)
@@ -64,6 +66,13 @@ def test_generated_yaml(tmp_path):
     assert group[2] + 0.045 - cup[2] == pytest.approx(0.118, abs=2e-3)                      # tall-cup clearance: 11.5 cm over the alcove floor, the grill 3 mm lower
     committed = yaml.safe_load((EXP / "config" / "devices" / "linea_classic.yaml").read_text())
     assert committed["parts"].keys() == dev["parts"].keys()
+
+
+def test_display_texts_render_as_seven_segments():
+    """Bake 560713: 'OFF' had no glyph for 'O'. Every text the logic can show renders."""
+    from device_video.display import seven_segment_image
+    for text in ("OFF", "93.5", "PrG", "Cb", "tC", "AP", "End", "on", "oFF", "20.0", ""):
+        seven_segment_image(text, size=(600, 260))
 
 
 def test_family_table_and_procedures_parse():
@@ -92,6 +101,8 @@ def test_brew_switch_toggles_the_pump_and_the_display_reads():
     fb = _ok(s.step("press the BREW switch"))
     assert s.logic.shot["done"] and "stopped" in fb["message"] and s.logic.ledger.amount("drip_tray", "water") == pytest.approx(30.0)
     _rejected(s.step("stop the shot"), "no shot")
+    s.logic.ledger.add("drip_tray", "water", 300.0)
+    assert s.logic.state_fx_for("drip_tray") == set()                     # bake 560713: no Empty Me! float on the Linea's tray
 
 
 @needs_scenes

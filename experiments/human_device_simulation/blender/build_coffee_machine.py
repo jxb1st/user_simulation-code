@@ -404,6 +404,7 @@ def main():
         "alcove": {"y_face": ALCOVE_Y, "z0": ALCOVE_Z0, "z1": ALCOVE_Z1}, "grid_z": GRID_Z,
     }
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     Path(a.measured).write_text(json.dumps(measured, indent=1))
     n_mesh = sum(1 for o in bpy.data.objects if o.type == "MESH")

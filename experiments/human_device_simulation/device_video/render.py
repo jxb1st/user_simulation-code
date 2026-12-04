@@ -57,6 +57,9 @@ def encode_view(run_dir, view, n_frames, fps, prof, trajectory_hash):
               "dimensions": (info["width"], info["height"]) == (prof["width"], prof["height"]),
               "motion": motion >= 0.3}
     poster = video.extract_frame(mp4, n_frames // 2, out.with_name(f"{view}_poster.png"))
+    if all(checks.values()):                                               # the video is the product: its PNG frames go (quota, 2026-12-03);
+        for f in frames_dir.glob("frame_*.png"):                           # render_report.json and the logs stay (the manifest cites them)
+            f.unlink()
     rep = {"video": str(mp4), "probe": info, "checks": checks, "ok": all(checks.values()), "poster": str(poster),
            "render_report": report, "frame_count_png": len(nums), "trajectory_hash": trajectory_hash, "profile": prof["profile"],
            "last_sample_time_s": (n_frames - 1) / fps, "encoded_duration_s": info["duration_s"], "motion_score": round(motion, 3)}

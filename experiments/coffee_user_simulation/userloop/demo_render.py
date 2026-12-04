@@ -6,6 +6,7 @@ through device_video.render.render_frames with --resume (frames already on disk 
     python -m userloop.demo_render --run <run_id> [--step 2] [--views external,ego] [--device GPU]"""
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -31,6 +32,8 @@ def main(argv=None):
     ap.add_argument("--run", required=True); ap.add_argument("--step", type=int, default=2)
     ap.add_argument("--views", default="external,ego"); ap.add_argument("--device", default="GPU", choices=["GPU", "CPU"])
     ap.add_argument("--encode-only", action="store_true")
+    ap.add_argument("--force", action="store_true", help="render and encode again even when the view's video exists")
+    ap.add_argument("--keep-frames", action="store_true", help="keep the PNG frames after the video is encoded (default: delete them; quota, 2026-12-03)")
     a = ap.parse_args(argv)
     run_dir = _run_dir_ok(a.run)
     timing = json.loads((run_dir / "manifest.json").read_text())["timing"]
@@ -41,16 +44,23 @@ def main(argv=None):
     frames = list(range(0, n, a.step))
     for view in a.views.split(","):
         frames_dir = run_dir / "frames" / "demo" / view
+        out_mp4 = run_dir / "videos" / "demo" / f"{view}.mp4"
+        if out_mp4.exists() and not a.force and not frames_dir.exists():       # encoded earlier and its frames already cleaned up
+            print(f"[demo_render] {view}: {out_mp4} exists (frames cleaned up); --force renders again", flush=True)
+            continue
         if not a.encode_only:
             print(f"[demo_render] {view}: {len(frames)} frames (step {a.step} of {n}) → {frames_dir}", flush=True)
             render_frames(a.run, "demo", view, 0, n - 1, a.step, frames_dir, device=a.device, resume=True)
         missing = [f for f in frames if not (frames_dir / f"frame_{f:06d}.png").exists()]
         if missing:
             raise FileNotFoundError(f"{view}: {len(missing)} of {len(frames)} frames missing, first {missing[0]}")
-        info = encode_stepped(frames_dir, run_dir / "videos" / "demo" / f"{view}.mp4", frames, fps)
+        info = encode_stepped(frames_dir, out_mp4, frames, fps)
         print(f"[demo_render] {view}: {info}", flush=True)
         if int(info["nb_read_frames"]) != len(frames):
             raise RuntimeError(f"{view}: encoded {info['nb_read_frames']} frames, expected {len(frames)}")
+        if not a.keep_frames:                                                # the video is the product; the frames (GBs per view) are not kept
+            shutil.rmtree(frames_dir)
+            print(f"[demo_render] {view}: frames removed ({len(frames)} PNGs)", flush=True)
     return 0
 
 

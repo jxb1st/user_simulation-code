@@ -263,6 +263,7 @@ def run_main(sequence, seed=None, force=False, until=None) -> int:
                                        "--steps", ",".join(f"{sid}:{part}" for sid, part in parts)]
                  + (["--displays", str(display_json)] if display_json else []), log, run_dir, "bake_run")
         done("bake_run")
+        (run_dir / "scene_targets.blend").unlink(missing_ok=True)       # the target scene is baked into scene.blend: 450 MB per run freed (2026-12-03)
         print("[5/6] bake_run: scene.blend, trajectory.npz")
     # 6 records
     step_events = [e for e in tmeta["events"] if e.get("type") == "step"]

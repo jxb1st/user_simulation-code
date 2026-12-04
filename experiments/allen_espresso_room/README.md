@@ -5,13 +5,13 @@
 official manual re-created as a simulated program; and real how-to videos of the Linea Classic placed beside their simulated
 re-enactments with the steps aligned in time (the protocol of `coffee_manual_coverage`).
 
-**When:** started 2026-12-03.
+**When:** started 2026-12-03, completed 2026-12-04.
 
-**Status:** in progress — 2026-12-03: the station (machine + grinder) built as device `linea_classic` of the simulator, its logic,
-family table and procedures, the `espresso_room` scene; 20 manual tasks as programs (all sentences accepted on the CPU); 15 real videos
-with Gemini step lists (354 steps), mapped by hand and re-enacted as 15 programs (494 sentences, all accepted); the layout probe and
-three programs compile through the reach checks. Next: the MIG bake of the 35 programs, the H200 renders (ego / front / external),
-the page.
+**Status:** completed — the station (machine + grinder) built as device `linea_classic` of the simulator, its logic, family table and
+procedures, the `espresso_room` scene (layout v4c after three rounds of CPU check frames; a common-sense layout until the room's photos
+arrive); 20 manual tasks as programs and 15 real videos (Gemini step lists, 354 steps, mapped by hand) re-enacted as 15 programs, every
+sentence accepted; all 35 programs baked (MIG) and rendered from the first-person and front cameras (H200, 93 GPU-h ≈ $84); the page
+published at https://jxb1st.github.io/allen_espresso_room/ (repository `jxb1st/allen_espresso_room`, card on the panel).
 
 ## Contents
 

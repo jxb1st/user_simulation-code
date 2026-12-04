@@ -341,6 +341,7 @@ def main():
             "anchors_world": dev["anchors_world"], "pivots_world": dev["pivots_world"],
             "device_objects": sorted(o.name for o in dev_objs), "human_objects": sorted(o.name for o in hum_objs)}
     Path(a.out_blend).parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0      # no .blend1 backup copies (quota, 2026-12-03)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out_blend).resolve()))
     Path(a.scene_json).write_text(json.dumps(info, indent=1))
     print(f"[assemble_scene] saved {a.out_blend}; shoulder_R={[round(v, 3) for v in info['shoulder_R_world']]} "

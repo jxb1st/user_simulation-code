@@ -483,7 +483,7 @@ anchors:
     approach_distance_m: 0.06
     grip_template: index_point
   steam_knob_grip:
-    parent_part: body
+    parent_part: steam_knob
     position_m:
     - 0.2
     - -0.276
@@ -495,7 +495,7 @@ anchors:
     approach_distance_m: 0.06
     grip_template: pinch
   main_switch_grip:
-    parent_part: body
+    parent_part: main_switch
     position_m:
     - -0.2
     - -0.272
@@ -507,7 +507,7 @@ anchors:
     approach_distance_m: 0.06
     grip_template: pinch
   grind_size_grip:
-    parent_part: body
+    parent_part: grind_size
     position_m:
     - 0.365
     - -0.267
